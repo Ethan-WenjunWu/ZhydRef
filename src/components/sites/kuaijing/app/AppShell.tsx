@@ -190,6 +190,7 @@ export function AppShell({
       activeTopKey === "menu-orgLouyu-30005" ||
       activeTopKey === "menu-attractInvestment-30001" ||
       activeTopKey === "menu-owner-39999" ||
+      activeTopKey === "menu-rent-30003" ||
       activeTopKey === "menu-bill-30007" ||
       activeTopKey === "menu-costManagement-31224" ||
       (activeTopKey === "menu-home-30004" && DATA_PAGE_BY_KEY[activeLeafKey])
@@ -284,6 +285,8 @@ export function AppShell({
       router.push("/orgs/investment/investment-projects");
     } else if (key === "menu-owner-39999") {
       router.push("/orgs/customer/tenants");
+    } else if (key === "menu-rent-30003") {
+      router.push("/orgs/rent/room-contracts");
     } else if (key === "menu-bill-30007") {
       router.push("/orgs/finance/receivable");
     } else if (key === "menu-costManagement-31224") {
@@ -307,6 +310,7 @@ export function AppShell({
     activeTopKey === "menu-orgLouyu-30005" ||
     activeTopKey === "menu-attractInvestment-30001" ||
     activeTopKey === "menu-owner-39999" ||
+    activeTopKey === "menu-rent-30003" ||
     activeTopKey === "menu-bill-30007" ||
     activeTopKey === "menu-costManagement-31224" ||
     isDataPage;

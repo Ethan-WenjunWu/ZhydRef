@@ -20,6 +20,7 @@ and 390×844 (DPR 3, mobile emulation).
 | `/orgs/#/index` → 客商管理 left menu | `/orgs/customer/<slug>` (7 routes) | `src/app/orgs/customer/[slug]/page.tsx`, `app/CustomerShell.tsx`, `customer/CustomerPages.tsx`, `customer/*.tsx` |
 | `/orgs/#/index` → 业务财务 left menu | `/orgs/finance/<slug>` (33 routes) | `src/app/orgs/finance/[slug]/page.tsx`, `app/FinanceShell.tsx`, `finance/FinancePages.tsx`, `finance/*.tsx` |
 | `/orgs/#/index` → 成本管理 left menu | `/orgs/cost/<slug>` (24 routes) | `src/app/orgs/cost/[slug]/page.tsx`, `app/CostShell.tsx`, `cost/CostPages.tsx`, `cost/pages/*.tsx` |
+| `/orgs/#/index` → 租赁管理 left menu | `/orgs/rent/<slug>` (65 routes) | `src/app/orgs/rent/[slug]/page.tsx`, `app/RentShell.tsx`, `rent/RentPages.tsx`, `rent/pages/*.tsx` |
 | 招商平台 (new window) | `/platform` | `src/app/platform/page.tsx`, `platform/PlatformPage.tsx` |
 | `/orgs/#/index` → 系统设置 left menu | `/orgs/settings/<slug>` (20 routes) | `src/app/orgs/settings/[slug]/page.tsx`, `app/SettingsShell.tsx`, `SettingsPages.tsx`, `SettingsUI.tsx` |
 | `/orgs/#/index` → 行政办公 left menu | `/orgs/office/<slug>` (16 routes) | `src/app/orgs/office/[slug]/page.tsx`, `app/OfficeShell.tsx`, `office/OfficePages.tsx`, `office/*.tsx` |
@@ -354,6 +355,63 @@ Deep work:
   采购订单 reproduces 从采购申请创建 and 直接创建订单 modals. All cost data is
   the captured empty/demo state held in page-level React state with no API layer.
 
+## 租赁管理 (A6) — all 65 routes
+
+The rent shell selects 租赁管理 and reproduces the nine rental groups (房屋 /
+公寓 / 车位 / 场地 / 广告位 / 摊位 / 工位 / 仓库 / 床位), 租入合同, and the
+合同设置 group, all under `/orgs/rent/<slug>`.
+
+| Group | Pages / local routes |
+| --- | --- |
+| 房屋租赁 | 租赁合同 `room-contracts`、变更管理 `room-change`、续租管理 `room-renew`、退租管理 `room-terminate`、意向合同 `room-intent`、优惠合同 `room-discount` |
+| 公寓租赁 | `apartment-contracts`、`apartment-change`、`apartment-renew`、`apartment-terminate`、`apartment-intent`、`apartment-discount` |
+| 车位租赁 | `car-contracts`、`car-change`、`car-renew`、`car-terminate`、`car-intent`、`car-discount` |
+| 场地租赁 | `site-contracts`、`site-change`、`site-renew`、`site-terminate`、`site-intent`、`site-discount` |
+| 广告位租赁 | `ad-contracts`、`ad-change`、`ad-renew`、`ad-terminate`、`ad-intent`、`ad-discount` |
+| 摊位租赁 | `stall-contracts`、`stall-change`、`stall-renew`、`stall-terminate`、`stall-intent`、`stall-discount` |
+| 工位租赁 | `station-contracts`、`station-change`、`station-renew`、`station-terminate`、`station-intent`、`station-discount` |
+| 仓库租赁 | `warehouse-contracts`、`warehouse-change`、`warehouse-renew`、`warehouse-terminate`、`warehouse-intent`、`warehouse-discount` |
+| 床位租赁 | `bed-contracts`、`bed-change`、`bed-renew`、`bed-terminate`、`bed-intent`、`bed-discount` |
+| 租入合同 | `rent-in` |
+| 合同设置 | 电子合同配置 `econtract`、合同条款类型 `clause-types`、合同到期提醒 `expire-reminder`、分成合同提醒 `share-reminder`、合同打印模板 `print-template`、合同退租协议 `retreat-agreement`、合同创建模板 `create-template` |
+| 深层页面 | 创建租赁合同 `contract-new`、创建意向合同 `intent-new`、新增模板 `template-new` |
+
+Deep work:
+
+- All nine contract lists share a shell: the source status tree (合同 全部合同/
+  执行前/执行中/已终止/作废; 变更/退租 审核中/审核通过/审核不通过; 续租
+  审核中/审核通过; 意向 adds 作废), an org select and company/building tree, a
+  search bar, a collapsed filter card (15 fields; 变更/续租/退租/意向 add 签约方式),
+  and the 27-column contract table. The resource column header varies by type
+  (房屋/公寓→房屋名称, 车位→车位名称, 场地→场地名称, 广告位→广告位名称,
+  摊位→商铺/摊位名称, 工位→工位名称, 仓库→仓位名称, 床位→床位名称); 续租
+  adds 续租类型 after 合同编号 and 退租 adds 退租日期 after 单据编号.
+- 优惠合同: three statistics, org tree, 业户名称/合同编号 search, 优惠类型
+  filter, and the 10-column discount table.
+- 租入合同: four statistics, org tree, 9 filters, and the 12-column rent-in table.
+- 创建租赁合同 / 创建意向合同: three-step wizard (基本信息 → 费用条款 →
+  合同文本) with template/room selection, 乙方信息, 违约金, 合同标签/拓展字段,
+  保证金/租金含税/租金, term links, 生成账单明细, and the attachment table.
+  Steps are directly clickable; the footer stays pinned. The source requires
+  业户 + room data that this account lacks to reach steps 2–3, so those steps
+  are reproduced from the same wizard structure.
+- 电子合同配置: company e-seal table with the 新增电子合同章 modal (签约方式,
+  对接参数, 自动签章, 业务参数).
+- 合同条款类型: 租赁条款/物业条款 rows with green 开启 dots and the 添加条款类型
+  drawer (条款权限 / 条款内容 checkboxes, 费用类型).
+- 合同到期提醒 / 分成合同提醒: rule tables and the two-step 添加提醒规则 modal
+  (基本信息 with 关联楼宇 checkboxes → 提醒规则 with 90 自然日).
+- 合同打印模板: 合同打印模板 / 合同水印 tabs, inner 正式合同 / 意向合同 tabs,
+  and the 新建合同打印模版 drawer (docx upload, 合同分类, 楼宇 tree).
+- 合同退租协议: 退租配置 / + 模板 and the new-template drawer.
+- 合同创建模板: 合同配置模板 with the 租赁 tab and three source rows; 新增模板
+  opens the full template form (合同模板信息, 合同编号 preview, 违约金,
+  模板适用范围, 合同条款, 合同附件).
+
+All menu, status, tab, and add/edit states were captured after a 5-second wait.
+Data is the source's empty/demo state held in page-level React state; there is
+no API layer.
+
 ## 资源管理 (A3) — all 15 pages
 
 The resource shell selects 资源管理 with the source's flat sidebar:
@@ -531,6 +589,19 @@ Screenshots live in `docs/design-references/`:
   `cost-source-contract-new.png`, `cost-source-contract-step2.png`,
   `cost-source-contract-step1-full.png`, `cost-source-contract-step2-bottom.png`,
   `cost-source-contract-step3.png`
+- Rent source: `rent-source-room-contracts.png`, `rent-source-room-contracts-filter.png`,
+  `rent-source-room-contract-new-step1.png`, `rent-source-room-change.png`,
+  `rent-source-room-renew.png`, `rent-source-room-terminate.png`,
+  `rent-source-room-intent.png`, `rent-source-room-discount.png`,
+  `rent-source-apartment-contracts.png`, `rent-source-car-contracts.png`,
+  `rent-source-rent-in-contract.png`, `rent-source-settings-econtract.png`,
+  `rent-source-settings-econtract-add.png`, `rent-source-settings-clause.png`,
+  `rent-source-settings-clause-add.png`, `rent-source-settings-expire.png`,
+  `rent-source-settings-expire-add.png`, `rent-source-settings-expire-add-step2b.png`,
+  `rent-source-settings-share-reminder.png`, `rent-source-settings-print-template.png`,
+  `rent-source-settings-print-add2.png`, `rent-source-settings-watermark.png`,
+  `rent-source-settings-retreat-agreement.png`, `rent-source-settings-create-template.png`,
+  `rent-source-settings-create-template-add.png`
 - Local: `kuaijing-local-initial.png`, `kuaijing-local-password.png`,
   `kuaijing-local-filled.png`, `kuaijing-local-wechat.png`,
   `kuaijing-local-wecom-modal.png`, `kuaijing-local-lang.png`,
@@ -556,3 +627,7 @@ Screenshots live in `docs/design-references/`:
   `cost-local-clause-types.png`, `cost-local-purchase-order.png`,
   `cost-local-budget-subject.png`, `cost-local-contract-new.png`,
   `cost-local-expire-reminder.png`
+- Rent local: `rent-local-room-contracts.png`, `rent-local-room-discount.png`,
+  `rent-local-contract-new.png`, `rent-local-econtract.png`,
+  `rent-local-econtract-add.png`, `rent-local-print-template.png`,
+  `rent-local-create-template.png`, `rent-local-rent-in.png`

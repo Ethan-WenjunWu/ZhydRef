@@ -1128,6 +1128,174 @@ export function costHref(key: string): string | undefined {
   return page ? `/orgs/cost/${page.slug}` : undefined;
 }
 
+// ---------------------------------------------------------------------------
+// 租赁管理 (A6)
+// ---------------------------------------------------------------------------
+
+type RentGroupDef = {
+  key: string;
+  name: string;
+  icon: string;
+  prefix: string;
+  noun: string;
+};
+
+const RENT_GROUP_DEFS: RentGroupDef[] = [
+  { key: "menu-rentRoom-30019", name: "房屋租赁", icon: "org-menu-chanquanfangwu", prefix: "room", noun: "房屋" },
+  { key: "menu-rentApartment-30023", name: "公寓租赁", icon: "org-menu-gongyuziliao", prefix: "apartment", noun: "公寓" },
+  { key: "menu-rentCar-30020", name: "车位租赁", icon: "org-menu-cheweiziliao", prefix: "car", noun: "车位" },
+  { key: "menu-rentLocation-30021", name: "场地租赁", icon: "org-menu-changdiziliao", prefix: "site", noun: "场地" },
+  { key: "menu-rentAdvert-30022", name: "广告位租赁", icon: "org-menu-guanggaoweiziliao", prefix: "ad", noun: "广告位" },
+  { key: "menu-rentStall-30024", name: "摊位租赁", icon: "org-menu-shangyeziliao", prefix: "stall", noun: "摊位" },
+  { key: "menu-rentStation-30025", name: "工位租赁", icon: "org-menu-gongweiziliao", prefix: "station", noun: "工位" },
+  { key: "menu-rentColdStore-30026", name: "仓库租赁", icon: "org-menu-lengkuziliao", prefix: "warehouse", noun: "仓库" },
+  { key: "menu-rentBed-30027", name: "床位租赁", icon: "org-menu-chuangweiziliao", prefix: "bed", noun: "床位" },
+];
+
+const RENT_SUFFIX_DEFS = [
+  { suffix: "contracts", icon: "org-menu-zichanhetong" },
+  { suffix: "change", icon: "org-menu-biangenglingyongren" },
+  { suffix: "renew", icon: "org-menu-zushouhetong" },
+  { suffix: "terminate", icon: "org-menu-hetongtuizuxieyi" },
+  { suffix: "intent", icon: "org-menu-youxiangguanli" },
+  { suffix: "discount", icon: "org-menu-youhuiguanli" },
+];
+
+function rentLeafName(prefix: string, noun: string, suffix: string): string {
+  switch (suffix) {
+    case "contracts":
+      return prefix === "room" ? "租赁合同" : `${noun}合同`;
+    case "change":
+      return prefix === "room" ? "变更管理" : `${noun}变更`;
+    case "renew":
+      return prefix === "room" ? "续租管理" : `${noun}续租`;
+    case "terminate":
+      return prefix === "room" ? "退租管理" : `${noun}退租`;
+    case "intent":
+      return "意向合同";
+    default:
+      return "优惠合同";
+  }
+}
+
+const RENT_SETTINGS_LEAVES = [
+  { slug: "econtract", key: "menu-rent-econtract", name: "电子合同配置", icon: "org-menu-hetongshezhi" },
+  { slug: "clause-types", key: "menu-rent-clause-types", name: "合同条款类型", icon: "org-menu-hetongtiaokuanleixing" },
+  { slug: "expire-reminder", key: "menu-rent-expire-reminder", name: "合同到期提醒", icon: "org-menu-hetongdaoqitixing" },
+  { slug: "share-reminder", key: "menu-rent-share-reminder", name: "分成合同提醒", icon: "org-menu-hetongdaoqitixing" },
+  { slug: "print-template", key: "menu-rent-print-template", name: "合同打印模板", icon: "org-menu-hetongdayinmoban" },
+  { slug: "retreat-agreement", key: "menu-rent-retreat-agreement", name: "合同退租协议", icon: "org-menu-hetongtuizuxieyi" },
+  { slug: "create-template", key: "menu-rent-create-template", name: "合同创建模板", icon: "org-menu-hetongchuangjianmuban" },
+];
+
+export const RENT_SIDEBAR: SidebarNode[] = [
+  ...RENT_GROUP_DEFS.map(
+    (group) =>
+      ({
+        type: "group",
+        key: group.key,
+        name: group.name,
+        icon: group.icon,
+        children: RENT_SUFFIX_DEFS.map(
+          (leaf) =>
+            ({
+              type: "page",
+              key: `menu-rent-${group.prefix}-${leaf.suffix}`,
+              name: rentLeafName(group.prefix, group.noun, leaf.suffix),
+              icon: leaf.icon,
+            }) as SidebarPage,
+        ),
+      }) as SidebarGroup,
+  ),
+  {
+    type: "page",
+    key: "menu-rent-rent-in",
+    name: "租入合同",
+    icon: "org-menu-zushouhetong",
+  },
+  {
+    type: "group",
+    key: "menu-companyContract-30039",
+    name: "合同设置",
+    icon: "org-menu-hetongshezhi",
+    children: RENT_SETTINGS_LEAVES.map(
+      (leaf) =>
+        ({ type: "page", key: leaf.key, name: leaf.name, icon: leaf.icon }) as SidebarPage,
+    ),
+  },
+];
+
+export type RentPage = {
+  id: string;
+  key: string;
+  name: string;
+  icon: string;
+  slug: string;
+  sidebarKey: string;
+};
+
+export const RENT_PAGES: RentPage[] = [
+  ...RENT_GROUP_DEFS.flatMap((group) =>
+    RENT_SUFFIX_DEFS.map((leaf) => ({
+      id: `${group.prefix}-${leaf.suffix}`,
+      key: `menu-rent-${group.prefix}-${leaf.suffix}`,
+      name: rentLeafName(group.prefix, group.noun, leaf.suffix),
+      icon: leaf.icon,
+      slug: `${group.prefix}-${leaf.suffix}`,
+      sidebarKey: `menu-rent-${group.prefix}-${leaf.suffix}`,
+    })),
+  ),
+  {
+    id: "rent-in",
+    key: "menu-rent-rent-in",
+    name: "租入合同",
+    icon: "org-menu-zushouhetong",
+    slug: "rent-in",
+    sidebarKey: "menu-rent-rent-in",
+  },
+  ...RENT_SETTINGS_LEAVES.map((leaf) => ({
+    id: leaf.slug,
+    key: leaf.key,
+    name: leaf.name,
+    icon: leaf.icon,
+    slug: leaf.slug,
+    sidebarKey: leaf.key,
+  })),
+  {
+    id: "contract-new",
+    key: "menu-rent-contract-new",
+    name: "创建租赁合同",
+    icon: "org-menu-zichanhetong",
+    slug: "contract-new",
+    sidebarKey: "menu-rent-room-contracts",
+  },
+  {
+    id: "intent-new",
+    key: "menu-rent-intent-new",
+    name: "创建意向合同",
+    icon: "org-menu-youxiangguanli",
+    slug: "intent-new",
+    sidebarKey: "menu-rent-room-intent",
+  },
+  {
+    id: "template-new",
+    key: "menu-rent-template-new",
+    name: "新增模板",
+    icon: "org-menu-hetongchuangjianmuban",
+    slug: "template-new",
+    sidebarKey: "menu-rent-create-template",
+  },
+];
+
+export const RENT_PAGE_BY_KEY = Object.fromEntries(
+  RENT_PAGES.map((page) => [page.key, page]),
+);
+
+export function rentHref(key: string): string | undefined {
+  const page = RENT_PAGES.find((item) => item.key === key);
+  return page ? `/orgs/rent/${page.slug}` : undefined;
+}
+
 export const WORKBENCH_CARDS: WorkbenchCard[] = [
   { title: "合同待审批", value: "0", moreLabel: "查看更多>>", image: "/sites/kuaijing/workbench/cards/approval_contract.jpg" },
   { title: "合同即将到期", value: "0", moreLabel: "查看详情>>", image: "/sites/kuaijing/workbench/cards/contract.jpg" },
