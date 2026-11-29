@@ -191,6 +191,7 @@ export function AppShell({
       activeTopKey === "menu-attractInvestment-30001" ||
       activeTopKey === "menu-owner-39999" ||
       activeTopKey === "menu-bill-30007" ||
+      activeTopKey === "menu-costManagement-31224" ||
       (activeTopKey === "menu-home-30004" && DATA_PAGE_BY_KEY[activeLeafKey])
     ) {
       openSiteTab(currentTabKey);
@@ -285,6 +286,8 @@ export function AppShell({
       router.push("/orgs/customer/tenants");
     } else if (key === "menu-bill-30007") {
       router.push("/orgs/finance/receivable");
+    } else if (key === "menu-costManagement-31224") {
+      router.push("/orgs/cost/contracts");
     }
     setOverflowOpen(false);
   };
@@ -305,6 +308,7 @@ export function AppShell({
     activeTopKey === "menu-attractInvestment-30001" ||
     activeTopKey === "menu-owner-39999" ||
     activeTopKey === "menu-bill-30007" ||
+    activeTopKey === "menu-costManagement-31224" ||
     isDataPage;
   const moduleTabKeys = openTabs.filter((key) => key !== WORKBENCH_TAB);
   if (

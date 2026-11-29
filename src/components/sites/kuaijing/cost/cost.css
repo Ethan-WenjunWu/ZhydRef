@@ -1,0 +1,1050 @@
+/* Scoped styles for 成本管理 (A9). Extends the shared op-/fin- layout. */
+
+.kuaijing-app .cost-page {
+  gap: 10px;
+}
+
+.kuaijing-app .cost-filter-card {
+  padding: 10px 14px;
+}
+
+.kuaijing-app .cost-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.kuaijing-app .cost-filter-ghost {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.kuaijing-app .cost-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: #1677ff;
+  font-size: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-text-link.is-danger {
+  color: #ff4d4f;
+}
+
+.kuaijing-app .cost-caret {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.kuaijing-app .cost-caret.is-up {
+  transform: rotate(180deg);
+}
+
+.kuaijing-app .cost-filter-grid {
+  margin-top: 8px;
+}
+
+.kuaijing-app .cost-filter-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.kuaijing-app .cost-filter-chips {
+  align-items: center;
+}
+
+.kuaijing-app .cost-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kuaijing-app .cost-range .sk-input {
+  min-width: 0;
+  height: 32px;
+}
+
+.kuaijing-app .cost-range-arrow {
+  flex: none;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+}
+
+.kuaijing-app .cost-inline-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kuaijing-app .cost-inline-search .fin-search-input {
+  max-width: 520px;
+}
+
+.kuaijing-app .cost-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kuaijing-app .cost-dropdown {
+  position: relative;
+}
+
+.kuaijing-app .cost-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 148px;
+  padding: 4px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.kuaijing-app .cost-dropdown-list button {
+  padding: 8px 12px;
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 13px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-dropdown-list button:hover {
+  background: #f5f5f5;
+}
+
+.kuaijing-app .cost-btn-caret {
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.kuaijing-app .cost-contract-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kuaijing-app .cost-contract-search {
+  max-width: 400px;
+}
+
+.kuaijing-app .cost-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kuaijing-app .cost-simple-card {
+  padding: 0;
+}
+
+.kuaijing-app .cost-simple-card .fin-table-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-simple-table th,
+.kuaijing-app .cost-simple-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-simple-table th {
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.kuaijing-app .cost-simple-table td {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.kuaijing-app .cost-simple-table tbody tr:hover td {
+  background: #fafafa;
+}
+
+.kuaijing-app .cost-empty-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 48px 0;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.kuaijing-app .cost-empty-icon {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.kuaijing-app .cost-simple-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-section {
+  padding: 14px 16px;
+}
+
+.kuaijing-app .cost-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kuaijing-app .cost-section-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2329;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.kuaijing-app .cost-section-bar {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  background: #1677ff;
+  border-radius: 1px;
+}
+
+.kuaijing-app .cost-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-status i {
+  width: 6px;
+  height: 6px;
+  background: #52c41a;
+  border-radius: 50%;
+}
+
+.kuaijing-app .cost-status.is-off {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.kuaijing-app .cost-status.is-off i {
+  background: #ff4d4f;
+}
+
+.kuaijing-app .cost-edit-link,
+.kuaijing-app .cost-delete-link {
+  margin-right: 12px;
+  padding: 0;
+  font-size: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-edit-link {
+  color: #1677ff;
+}
+
+.kuaijing-app .cost-delete-link {
+  color: #ff4d4f;
+}
+
+.kuaijing-app .cost-company-tree,
+.kuaijing-app .cost-project-tree {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.kuaijing-app .cost-tree-row.is-root {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.kuaijing-app .cost-tree-row.is-child {
+  padding-left: 28px;
+}
+
+/* ------------------------------------------------------------- contract wizard */
+
+.kuaijing-app .cost-wizard-title,
+.kuaijing-app .cost-form-title,
+.kuaijing-app .cost-page-title {
+  padding: 2px 4px;
+  color: #1f2329;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.kuaijing-app .cost-wizard-card {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 190px);
+  padding: 0;
+  position: relative;
+}
+
+.kuaijing-app .cost-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding: 20px 10% 14px;
+}
+
+.kuaijing-app .cost-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0 12px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  font-size: 12px;
+  background: #d9d9d9;
+  border-radius: 50%;
+}
+
+.kuaijing-app .cost-step.is-active .cost-step-index {
+  background: #1677ff;
+}
+
+.kuaijing-app .cost-step.is-active {
+  color: #1677ff;
+  border-bottom: 2px solid #1677ff;
+}
+
+.kuaijing-app .cost-step.is-done .cost-step-index {
+  background: #1677ff;
+}
+
+.kuaijing-app .cost-step-line {
+  position: absolute;
+  right: -18px;
+  color: #d9d9d9;
+  font-style: normal;
+}
+
+.kuaijing-app .cost-step-line::before {
+  content: "›";
+  font-size: 22px;
+}
+
+.kuaijing-app .cost-wizard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.kuaijing-app .cost-wizard-footer,
+.kuaijing-app .cost-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.kuaijing-app .cost-form-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: auto;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-wizard-footer {
+  position: sticky;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin-top: auto;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+
+.kuaijing-app .cost-form-grid.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kuaijing-app .cost-span-all {
+  grid-column: 1 / -1;
+}
+
+.kuaijing-app .cost-input-suffix {
+  display: flex;
+  align-items: stretch;
+}
+
+.kuaijing-app .cost-input-suffix > .sk-input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .cost-input-suffix > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+}
+
+.kuaijing-app .cost-input-suffix .cost-suffix-select-flush {
+  width: 92px;
+  margin-left: -1px;
+}
+
+.kuaijing-app .cost-input-suffix .cost-suffix-select {
+  width: 84px;
+  margin-left: 8px;
+  border-left: 1px solid #d9d9d9;
+  border-radius: 2px;
+}
+
+.kuaijing-app .cost-empty-note {
+  padding: 16px 0;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  text-align: center;
+}
+
+.kuaijing-app .cost-terms-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-terms-tabs > button {
+  padding: 12px 4px;
+  color: #1677ff;
+  font-size: 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid #1677ff;
+}
+
+.kuaijing-app .cost-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kuaijing-app .cost-pay-time {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
+  gap: 6px;
+}
+
+.kuaijing-app .cost-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.kuaijing-app .cost-textarea-lg {
+  min-height: 120px;
+}
+
+.kuaijing-app .cost-term-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #f0f0f0;
+  border: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-term-links button {
+  padding: 12px;
+  color: #1677ff;
+  font-size: 13px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-bill-detail {
+  padding: 12px;
+  color: #1677ff;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #91caff;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-collapse-dot {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.kuaijing-app .cost-content-table {
+  margin-top: 8px;
+}
+
+.kuaijing-app .cost-section-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+/* ------------------------------------------------------------- streams / overdue */
+
+.kuaijing-app .cost-stream-filter .cost-filter-footer {
+  padding-top: 14px;
+}
+
+.kuaijing-app .cost-overdue-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 22px 0;
+}
+
+.kuaijing-app .cost-overdue-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-overdue-stats > div:last-child {
+  border-right: none;
+}
+
+.kuaijing-app .cost-overdue-stats strong {
+  color: #1f2329;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.kuaijing-app .cost-overdue-stats strong.is-blue {
+  color: #1677ff;
+}
+
+.kuaijing-app .cost-overdue-stats span {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-overdue-table .fin-table-head {
+  padding-bottom: 4px;
+}
+
+.kuaijing-app .cost-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.65);
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-deposit-tabs .sk-tabs {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------- fee types */
+
+.kuaijing-app .cost-page-hero {
+  padding: 16px;
+}
+
+.kuaijing-app .cost-page-hero strong {
+  color: #1f2329;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kuaijing-app .cost-page-hero p {
+  margin: 6px 0 0;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-fee-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.kuaijing-app .cost-fee-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  padding: 14px;
+}
+
+.kuaijing-app .cost-fee-side-title {
+  margin-bottom: 10px;
+  color: #1f2329;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.kuaijing-app .cost-fee-search {
+  flex: none;
+  max-width: none;
+}
+
+.kuaijing-app .cost-fee-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 0;
+}
+
+.kuaijing-app .cost-fee-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 13px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-fee-cat.is-active {
+  color: #1677ff;
+  background: #e6f4ff;
+}
+
+.kuaijing-app .cost-fee-count {
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+}
+
+.kuaijing-app .cost-fee-add-cat {
+  margin-top: auto;
+  color: #1677ff;
+  border-color: #91caff;
+}
+
+.kuaijing-app .cost-fee-main {
+  padding: 0 0 8px;
+}
+
+.kuaijing-app .cost-fee-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+}
+
+.kuaijing-app .cost-fee-toolbar .cost-fee-search {
+  max-width: 320px;
+}
+
+.kuaijing-app .cost-simple-table.is-fee th,
+.kuaijing-app .cost-simple-table.is-fee td {
+  text-align: center;
+}
+
+.kuaijing-app .cost-simple-table.is-fee td:first-child,
+.kuaijing-app .cost-simple-table.is-fee th:first-child {
+  text-align: left;
+}
+
+.kuaijing-app .cost-fee-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+}
+
+/* ------------------------------------------------------------- modals / drawers */
+
+.kuaijing-app .cost-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kuaijing-app .cost-modal-tabs {
+  margin-bottom: 12px;
+}
+
+.kuaijing-app .cost-modal-note {
+  margin: 12px 0 0;
+  color: #fa8c16;
+  font-size: 12px;
+}
+
+.kuaijing-app .cost-drawer-desc {
+  margin: 0 0 12px;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-drawer-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.kuaijing-app .cost-switch-label {
+  margin-left: 8px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-field-hint {
+  display: block;
+  margin-top: 4px;
+  color: #fa8c16;
+  font-size: 12px;
+}
+
+.kuaijing-app .cost-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-control-block > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kuaijing-app .cost-mini-input {
+  width: 72px;
+}
+
+.kuaijing-app .cost-plan-form {
+  row-gap: 18px;
+}
+
+.kuaijing-app .cost-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kuaijing-app .cost-clause-filter {
+  padding: 14px;
+}
+
+.kuaijing-app .cost-clause-search {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.kuaijing-app .cost-clause-search > .of-field {
+  width: 320px;
+}
+
+.kuaijing-app .cost-clause-card {
+  padding: 0 0 8px;
+}
+
+.kuaijing-app .cost-clause-card .sk-tabs {
+  padding: 0 16px;
+}
+
+.kuaijing-app .cost-clause-card .fin-table-head {
+  padding-bottom: 8px;
+}
+
+.kuaijing-app .cost-radio-row,
+.kuaijing-app .cost-check-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.kuaijing-app .cost-check-row {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.kuaijing-app .cost-rule-box {
+  padding: 14px;
+  border: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-rule-box .cost-inline > .sk-input {
+  flex: 1;
+}
+
+.kuaijing-app .cost-rule-box .cost-inline > .sk-select {
+  flex: none;
+  width: 152px;
+}
+
+.kuaijing-app .cost-rule-box > strong {
+  display: block;
+  margin-bottom: 12px;
+  color: #1f2329;
+  font-size: 14px;
+}
+
+.kuaijing-app .cost-drawer-tabs {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-drawer-tabs button {
+  padding: 10px 2px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.kuaijing-app .cost-drawer-tabs button.is-active {
+  color: #1677ff;
+  border-bottom-color: #1677ff;
+}
+
+.kuaijing-app .cost-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 160px;
+  padding: 20px;
+  color: rgba(0, 0, 0, 0.55);
+  text-align: center;
+  border: 1px dashed #d9d9d9;
+  border-radius: 4px;
+}
+
+.kuaijing-app .cost-upload strong {
+  color: #1677ff;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.kuaijing-app .cost-upload span {
+  font-size: 12px;
+}
+
+.kuaijing-app .cost-upload-icon {
+  color: #1677ff;
+  font-size: 30px;
+}
+
+.kuaijing-app .cost-template-filter {
+  padding: 14px;
+}
+
+.kuaijing-app .cost-template-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px 18px;
+  align-items: end;
+}
+
+.kuaijing-app .cost-template-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 10px;
+  align-items: start;
+}
+
+.kuaijing-app .cost-template-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kuaijing-app .cost-template-side {
+  padding: 14px 16px;
+}
+
+.kuaijing-app .cost-number-rule {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 110px 110px;
+  gap: 8px;
+}
+
+.kuaijing-app .cost-number-preview {
+  margin-top: 14px;
+  color: #52c41a;
+  font-size: 13px;
+}
+
+.kuaijing-app .cost-template-terms {
+  display: flex;
+  gap: 8px;
+}
+
+.kuaijing-app .cost-template-terms button {
+  padding: 8px 18px;
+  color: #1677ff;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------- purchase */
+
+.kuaijing-app .cost-apply-picker {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.kuaijing-app .cost-apply-tree {
+  padding-right: 12px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .cost-apply-main {
+  min-width: 0;
+}
+
+.kuaijing-app .cost-apply-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kuaijing-app .cost-apply-chip {
+  padding: 2px 8px;
+  color: #1677ff;
+  font-size: 12px;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 2px;
+}
+
+.kuaijing-app .cost-total-line {
+  padding: 12px 4px 2px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+  text-align: right;
+}
+
+.kuaijing-app .cost-total-line strong {
+  color: #1f2329;
+  font-size: 15px;
+}
+
+@media (max-width: 1440px) {
+  .kuaijing-app .cost-form-grid {
+    gap: 12px 14px;
+  }
+
+  .kuaijing-app .cost-fee-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1199px) {
+  .kuaijing-app .cost-template-layout,
+  .kuaijing-app .cost-fee-layout,
+  .kuaijing-app .cost-apply-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kuaijing-app .cost-form-grid,
+  .kuaijing-app .cost-template-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kuaijing-app .cost-number-rule {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .kuaijing-app .cost-form-grid,
+  .kuaijing-app .cost-form-grid.is-two,
+  .kuaijing-app .cost-terms-grid,
+  .kuaijing-app .cost-template-filter-grid,
+  .kuaijing-app .cost-overdue-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

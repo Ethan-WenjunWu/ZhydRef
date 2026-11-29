@@ -19,6 +19,7 @@ and 390×844 (DPR 3, mobile emulation).
 | `/orgs/#/index` → 招商管理 left menu | `/orgs/investment/<slug>` (19 routes) | `src/app/orgs/investment/[slug]/page.tsx`, `app/InvestShell.tsx`, `investment/InvestPages.tsx`, `investment/*.tsx` |
 | `/orgs/#/index` → 客商管理 left menu | `/orgs/customer/<slug>` (7 routes) | `src/app/orgs/customer/[slug]/page.tsx`, `app/CustomerShell.tsx`, `customer/CustomerPages.tsx`, `customer/*.tsx` |
 | `/orgs/#/index` → 业务财务 left menu | `/orgs/finance/<slug>` (33 routes) | `src/app/orgs/finance/[slug]/page.tsx`, `app/FinanceShell.tsx`, `finance/FinancePages.tsx`, `finance/*.tsx` |
+| `/orgs/#/index` → 成本管理 left menu | `/orgs/cost/<slug>` (24 routes) | `src/app/orgs/cost/[slug]/page.tsx`, `app/CostShell.tsx`, `cost/CostPages.tsx`, `cost/pages/*.tsx` |
 | 招商平台 (new window) | `/platform` | `src/app/platform/page.tsx`, `platform/PlatformPage.tsx` |
 | `/orgs/#/index` → 系统设置 left menu | `/orgs/settings/<slug>` (20 routes) | `src/app/orgs/settings/[slug]/page.tsx`, `app/SettingsShell.tsx`, `SettingsPages.tsx`, `SettingsUI.tsx` |
 | `/orgs/#/index` → 行政办公 left menu | `/orgs/office/<slug>` (16 routes) | `src/app/orgs/office/[slug]/page.tsx`, `app/OfficeShell.tsx`, `office/OfficePages.tsx`, `office/*.tsx` |
@@ -309,6 +310,50 @@ Major interaction work:
 - My-assets dashboard, applications and approvals are wired; purchase dashboard
   keeps the captured statistics and pending-approval summary.
 
+## 成本管理 (A9) — all 19 pages and click-through routes
+
+The cost shell selects 成本管理 and reproduces the five captured sidebar groups.
+The 19 menu pages plus 创建服务合同/创建采购合同/新建付款账单/新增模板/
+客户预存 are routed under `/orgs/cost/<slug>`.
+
+| Group | Pages / local routes |
+| --- | --- |
+| 服务合同 | 合同管理 `contracts`、变更管理 `contract-change`、续签管理 `contract-renew`、合同解除 `contract-terminate`、创建服务合同 `contract-new` |
+| 账单管理 | 应付账单 `payable`、付款流水 `payment-stream`、收款流水 `receipt-stream`、逾期账单 `overdue`、费用类型 `fee-types`、新建付款账单 `bill-new`、客户预存 `customer-deposit` |
+| 预算管理 | 预算科目 `budget-subject`、预算方案 `budget-plan`、预算报表 `budget-report` |
+| 合同设置 | 合同条款类型 `clause-types`、合同到期提醒 `expire-reminder`、合同解除模板 `terminate-template`、合同创建模板 `create-template`、新增模板 `template-new` |
+| 采购管理 | 采购申请 `purchase-apply`、采购订单 `purchase-order`、采购合同 `purchase-contract`、创建采购合同 `purchase-contract-new` |
+
+Deep work:
+
+- 服务合同 pages share one list shell with a nested status panel
+  (合同管理 全部/执行前/执行中/已终止/作废; 变更/续签/解除 use the source's
+  audit states), a collapsed filter card with 11 fields, and the 15-column
+  contract table. 采购合同 uses 6 filters, 12 columns, and a split
+  `+ 合同` menu (从采购订单创建 / 直接创建合同).
+- 创建服务合同/创建采购合同 reproduce the three steps (基本信息 → 费用条款 →
+  合同文本) with source labels, 乙方信息, 合同标签/拓展字段, 保证金/含税/费用
+  sections, 备注条款, 生成账单明细, and the attachment table. Steps are
+  directly clickable and the footer stays pinned.
+- 应付账单: chips (账单状态/应付开始时间/应付结束时间), 6 KPI cells, 24-column
+  table, 隐藏未到应付期 toggle, and `+ 账单` → 新建付款账单 (10 fields, 附件,
+  footer actions). 付款/收款流水: 16 filters in a 6-column grid, 4 match KPI
+  cells, 16/18-column tables, 客户预存 route, and the 新建收支流水 drawer.
+- 客户预存 reproduces 业户预存 with 预存项设置/预存记录 tabs and the two captured
+  project rows. 逾期账单 reproduces the three centered KPIs, 10 filters and the
+  21-column table.
+- 费用类型 is a split page (费用分类 list + fee table) with 新建分类,
+  新建费用类型/编辑, 删除 confirmation and the 拓展字段 drawer. 预算科目/方案
+  打开 their source modals (新增科目, 新增预算方案 with control/warning rules).
+- 合同条款类型 has 服务条款/采购条款 tabs, the source rows, and the
+  添加服务/采购条款类型 drawer. 合同到期提醒 uses the two-step 添加提醒规则
+  modal (90 自然日 default). 合同解除模板 opens the upload drawer;
+  合同创建模板 opens the full 新增模板 form with 合同编号 preview and
+  模板适用范围.
+- 采购申请 opens 新增采购单据 (物料/固定资产/其他物品 tabs, 物料明细, 附件).
+  采购订单 reproduces 从采购申请创建 and 直接创建订单 modals. All cost data is
+  the captured empty/demo state held in page-level React state with no API layer.
+
 ## 资源管理 (A3) — all 15 pages
 
 The resource shell selects 资源管理 with the source's flat sidebar:
@@ -470,7 +515,22 @@ Screenshots live in `docs/design-references/`:
   `data-source-overview.png`, `data-source-datav-select.png`, `data-source-datav-lease.png`,
   `asset-source-overview.png`,
   `resource-source-rent.png`, `resource-source-projects.png`,
-  `invest-source-clues.png`, `invest-source-platform.png`
+  `invest-source-clues.png`, `invest-source-platform.png`,
+  `cost-source-contracts.png`, `cost-source-change.png`, `cost-source-renew.png`,
+  `cost-source-termination.png`, `cost-source-payable.png`,
+  `cost-source-payment-stream.png`, `cost-source-receipt-stream.png`,
+  `cost-source-overdue.png`, `cost-source-fee-types.png`,
+  `cost-source-budget-subject.png`, `cost-source-budget-plan.png`,
+  `cost-source-budget-report.png`, `cost-source-clause-types.png`,
+  `cost-source-clause-types-purchase.png`, `cost-source-clause-type-add.png`,
+  `cost-source-expire-reminder.png`, `cost-source-expire-reminder-add.png`,
+  `cost-source-expire-reminder-step2.png`, `cost-source-termination-template.png`,
+  `cost-source-termination-template-add.png`, `cost-source-create-template.png`,
+  `cost-source-create-template-add.png`, `cost-source-purchase-apply.png`,
+  `cost-source-purchase-order.png`, `cost-source-purchase-contract.png`,
+  `cost-source-contract-new.png`, `cost-source-contract-step2.png`,
+  `cost-source-contract-step1-full.png`, `cost-source-contract-step2-bottom.png`,
+  `cost-source-contract-step3.png`
 - Local: `kuaijing-local-initial.png`, `kuaijing-local-password.png`,
   `kuaijing-local-filled.png`, `kuaijing-local-wechat.png`,
   `kuaijing-local-wecom-modal.png`, `kuaijing-local-lang.png`,
@@ -490,4 +550,9 @@ Screenshots live in `docs/design-references/`:
   `data-local-overview.png`, `data-local-floorplan.png`, `data-local-financial.png`, `data-local-datav-overview.png`,
   `asset-local-overview.png`, `asset-local-list.png`, `asset-local-label.png`,
   `resource-local-rent.png`, `resource-local-projects.png`,
-  `invest-local-clues.png`, `invest-local-platform.png`
+  `invest-local-clues.png`, `invest-local-platform.png`,
+  `cost-local-contracts.png`, `cost-local-payable.png`,
+  `cost-local-payment-stream.png`, `cost-local-fee-types.png`,
+  `cost-local-clause-types.png`, `cost-local-purchase-order.png`,
+  `cost-local-budget-subject.png`, `cost-local-contract-new.png`,
+  `cost-local-expire-reminder.png`

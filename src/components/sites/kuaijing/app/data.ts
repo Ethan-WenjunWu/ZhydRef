@@ -1021,6 +1021,113 @@ export function financeHref(key: string): string | undefined {
   return page ? `/orgs/finance/${page.slug}` : undefined;
 }
 
+export const COST_SIDEBAR: SidebarNode[] = [
+  {
+    type: "group",
+    key: "menu-serviceContract-32224",
+    name: "服务合同",
+    icon: "org-menu-zichanhetong",
+    children: [
+      { type: "page", key: "menu-cost-contracts", name: "合同管理", icon: "org-menu-zichanhetong" },
+      { type: "page", key: "menu-cost-contract-change", name: "变更管理", icon: "org-menu-biangenglingyongren" },
+      { type: "page", key: "menu-cost-contract-renew", name: "续签管理", icon: "org-menu-zushouhetong" },
+      { type: "page", key: "menu-cost-contract-terminate", name: "合同解除", icon: "org-menu-hetongtuizuxieyi" },
+    ],
+  },
+  {
+    type: "group",
+    key: "menu-financialManagement-34224",
+    name: "账单管理",
+    icon: "org-menu-zichanzhangdan",
+    children: [
+      { type: "page", key: "menu-cost-payable", name: "应付账单", icon: "org-menu-shoufukuan" },
+      { type: "page", key: "menu-cost-payment-stream", name: "付款流水", icon: "org-menu-shoufukuan" },
+      { type: "page", key: "menu-cost-receipt-stream", name: "收款流水", icon: "org-menu-shoufukuan" },
+      { type: "page", key: "menu-cost-overdue", name: "逾期账单", icon: "org-menu-shoufeiguanli" },
+      { type: "page", key: "menu-cost-fee-types", name: "费用类型", icon: "org-menu-shezhi" },
+    ],
+  },
+  {
+    type: "group",
+    key: "menu-budgetManagement-33252",
+    name: "预算管理",
+    icon: "org-menu-caiwubaobiao",
+    children: [
+      { type: "page", key: "menu-cost-budget-subject", name: "预算科目", icon: "org-menu-caiwubaobiao" },
+      { type: "page", key: "menu-cost-budget-plan", name: "预算方案", icon: "org-menu-caiwubaobiao" },
+      { type: "page", key: "menu-cost-budget-report", name: "预算报表", icon: "org-menu-caiwubaobiao" },
+    ],
+  },
+  {
+    type: "group",
+    key: "menu-contractSetup-33224",
+    name: "合同设置",
+    icon: "org-menu-hetongshezhi",
+    children: [
+      { type: "page", key: "menu-cost-clause-types", name: "合同条款类型", icon: "org-menu-hetongtiaokuanleixing" },
+      { type: "page", key: "menu-cost-expire-reminder", name: "合同到期提醒", icon: "org-menu-hetongdaoqitixing" },
+      { type: "page", key: "menu-cost-terminate-template", name: "合同解除模板", icon: "org-menu-hetongtuizuxieyi" },
+      { type: "page", key: "menu-cost-create-template", name: "合同创建模板", icon: "org-menu-hetongchuangjianmuban" },
+    ],
+  },
+  {
+    type: "group",
+    key: "menu-purchaseManagement-32252",
+    name: "采购管理",
+    icon: "org-menu-caigouguanli",
+    children: [
+      { type: "page", key: "menu-cost-purchase-apply", name: "采购申请", icon: "org-menu-qinggoushenqingdan" },
+      { type: "page", key: "menu-cost-purchase-order", name: "采购订单", icon: "org-menu-caigoudingdan" },
+      { type: "page", key: "menu-cost-purchase-contract", name: "采购合同", icon: "org-menu-caigouhetong" },
+    ],
+  },
+];
+
+export type CostPage = {
+  id: string;
+  key: string;
+  name: string;
+  icon: string;
+  slug: string;
+  sidebarKey: string;
+};
+
+export const COST_PAGES: CostPage[] = [
+  { id: "01", key: "menu-cost-contracts", name: "合同管理", icon: "org-menu-zichanhetong", slug: "contracts", sidebarKey: "menu-cost-contracts" },
+  { id: "02", key: "menu-cost-contract-change", name: "变更管理", icon: "org-menu-biangenglingyongren", slug: "contract-change", sidebarKey: "menu-cost-contract-change" },
+  { id: "03", key: "menu-cost-contract-renew", name: "续签管理", icon: "org-menu-zushouhetong", slug: "contract-renew", sidebarKey: "menu-cost-contract-renew" },
+  { id: "04", key: "menu-cost-contract-terminate", name: "合同解除", icon: "org-menu-hetongtuizuxieyi", slug: "contract-terminate", sidebarKey: "menu-cost-contract-terminate" },
+  { id: "05", key: "menu-cost-payable", name: "应付账单", icon: "org-menu-shoufukuan", slug: "payable", sidebarKey: "menu-cost-payable" },
+  { id: "06", key: "menu-cost-payment-stream", name: "付款流水", icon: "org-menu-shoufukuan", slug: "payment-stream", sidebarKey: "menu-cost-payment-stream" },
+  { id: "07", key: "menu-cost-receipt-stream", name: "收款流水", icon: "org-menu-shoufukuan", slug: "receipt-stream", sidebarKey: "menu-cost-receipt-stream" },
+  { id: "08", key: "menu-cost-overdue", name: "逾期账单", icon: "org-menu-shoufeiguanli", slug: "overdue", sidebarKey: "menu-cost-overdue" },
+  { id: "09", key: "menu-cost-fee-types", name: "费用类型", icon: "org-menu-shezhi", slug: "fee-types", sidebarKey: "menu-cost-fee-types" },
+  { id: "10", key: "menu-cost-budget-subject", name: "预算科目", icon: "org-menu-caiwubaobiao", slug: "budget-subject", sidebarKey: "menu-cost-budget-subject" },
+  { id: "11", key: "menu-cost-budget-plan", name: "预算方案", icon: "org-menu-caiwubaobiao", slug: "budget-plan", sidebarKey: "menu-cost-budget-plan" },
+  { id: "12", key: "menu-cost-budget-report", name: "预算报表", icon: "org-menu-caiwubaobiao", slug: "budget-report", sidebarKey: "menu-cost-budget-report" },
+  { id: "13", key: "menu-cost-clause-types", name: "合同条款类型", icon: "org-menu-hetongtiaokuanleixing", slug: "clause-types", sidebarKey: "menu-cost-clause-types" },
+  { id: "14", key: "menu-cost-expire-reminder", name: "合同到期提醒", icon: "org-menu-hetongdaoqitixing", slug: "expire-reminder", sidebarKey: "menu-cost-expire-reminder" },
+  { id: "15", key: "menu-cost-terminate-template", name: "合同解除模板", icon: "org-menu-hetongtuizuxieyi", slug: "terminate-template", sidebarKey: "menu-cost-terminate-template" },
+  { id: "16", key: "menu-cost-create-template", name: "合同创建模板", icon: "org-menu-hetongchuangjianmuban", slug: "create-template", sidebarKey: "menu-cost-create-template" },
+  { id: "17", key: "menu-cost-purchase-apply", name: "采购申请", icon: "org-menu-qinggoushenqingdan", slug: "purchase-apply", sidebarKey: "menu-cost-purchase-apply" },
+  { id: "18", key: "menu-cost-purchase-order", name: "采购订单", icon: "org-menu-caigoudingdan", slug: "purchase-order", sidebarKey: "menu-cost-purchase-order" },
+  { id: "19", key: "menu-cost-purchase-contract", name: "采购合同", icon: "org-menu-caigouhetong", slug: "purchase-contract", sidebarKey: "menu-cost-purchase-contract" },
+  { id: "20", key: "menu-cost-contract-new", name: "创建服务合同", icon: "org-menu-zichanhetong", slug: "contract-new", sidebarKey: "menu-cost-contracts" },
+  { id: "21", key: "menu-cost-purchase-contract-new", name: "创建采购合同", icon: "org-menu-caigouhetong", slug: "purchase-contract-new", sidebarKey: "menu-cost-purchase-contract" },
+  { id: "22", key: "menu-cost-bill-new", name: "新建付款账单", icon: "org-menu-shoufukuan", slug: "bill-new", sidebarKey: "menu-cost-payable" },
+  { id: "23", key: "menu-cost-template-new", name: "新增模板", icon: "org-menu-hetongchuangjianmuban", slug: "template-new", sidebarKey: "menu-cost-create-template" },
+  { id: "24", key: "menu-cost-customer-deposit", name: "客户预存", icon: "org-menu-shoufukuan", slug: "customer-deposit", sidebarKey: "menu-cost-payment-stream" },
+];
+
+export const COST_PAGE_BY_KEY = Object.fromEntries(
+  COST_PAGES.map((page) => [page.key, page]),
+);
+
+export function costHref(key: string): string | undefined {
+  const page = COST_PAGES.find((item) => item.key === key);
+  return page ? `/orgs/cost/${page.slug}` : undefined;
+}
+
 export const WORKBENCH_CARDS: WorkbenchCard[] = [
   { title: "合同待审批", value: "0", moreLabel: "查看更多>>", image: "/sites/kuaijing/workbench/cards/approval_contract.jpg" },
   { title: "合同即将到期", value: "0", moreLabel: "查看详情>>", image: "/sites/kuaijing/workbench/cards/contract.jpg" },
