@@ -1358,3 +1358,56 @@ export const EXPIRY_MESSAGE =
 
 // The captured page shows November 2026 with 27 highlighted.
 export const CALENDAR_REFERENCE = new Date(2026, 10, 27);
+
+/* A12 智慧物联 ------------------------------------------------------------- */
+
+export const IOT_SIDEBAR: SidebarNode[] = [
+  { type: "page", key: "menu-workIOTCenter-410002", name: "统一设备管理", icon: "org-menu-shebeixunjian" },
+  { type: "page", key: "menu-workPark-210002", name: "智慧停车场", icon: "org-menu-cheweifangtaitu" },
+  { type: "page", key: "menu-workVisitorEquipment-200009", name: "人脸识别门禁", icon: "org-menu-zuke" },
+  { type: "page", key: "menu-videoMonitorEquipmentManage-340003", name: "视频监控", icon: "org-caozuo-wailian" },
+  { type: "page", key: "menu-smartLock-340004", name: "智能门锁", icon: "org-menu-kongjian" },
+  { type: "page", key: "menu-SmartFirefighting-341033", name: "智能消防", icon: "org-menu-anfangxungeng" },
+  { type: "page", key: "menu-chargeEquipment-340002", name: "智能充电桩", icon: "org-menu-shoufukuan" },
+  { type: "page", key: "menu-smartEleList-301018", name: "智能电表", icon: "org-menu-shuidianchaobiao" },
+  { type: "page", key: "menu-smartWaterList-300005", name: "智能水表", icon: "org-menu-shuidianchaobiao" },
+  { type: "page", key: "menu-airQuality-340005", name: "空气质量监测", icon: "org-menu-yunyingguanli" },
+  { type: "page", key: "menu-airConditioning-310002", name: "空调智能控制", icon: "org-menu-kongtiaoshenqing" },
+  { type: "page", key: "menu-InformationDelivery-341038", name: "信息发布", icon: "org-menu-xiaoxi" },
+  { type: "page", key: "menu-switchCircuitControl-310003", name: "智能开关", icon: "org-menu-caidanguanli" },
+  { type: "page", key: "menu-robotEquipment-341042", name: "智能机器人", icon: "org-menu-shebeixunjian" },
+];
+
+export type IotPage = {
+  id: string;
+  key: string;
+  name: string;
+  icon: string;
+  slug: string;
+};
+
+export const IOT_PAGES: IotPage[] = [
+  { id: "01", key: "menu-workIOTCenter-410002", name: "统一设备管理", icon: "org-menu-shebeixunjian", slug: "unified-devices" },
+  { id: "02", key: "menu-workPark-210002", name: "智慧停车场", icon: "org-menu-cheweifangtaitu", slug: "park" },
+  { id: "03", key: "menu-workVisitorEquipment-200009", name: "人脸识别门禁", icon: "org-menu-zuke", slug: "face-access" },
+  { id: "04", key: "menu-videoMonitorEquipmentManage-340003", name: "视频监控", icon: "org-caozuo-wailian", slug: "video" },
+  { id: "05", key: "menu-smartLock-340004", name: "智能门锁", icon: "org-menu-kongjian", slug: "smart-lock" },
+  { id: "06", key: "menu-SmartFirefighting-341033", name: "智能消防", icon: "org-menu-anfangxungeng", slug: "fire" },
+  { id: "07", key: "menu-chargeEquipment-340002", name: "智能充电桩", icon: "org-menu-shoufukuan", slug: "charger" },
+  { id: "08", key: "menu-smartEleList-301018", name: "智能电表", icon: "org-menu-shuidianchaobiao", slug: "electric-meter" },
+  { id: "09", key: "menu-smartWaterList-300005", name: "智能水表", icon: "org-menu-shuidianchaobiao", slug: "water-meter" },
+  { id: "10", key: "menu-airQuality-340005", name: "空气质量监测", icon: "org-menu-yunyingguanli", slug: "air-quality" },
+  { id: "11", key: "menu-airConditioning-310002", name: "空调智能控制", icon: "org-menu-kongtiaoshenqing", slug: "aircon" },
+  { id: "12", key: "menu-InformationDelivery-341038", name: "信息发布", icon: "org-menu-xiaoxi", slug: "info-release" },
+  { id: "13", key: "menu-switchCircuitControl-310003", name: "智能开关", icon: "org-menu-caidanguanli", slug: "smart-switch" },
+  { id: "14", key: "menu-robotEquipment-341042", name: "智能机器人", icon: "org-menu-shebeixunjian", slug: "robot" },
+];
+
+export const IOT_PAGE_BY_KEY = Object.fromEntries(
+  IOT_PAGES.map((page) => [page.key, page]),
+);
+
+export function iotHref(key: string): string | undefined {
+  const page = IOT_PAGE_BY_KEY[key];
+  return page ? `/orgs/iot/${page.slug}` : undefined;
+}

@@ -158,22 +158,31 @@ URL 始终为 `#/index`；以下为该账号可见的菜单。
 - 人才招聘 `menu-workHrRecruit-370004`
 - 邮箱管理 `menu-workMail-400002`
 
-## A12 智慧物联（14 页）
+## A12 智慧物联（14 个一级菜单，90+ 个页面）
 
-- 统一设备管理 `menu-workIOTCenter-410002`
+- 统一设备管理 `menu-workIOTCenter-410002`：综合概况、设备监控、告警管理（内层标签页）；告警设置抽屉含确认通知配置、上报工单配置、设备离线告警配置
 - 智慧停车场 `menu-workPark-210002`
-- 人脸识别门禁 `menu-workVisitorEquipment-200009`
-- 视频监控 `menu-videoMonitorEquipmentManage-340003`
-- 智能门锁 `menu-smartLock-340004`
-- 智能消防 `menu-SmartFirefighting-341033`
-- 智能充电桩 `menu-chargeEquipment-340002`
-- 智能电表 `menu-smartEleList-301018`
-- 智能水表 `menu-smartWaterList-300005`
-- 空气质量监测 `menu-airQuality-340005`
-- 空调智能控制 `menu-airConditioning-310002`
-- 信息发布 `menu-InformationDelivery-341038`
-- 智能开关 `menu-switchCircuitControl-310003`
-- 智能机器人 `menu-robotEquipment-341042`
+  - 数据概览
+  - 岗亭/监控（新窗口）：云端岗亭、车场监控
+  - 车场管理：车场列表、计费规则、相机管理、车道管理、异常记录
+  - 车辆管理：车辆列表、月租车辆、储值车辆、内部车辆、登记临时车辆、黑名单管理
+  - 停车管理：入场记录、出场记录、在场车辆、抓拍记录
+  - 订单管理：临停订单、月租订单、储值订单、抵扣记录
+  - 优惠券管理：储值商户、买券商户、购券流水、优惠券记录
+  - 统计分析：收费员日报、收费员月报、停车场日报、停车场月报
+  - 智能硬件：数据看板（新窗口大屏）、车位相机、地磁管理、指示灯管理、灯光管理、摄像头管理
+  - 系统设置：管理员列表、免费原因、线下收款方式、显屏规则
+- 人脸识别门禁 `menu-workVisitorEquipment-200009`：设备列表、参数配置、添加设备
+- 视频监控 `menu-videoMonitorEquipmentManage-340003`：数据看板、设备管理、设备告警列表、视频管理中台、通道列表、通知设置、位置标签
+- 智能门锁 `menu-smartLock-340004`：门锁管理、授权中心（IC卡管理、指纹管理）、查询统计（设备记录）
+- 智能消防 `menu-SmartFirefighting-341033`：数据看板、设备管理、阈值规则、告警管理、位置标签
+- 智能充电桩 `menu-chargeEquipment-340002`：设备管理、属性设置、月卡管理、月卡订单、充电订单、退款订单、站点管理、用户余额、提现申请、管理员设置
+- 智能电表 `menu-smartEleList-301018` / 智能水表 `menu-smartWaterList-300005`：表管理、能耗统计、智能表（智能电表、智能水表）、网关管理、充值记录、阈值提醒、参数设置、系统设置（表种类管理、抄表计划、价格标准）
+- 空气质量监测 `menu-airQuality-340005`：设备列表、新增设备
+- 空调智能控制 `menu-airConditioning-310002`：数据概览、设备控制、设备管理（网关管理、设备管理）、电量统计、系统设置（参数配置）
+- 信息发布 `menu-InformationDelivery-341038`：设备管理、节目单管理
+- 智能开关 `menu-switchCircuitControl-310003`：设备控制、设备管理（网关管理、设备管理）、场景管理
+- 智能机器人 `menu-robotEquipment-341042`：机器人管理、派件记录、参数设置
 
 ## A13 系统设置（20 页）
 

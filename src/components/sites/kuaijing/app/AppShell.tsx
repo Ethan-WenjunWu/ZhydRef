@@ -17,6 +17,7 @@ import {
   FINANCE_PAGE_BY_KEY,
   DATA_PAGE_BY_KEY,
   INVEST_PAGE_BY_KEY,
+  IOT_PAGE_BY_KEY,
   NOTICES,
   OFFICE_PAGE_BY_KEY,
   OPERATION_PAGE_BY_KEY,
@@ -30,6 +31,7 @@ import {
   financeHref,
   dataHref,
   investHref,
+  iotHref,
   officeHref,
   operationHref,
   propertyHref,
@@ -193,6 +195,7 @@ export function AppShell({
       activeTopKey === "menu-rent-30003" ||
       activeTopKey === "menu-bill-30007" ||
       activeTopKey === "menu-costManagement-31224" ||
+      activeTopKey === "menu-iot-30011" ||
       (activeTopKey === "menu-home-30004" && DATA_PAGE_BY_KEY[activeLeafKey])
     ) {
       openSiteTab(currentTabKey);
@@ -291,6 +294,8 @@ export function AppShell({
       router.push("/orgs/finance/receivable");
     } else if (key === "menu-costManagement-31224") {
       router.push("/orgs/cost/contracts");
+    } else if (key === "menu-iot-30011") {
+      router.push("/orgs/iot/unified-devices");
     }
     setOverflowOpen(false);
   };
@@ -313,6 +318,7 @@ export function AppShell({
     activeTopKey === "menu-rent-30003" ||
     activeTopKey === "menu-bill-30007" ||
     activeTopKey === "menu-costManagement-31224" ||
+    activeTopKey === "menu-iot-30011" ||
     isDataPage;
   const moduleTabKeys = openTabs.filter((key) => key !== WORKBENCH_TAB);
   if (
@@ -524,7 +530,7 @@ export function AppShell({
               ) : null}
 
               {(hydrated || !activeTabKey ? moduleTabKeys : []).map((key) => {
-                const page = SETTINGS_PAGE_BY_KEY[key] ?? OFFICE_PAGE_BY_KEY[key] ?? PROPERTY_PAGE_BY_KEY[key] ?? OPERATION_PAGE_BY_KEY[key] ?? DATA_PAGE_BY_KEY[key] ?? ASSET_PAGE_BY_KEY[key] ?? RESOURCE_PAGE_BY_KEY[key] ?? INVEST_PAGE_BY_KEY[key] ?? CUSTOMER_PAGE_BY_KEY[key] ?? FINANCE_PAGE_BY_KEY[key];
+                const page = SETTINGS_PAGE_BY_KEY[key] ?? OFFICE_PAGE_BY_KEY[key] ?? PROPERTY_PAGE_BY_KEY[key] ?? OPERATION_PAGE_BY_KEY[key] ?? DATA_PAGE_BY_KEY[key] ?? ASSET_PAGE_BY_KEY[key] ?? RESOURCE_PAGE_BY_KEY[key] ?? INVEST_PAGE_BY_KEY[key] ?? CUSTOMER_PAGE_BY_KEY[key] ?? FINANCE_PAGE_BY_KEY[key] ?? IOT_PAGE_BY_KEY[key];
                 const active = !isWorkbench && key === currentTabKey;
                 const name = page?.name ?? (active ? tabTitle : key);
                 const icon = page?.icon ?? tabIcon;
@@ -534,7 +540,7 @@ export function AppShell({
                     ref={active ? activeTabRef : undefined}
                     className={`ka-tab${active ? " is-active" : ""}`}
                     onClick={() => {
-                      const href = settingsHref(key) ?? officeHref(key) ?? propertyHref(key) ?? operationHref(key) ?? dataHref(key) ?? assetHref(key) ?? resourceHref(key) ?? investHref(key) ?? customerHref(key) ?? financeHref(key);
+                      const href = settingsHref(key) ?? officeHref(key) ?? propertyHref(key) ?? operationHref(key) ?? dataHref(key) ?? assetHref(key) ?? resourceHref(key) ?? investHref(key) ?? customerHref(key) ?? financeHref(key) ?? iotHref(key);
                       if (href) router.push(href);
                     }}
                   >
