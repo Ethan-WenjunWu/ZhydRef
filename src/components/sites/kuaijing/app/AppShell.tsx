@@ -58,6 +58,8 @@ import {
 import "./kuaijing-app.css";
 
 const TOP_ITEM_WIDTH = 105;
+const TOP_MORE_WIDTH = 97;
+const TOP_MORE_GAP = 7;
 const WORKBENCH_TAB = "menu-workbench-999999999";
 const SERVER_TABS = [WORKBENCH_TAB];
 
@@ -163,6 +165,7 @@ export function AppShell({
   });
   const [visibleCount, setVisibleCount] = useState(TOP_MODULES.length);
   const [overflowOpen, setOverflowOpen] = useState(false);
+  const [dropdownPos, setDropdownPos] = useState({ top: 56, left: 0 });
   const [tabMenuOpen, setTabMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [noticeTab, setNoticeTab] = useState(0);
@@ -179,6 +182,8 @@ export function AppShell({
 
   const topMenuRef = useRef<HTMLDivElement>(null);
   const overflowRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const overflowCloseTimer = useRef<number | null>(null);
   const tabMenuRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef<HTMLDivElement>(null);
 
@@ -210,15 +215,57 @@ export function AppShell({
     const el = topMenuRef.current;
     if (!el) return;
     const update = () => {
-      const fit = Math.floor(el.clientWidth / TOP_ITEM_WIDTH);
-      const next = Math.max(1, Math.min(TOP_MODULES.length, fit - 1));
+      const width = el.clientWidth;
+      const total = TOP_MODULES.length;
+      const fitted =
+        total * TOP_ITEM_WIDTH <= width
+          ? total
+          : Math.floor((width - TOP_MORE_WIDTH) / TOP_ITEM_WIDTH);
+      const next = Math.max(0, Math.min(total, fitted));
       setVisibleCount(next);
+      if (next >= total) setOverflowOpen(false);
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
     return () => observer.disconnect();
   }, [collapsed]);
+
+  useEffect(
+    () => () => {
+      if (overflowCloseTimer.current !== null) {
+        window.clearTimeout(overflowCloseTimer.current);
+      }
+    },
+    [],
+  );
+
+  const cancelOverflowClose = () => {
+    if (overflowCloseTimer.current !== null) {
+      window.clearTimeout(overflowCloseTimer.current);
+      overflowCloseTimer.current = null;
+    }
+  };
+
+  const openOverflowMenu = () => {
+    cancelOverflowClose();
+    const rect = moreButtonRef.current?.getBoundingClientRect();
+    if (rect) {
+      setDropdownPos({
+        top: rect.bottom + TOP_MORE_GAP,
+        left: rect.left + 20,
+      });
+    }
+    setOverflowOpen(true);
+  };
+
+  const scheduleOverflowClose = () => {
+    cancelOverflowClose();
+    overflowCloseTimer.current = window.setTimeout(() => {
+      overflowCloseTimer.current = null;
+      setOverflowOpen(false);
+    }, 100);
+  };
 
   useEffect(() => {
     if (!overflowOpen) return;
@@ -227,8 +274,18 @@ export function AppShell({
         setOverflowOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOverflowOpen(false);
+    };
+    const handleResize = () => setOverflowOpen(false);
     document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [overflowOpen]);
 
   useEffect(() => {
@@ -418,18 +475,31 @@ export function AppShell({
             </button>
           ))}
           {showMore ? (
-            <div className="ka-top-more" ref={overflowRef}>
+            <div
+              className={`ka-top-more${overflowOpen ? " is-open" : ""}`}
+              ref={overflowRef}
+              onMouseEnter={openOverflowMenu}
+              onMouseLeave={scheduleOverflowClose}
+            >
               <button
+                ref={moreButtonRef}
                 type="button"
-                className="ka-top-item ka-top-more-btn"
-                onClick={() => setOverflowOpen((open) => !open)}
+                className={`ka-top-item ka-top-more-btn${
+                  overflowOpen ? " is-open" : ""
+                }`}
+                onClick={openOverflowMenu}
                 aria-expanded={overflowOpen}
+                aria-haspopup="menu"
               >
                 <SpriteIcon name="org-menu-shezhi" className="ka-top-icon" />
                 <span className="ka-top-text">更多</span>
               </button>
               {overflowOpen ? (
-                <div className="ka-more-dropdown" role="menu">
+                <div
+                  className="ka-more-dropdown"
+                  role="menu"
+                  style={{ top: dropdownPos.top, left: dropdownPos.left }}
+                >
                   {hiddenModules.map((module) => (
                     <button
                       key={module.key}
