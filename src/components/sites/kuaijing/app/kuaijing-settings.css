@@ -970,6 +970,53 @@
   font-size: 14px;
 }
 
+.kuaijing-app .sk-help-tip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 5px;
+  color: inherit;
+  vertical-align: -1px;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-help-tip svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.sk-tooltip {
+  position: fixed;
+  z-index: 1300;
+  box-sizing: border-box;
+  width: 250px;
+  padding: 6px 8px;
+  color: #fff;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 2px;
+}
+
+.sk-tooltip::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
+  content: "";
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
 .kuaijing-app .sk-member-status {
   display: flex;
   align-items: center;

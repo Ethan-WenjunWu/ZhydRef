@@ -24,6 +24,7 @@ import {
   CheckCell,
   Field,
   FormRow,
+  HelpTip,
   InnerMenu,
   MoreMenu,
   SearchActions,
@@ -33,6 +34,7 @@ import {
 /* 01 企业信息 ------------------------------------------------------------- */
 
 const PORTAL_OPTIONS = ["不启用", "登录后先进入门户", "在后台首页中使用门户"];
+const NOTICE_OPTIONS = ["全部", "待办类", "待阅类", "关闭"];
 
 export function CompanyInfoPage() {
   const [active, setActive] = useState(0);
@@ -42,8 +44,8 @@ export function CompanyInfoPage() {
   const [portalMode, setPortalMode] = useState(PORTAL_OPTIONS[0]);
   const [watermark, setWatermark] = useState(false);
   const [realName, setRealName] = useState(false);
-  const [emailNotice, setEmailNotice] = useState(false);
-  const [smsNotice, setSmsNotice] = useState(false);
+  const [emailNoticeMode, setEmailNoticeMode] = useState(NOTICE_OPTIONS[3]);
+  const [smsNoticeMode, setSmsNoticeMode] = useState(NOTICE_OPTIONS[3]);
   const { show, node } = useSkMessage();
 
   const copyInvite = async () => {
@@ -175,16 +177,21 @@ export function CompanyInfoPage() {
                 save();
               }}
             >
-              <FormRow label="企业水印">
+              <FormRow
+                label={
+                  <>
+                    企业水印
+                    <HelpTip text="机构后台页面背景是否添加企业水印，修改配置后手动刷新页面即可生效。" />
+                  </>
+                }
+              >
                 <div className="sk-inner-switch-row">
                   <SkSwitch checked={watermark} onChange={setWatermark} />
-                  <span className="sk-inner-switch-label">{watermark ? "开启" : "关闭"}</span>
                 </div>
               </FormRow>
               <FormRow label="是否可修改真实姓名">
                 <div className="sk-inner-switch-row">
                   <SkSwitch checked={realName} onChange={setRealName} />
-                  <span className="sk-inner-switch-label">{realName ? "开启" : "关闭"}</span>
                 </div>
               </FormRow>
               <div className="sk-form-actions">
@@ -204,18 +211,18 @@ export function CompanyInfoPage() {
               }}
             >
               <FormRow label="站内信邮件通知">
-                <div className="sk-inner-switch-row">
-                  <SkSwitch checked={emailNotice} onChange={setEmailNotice} />
-                  <span className="sk-inner-switch-label">
-                    {emailNotice ? "开启" : "关闭"}
-                  </span>
-                </div>
+                <SkSelect
+                  value={emailNoticeMode}
+                  options={NOTICE_OPTIONS}
+                  onChange={setEmailNoticeMode}
+                />
               </FormRow>
               <FormRow label="站内信短信通知">
-                <div className="sk-inner-switch-row">
-                  <SkSwitch checked={smsNotice} onChange={setSmsNotice} />
-                  <span className="sk-inner-switch-label">{smsNotice ? "开启" : "关闭"}</span>
-                </div>
+                <SkSelect
+                  value={smsNoticeMode}
+                  options={NOTICE_OPTIONS}
+                  onChange={setSmsNoticeMode}
+                />
               </FormRow>
               <div className="sk-form-actions">
                 <SkButton variant="primary" className="sk-save-btn" onClick={save}>
