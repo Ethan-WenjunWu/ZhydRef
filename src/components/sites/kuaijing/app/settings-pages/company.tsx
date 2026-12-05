@@ -32,12 +32,14 @@ import {
 
 /* 01 企业信息 ------------------------------------------------------------- */
 
+const PORTAL_OPTIONS = ["不启用", "登录后先进入门户", "在后台首页中使用门户"];
+
 export function CompanyInfoPage() {
   const [active, setActive] = useState(0);
   const [invite, setInvite] = useState("ZHJA1W1A");
   const [logo, setLogo] = useState("");
   const [squareLogo, setSquareLogo] = useState("");
-  const [portalEnabled, setPortalEnabled] = useState(false);
+  const [portalMode, setPortalMode] = useState(PORTAL_OPTIONS[0]);
   const [watermark, setWatermark] = useState(false);
   const [realName, setRealName] = useState(false);
   const [emailNotice, setEmailNotice] = useState(false);
@@ -73,10 +75,10 @@ export function CompanyInfoPage() {
           active={active}
           onChange={setActive}
         />
-        <div className="sk-inner-content">
+        <div className="sk-inner-content sk-inner-content-company">
           {active === 0 ? (
             <form
-              className="sk-form"
+              className="sk-form sk-company-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 save();
@@ -144,22 +146,21 @@ export function CompanyInfoPage() {
 
           {active === 1 ? (
             <form
-              className="sk-form"
+              className="sk-form sk-company-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 save();
               }}
             >
               <FormRow label="是否启用门户">
-                <div className="sk-inner-switch-row">
-                  <SkSwitch checked={portalEnabled} onChange={setPortalEnabled} />
-                  <span className="sk-inner-switch-label">
-                    {portalEnabled ? "启用" : "不启用"}
-                  </span>
-                </div>
+                <SkSelect
+                  value={portalMode}
+                  options={PORTAL_OPTIONS}
+                  onChange={setPortalMode}
+                />
               </FormRow>
               <div className="sk-form-actions">
-                <SkButton variant="primary" onClick={save}>
+                <SkButton variant="primary" className="sk-save-btn" onClick={save}>
                   保 存
                 </SkButton>
               </div>
@@ -168,7 +169,7 @@ export function CompanyInfoPage() {
 
           {active === 2 ? (
             <form
-              className="sk-form"
+              className="sk-form sk-company-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 save();
@@ -187,7 +188,7 @@ export function CompanyInfoPage() {
                 </div>
               </FormRow>
               <div className="sk-form-actions">
-                <SkButton variant="primary" onClick={save}>
+                <SkButton variant="primary" className="sk-save-btn" onClick={save}>
                   保 存
                 </SkButton>
               </div>
@@ -196,7 +197,7 @@ export function CompanyInfoPage() {
 
           {active === 3 ? (
             <form
-              className="sk-form"
+              className="sk-form sk-company-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 save();
@@ -217,7 +218,7 @@ export function CompanyInfoPage() {
                 </div>
               </FormRow>
               <div className="sk-form-actions">
-                <SkButton variant="primary" onClick={save}>
+                <SkButton variant="primary" className="sk-save-btn" onClick={save}>
                   保 存
                 </SkButton>
               </div>

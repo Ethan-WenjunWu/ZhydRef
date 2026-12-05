@@ -677,6 +677,46 @@
   max-width: calc(100% - 20px);
 }
 
+.kuaijing-app .sk-inner-content-company {
+  display: flex;
+  flex-direction: column;
+}
+
+.kuaijing-app .sk-company-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+}
+
+.kuaijing-app .sk-company-form > * {
+  flex: 0 0 auto;
+}
+
+.kuaijing-app .sk-company-form .sk-form-label {
+  width: 12.5%;
+  padding-right: 0;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 32px;
+}
+
+.kuaijing-app .sk-company-form .sk-form-label::after {
+  content: ":";
+  margin: 0 8px 0 2px;
+}
+
+.kuaijing-app .sk-company-form .sk-form-control {
+  width: 58.3333%;
+  max-width: none;
+}
+
+.kuaijing-app .sk-company-form .sk-form-actions {
+  margin-top: auto;
+  margin-left: 12.5%;
+}
+
 .kuaijing-app .sk-form-centered {
   width: 735px;
   max-width: calc(100% - 20px);
@@ -1450,19 +1490,18 @@
 
 .kuaijing-app .sk-select-dropdown {
   position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
+  top: calc(100% + 5px);
+  left: -1px;
   z-index: 1200;
   box-sizing: border-box;
-  width: 100%;
+  width: calc(100% + 2px);
   min-width: 120px;
   max-height: 256px;
-  padding: 4px;
+  padding: 4px 0;
   overflow-y: auto;
   background: #fff;
   border-radius: 2px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12),
-    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .kuaijing-app .sk-select-option {
@@ -1470,7 +1509,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 32px;
-  padding: 5px 12px;
+  padding: 5px 8px;
   overflow: hidden;
   color: rgba(0, 0, 0, 0.85);
   font-family: inherit;
@@ -1482,7 +1521,7 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .kuaijing-app .sk-select-option:hover {
@@ -1490,9 +1529,9 @@
 }
 
 .kuaijing-app .sk-select-option.is-selected {
-  color: #2681f3;
+  color: rgba(0, 0, 0, 0.85);
   font-weight: 600;
-  background: #e6f4ff;
+  background: #f0f9ff;
 }
 
 .kuaijing-app .sk-select-empty {
