@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { ACCOUNT } from "../data";
+import { SpriteIcon } from "../icons";
 import {
   SkActionLink,
   SkButton,
@@ -210,7 +211,7 @@ export function MembersPage() {
   const filteredDepts = departments.filter((dept) => dept.name.includes(keyword));
 
   return (
-    <div className="sk-page">
+    <div className="sk-page sk-members-page">
       <SkCard className="sk-members-card">
         <SkTabs items={["成员", "部门", "岗位"]} active={tab} onChange={setTab} />
 
@@ -220,7 +221,9 @@ export function MembersPage() {
               <div className="sk-tree-search">
                 <SkInput placeholder="搜索成员或部门" value={keyword} onChange={setKeyword} />
                 <button type="button" className="sk-tree-search-btn" aria-label="search">
-                  ⌕
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                  </svg>
                 </button>
               </div>
               <div className="sk-tree">
@@ -230,7 +233,7 @@ export function MembersPage() {
                 >
                   <span className="sk-tree-caret">⌄</span>
                   <span>{ACCOUNT.company}</span>
-                  <span className="sk-tree-more">⋯</span>
+                  <span className="sk-tree-more">⋮</span>
                 </div>
                 <div className="sk-tree-group">
                   {treeMatches("后勤部") ? (
@@ -241,7 +244,7 @@ export function MembersPage() {
                       >
                         <span className="sk-tree-caret">⌄</span>
                         <span>后勤部</span>
-                        <span className="sk-tree-more">⋯</span>
+                        <span className="sk-tree-more">⋮</span>
                       </div>
                       {DEPT_GROUPS.filter(treeMatches).map((name) => (
                         <div
@@ -251,9 +254,9 @@ export function MembersPage() {
                           }`}
                           onClick={() => setSelectedDept(name)}
                         >
-                          <span className="sk-tree-person">♙</span>
+                          <SpriteIcon name="org-menu-chengyuanguanli" className="sk-tree-person" />
                           <span>{name}</span>
-                          <span className="sk-tree-more">⋯</span>
+                          <span className="sk-tree-more">⋮</span>
                         </div>
                       ))}
                     </>
@@ -265,12 +268,14 @@ export function MembersPage() {
               <div className="sk-toolbar sk-members-toolbar">
                 <div className="sk-members-title">
                   <strong>{selectedDept}</strong>
-                  <span className="sk-edit-icon">✎</span>
-                  <span className="sk-member-count">♙{filteredMembers.length}</span>
+                  <span className="sk-member-count">共{filteredMembers.length}</span>
                   <span className="sk-help-icon">ⓘ</span>
                 </div>
                 <div className="sk-toolbar-actions">
                   <SkButton variant="primary" onClick={() => setPickerOpen(true)}>
+                    <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                      <path d="M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" />
+                    </svg>
                     添加成员
                   </SkButton>
                   <SkButton onClick={() => setApplicantOpen(true)}>申请人列表</SkButton>
@@ -323,18 +328,19 @@ export function MembersPage() {
                         }}
                       />
                     ),
-                    width: 40,
+                    width: 50,
+                    align: "center",
                   },
-                  { key: "name", title: "姓名" },
-                  { key: "status", title: "账号状态" },
-                  { key: "email", title: "邮箱" },
-                  { key: "phone", title: "手机" },
-                  { key: "dept", title: "部门" },
-                  { key: "gender", title: "性别" },
-                  { key: "no", title: "工号" },
-                  { key: "op", title: "操作" },
+                  { key: "name", title: "姓名", width: 65, align: "center" },
+                  { key: "status", title: "账号状态", width: 73, align: "center" },
+                  { key: "email", title: "邮箱", width: 45, align: "center" },
+                  { key: "phone", title: "手机", width: 119, align: "center" },
+                  { key: "dept", title: "部门", width: 209, align: "center" },
+                  { key: "gender", title: "性别", width: 45, align: "center" },
+                  { key: "no", title: "工号", width: 45, align: "center" },
+                  { key: "op", title: "操作", width: 120, fixed: "right" },
                 ]}
-                className="sk-member-table"
+                className="sk-member-table sk-table-members"
                 rowClassName={(index) =>
                   memberRows[index] && selected.includes(memberRows[index].id)
                     ? "sk-row-selected"
@@ -407,7 +413,9 @@ export function MembersPage() {
               <div className="sk-tree-search">
                 <SkInput placeholder="搜索部门" value={keyword} onChange={setKeyword} />
                 <button type="button" className="sk-tree-search-btn" aria-label="search">
-                  ⌕
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                  </svg>
                 </button>
               </div>
               <div className="sk-tree">

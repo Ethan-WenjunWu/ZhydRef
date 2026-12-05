@@ -3444,6 +3444,212 @@
   border-color: #13c2c2;
 }
 
+/* Members page ------------------------------------------------------------ */
+
+.kuaijing-app .sk-members-page {
+  gap: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.kuaijing-app .sk-members-page .sk-members-card {
+  min-height: calc(100vh - 96px);
+  padding: 0 0 14px;
+  border-radius: 0;
+}
+
+.kuaijing-app .sk-members-page .sk-page-tabs {
+  height: 49px;
+  padding: 0 25px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-members-page .sk-page-tab {
+  padding: 12px 16px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-layout {
+  margin-top: 18px;
+  border-top: 0;
+}
+
+.kuaijing-app .sk-members-page .sk-members-tree {
+  width: 265px;
+  padding: 5px 0 0 25px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-search {
+  width: 232px;
+  margin: 0 0 4px;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-search .sk-input {
+  flex: 1;
+  width: auto;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-search-btn {
+  width: 38px;
+}
+
+.kuaijing-app .sk-members-page .sk-tree {
+  padding-left: 5px;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-row {
+  height: 26px;
+  padding: 0 4px;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-group .sk-tree-row {
+  height: 26px;
+}
+
+.kuaijing-app .sk-members-page .sk-tree-person {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-main {
+  flex: none;
+  width: 776px;
+  margin-left: 20px;
+  padding: 0 20px;
+  border-left: 0;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar {
+  display: block;
+  min-height: 0;
+  margin: 7px 0 0;
+}
+
+.kuaijing-app .sk-members-page .sk-members-title {
+  color: #666;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-title strong {
+  font-weight: 700;
+}
+
+.kuaijing-app .sk-members-page .sk-member-count {
+  margin-left: 10px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar .sk-toolbar-actions {
+  margin-top: 7px;
+  margin-left: 146px;
+  gap: 20px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar .sk-toolbar-actions .sk-btn {
+  min-width: 0;
+  gap: 6px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar .sk-toolbar-actions > .sk-btn:first-child {
+  min-width: 102px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar .sk-toolbar-actions > .sk-btn:nth-child(2) {
+  min-width: 116px;
+}
+
+.kuaijing-app .sk-members-page .sk-members-toolbar .sk-more-wrap .sk-btn {
+  min-width: 97px;
+}
+
+.kuaijing-app .sk-members-page .sk-member-status {
+  height: 40px;
+  margin: 11px 0 0;
+  padding: 0 8px;
+  gap: 0;
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-members-page .sk-status-pill {
+  margin-right: 8px;
+}
+
+.kuaijing-app .sk-members-page .sk-status-pill.is-active {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 20px;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-members-page .sk-grid-icon {
+  margin-left: auto;
+}
+
+.kuaijing-app .sk-members-page .sk-table-wrap {
+  width: 735px;
+}
+
+.kuaijing-app .sk-table-members {
+  width: 735px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kuaijing-app .sk-table-members th,
+.kuaijing-app .sk-table-members td {
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-table-members th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-members td {
+  height: 49px;
+  padding: 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 12px;
+  line-height: 18.858px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-members th.sk-cell-fixed-right,
+.kuaijing-app .sk-table-members td.sk-cell-fixed-right {
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-members th.sk-cell-fixed-right {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-members .sk-action-link {
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-table-members .sk-more-wrap .sk-btn {
+  height: 24px;
+  padding: 0 6px;
+  color: rgba(0, 0, 0, 0.45);
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+}
+
 /* Small screens --------------------------------------------------------- */
 
 @media (max-width: 1200px) {
