@@ -3,10 +3,12 @@
 import { useRef, useState } from "react";
 
 import { ACCOUNT } from "../data";
+import { SyncIcon } from "../icons";
 import {
   SkActionLink,
   SkButton,
   SkCard,
+  SkCascader,
   SkCheckbox,
   SkConfirm,
   SkDrawer,
@@ -30,6 +32,7 @@ import {
   SearchActions,
   UploadTile,
 } from "./common";
+import { REGION_OPTIONS } from "./regions";
 
 /* 01 企业信息 ------------------------------------------------------------- */
 
@@ -42,6 +45,7 @@ export function CompanyInfoPage() {
   const [logo, setLogo] = useState("");
   const [squareLogo, setSquareLogo] = useState("");
   const [portalMode, setPortalMode] = useState(PORTAL_OPTIONS[0]);
+  const [region, setRegion] = useState("210200000000");
   const [watermark, setWatermark] = useState(false);
   const [realName, setRealName] = useState(false);
   const [emailNoticeMode, setEmailNoticeMode] = useState(NOTICE_OPTIONS[3]);
@@ -94,12 +98,19 @@ export function CompanyInfoPage() {
               </FormRow>
               <FormRow label="企业邀请码">
                 <div className="sk-invite-code">
-                  <span>{invite}</span>
-                  <span className="sk-invite-sync" onClick={refreshInvite} title="刷新">
-                    ↻
-                  </span>
-                  <SkButton onClick={copyInvite}>
-                    <span className="sk-copy-icon" />
+                  <span className="sk-invite-code-value">{invite}</span>
+                  <button
+                    type="button"
+                    className="sk-invite-sync"
+                    onClick={refreshInvite}
+                    aria-label="刷新邀请码"
+                  >
+                    <SyncIcon />
+                  </button>
+                  <SkButton className="sk-invite-copy" onClick={copyInvite}>
+                    <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                      <path d="M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z" />
+                    </svg>
                     复制
                   </SkButton>
                 </div>
@@ -107,16 +118,31 @@ export function CompanyInfoPage() {
               <FormRow label="企业介绍">
                 <textarea className="sk-textarea" placeholder="请输入企业介绍" />
               </FormRow>
-              <FormRow label="Logo">
+              <FormRow
+                label={
+                  <>
+                    Logo
+                    <HelpTip text="建议上传白底图片，用于在招商平台展示" />
+                  </>
+                }
+              >
                 <UploadTile value={logo} onChange={setLogo} />
               </FormRow>
-              <FormRow label="正方形Logo">
+              <FormRow
+                label={
+                  <>
+                    正方形Logo
+                    <HelpTip text="建议上传 200 * 200 的透明背景白色图片" />
+                  </>
+                }
+              >
                 <UploadTile square value={squareLogo} onChange={setSquareLogo} />
               </FormRow>
               <FormRow label="所属地" required>
-                <SkSelect
-                  value="辽宁 / 大连"
-                  options={["辽宁 / 大连", "辽宁 / 沈阳", "北京 / 北京市", "上海 / 上海市"]}
+                <SkCascader
+                  value={region}
+                  options={REGION_OPTIONS}
+                  onChange={(next) => setRegion(next)}
                 />
               </FormRow>
               <FormRow label="联系方式">
@@ -125,11 +151,19 @@ export function CompanyInfoPage() {
               <FormRow label="联系地址">
                 <SkInput placeholder="请输入企业联系地址" />
               </FormRow>
-              <FormRow label="招商热线">
-                <SkInput defaultValue="--" />
-              </FormRow>
-              <FormRow label="招商时间">
-                <SkInput placeholder="请输入招商时间，例：早9:00 — 晚8：30" />
+              <FormRow
+                label={
+                  <>
+                    招商热线
+                    <HelpTip text="用于在招商平台作为热线电话，不使用招商平台请忽略" />
+                  </>
+                }
+              >
+                <div className="sk-split-row">
+                  <SkInput placeholder="请输入招商热线" />
+                  <span className="sk-split-sep">--</span>
+                  <SkInput placeholder="请输入招商时间，例：早9:00 — 晚8：30" />
+                </div>
               </FormRow>
               <FormRow label="域名前缀">
                 <SkInput placeholder="请输入企业域名前缀" />

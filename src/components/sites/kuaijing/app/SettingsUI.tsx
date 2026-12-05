@@ -5,6 +5,7 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -12,7 +13,7 @@ import {
 } from "react";
 
 import { EMPTY_SVG } from "./empty-svg";
-import { CloseIcon, DownIcon } from "./icons";
+import { CloseCircleIcon, CloseIcon, DownIcon } from "./icons";
 import "./kuaijing-settings.css";
 
 export function SkButton({
@@ -190,6 +191,222 @@ export function SkSelect({
           ) : (
             <div className="sk-select-empty">暂无数据</div>
           )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export type SkCascaderOption = {
+  label: string;
+  value: string;
+  children?: SkCascaderOption[];
+};
+
+function findCascaderPath(
+  options: SkCascaderOption[],
+  value?: string,
+): SkCascaderOption[] | null {
+  if (!value) return null;
+  for (const option of options) {
+    if (option.value === value) return [option];
+    const child = option.children?.find((item) => item.value === value);
+    if (child) return [option, child];
+  }
+  return null;
+}
+
+export function SkCascader({
+  value,
+  options,
+  placeholder = "请选择",
+  onChange,
+}: {
+  value?: string;
+  options: SkCascaderOption[];
+  placeholder?: string;
+  onChange?: (value: string, path: SkCascaderOption[]) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [activeValue, setActiveValue] = useState("");
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(
+    null,
+  );
+  const rootRef = useRef<HTMLDivElement>(null);
+  const firstColumnRef = useRef<HTMLDivElement>(null);
+  const secondColumnRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  const selectedPath = useMemo(
+    () => findCascaderPath(options, value),
+    [options, value],
+  );
+  const active =
+    options.find((option) => option.value === activeValue) ?? options[0];
+  const display = selectedPath?.map((item) => item.label).join(" / ") ?? "";
+
+  const openMenu = () => {
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (rect) {
+      const width = 280;
+      const height = 240;
+      const gap = 4;
+      const left =
+        rect.left + width > window.innerWidth - 8
+          ? Math.max(8, window.innerWidth - width - 8)
+          : rect.left;
+      const below = window.innerHeight - rect.bottom;
+      const top =
+        below >= height + gap || below >= rect.top
+          ? rect.bottom + gap
+          : Math.max(8, rect.top - gap - height);
+      setPosition({ top, left });
+    }
+    setActiveValue(selectedPath?.[0]?.value ?? options[0]?.value ?? "");
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const handleScroll = (event: Event) => {
+      if (rootRef.current?.contains(event.target as Node)) return;
+      setOpen(false);
+    };
+    const handleResize = () => setOpen(false);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", handleScroll, true);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const scrollActiveIntoView = (column: HTMLDivElement | null) => {
+      const target = column?.querySelector(
+        ".is-active, .is-selected",
+      ) as HTMLElement | null;
+      if (!column || !target) return;
+      const columnRect = column.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      if (targetRect.top < columnRect.top || targetRect.bottom > columnRect.bottom) {
+        column.scrollTop +=
+          targetRect.top -
+          columnRect.top -
+          (column.clientHeight - targetRect.height) / 2;
+      }
+    };
+    scrollActiveIntoView(firstColumnRef.current);
+    scrollActiveIntoView(secondColumnRef.current);
+  }, [open, activeValue]);
+
+  const choose = (option: SkCascaderOption) => {
+    if (!active) return;
+    onChange?.(option.value, [active, option]);
+    setOpen(false);
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      id={listId}
+      className={`sk-cascader${open ? " is-open" : ""}${value ? " has-value" : ""}`}
+      role="combobox"
+      aria-expanded={open}
+      aria-controls={`${listId}-list`}
+      aria-haspopup="listbox"
+      tabIndex={0}
+      onClick={() => (open ? setOpen(false) : openMenu())}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (open) setOpen(false);
+          else openMenu();
+        }
+      }}
+    >
+      {display ? (
+        <span className="sk-cascader-value">{display}</span>
+      ) : (
+        <span className="sk-placeholder">{placeholder}</span>
+      )}
+      {value ? (
+        <span
+          className="sk-cascader-clear"
+          role="button"
+          aria-label="clear"
+          onClick={(event) => {
+            event.stopPropagation();
+            onChange?.("", []);
+            setOpen(false);
+          }}
+        >
+          <CloseCircleIcon />
+        </span>
+      ) : null}
+      <DownIcon className="sk-cascader-arrow" />
+      {open && position ? (
+        <div
+          className="sk-cascader-dropdown"
+          id={`${listId}-list`}
+          role="listbox"
+          style={{ top: position.top, left: position.left }}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="sk-cascader-column" ref={firstColumnRef}>
+            {options.map((option) => (
+              <div
+                key={option.value}
+                role="option"
+                aria-selected={option.value === active?.value}
+                className={`sk-cascader-option${
+                  option.value === active?.value ? " is-active" : ""
+                }`}
+                onClick={() => {
+                  setActiveValue(option.value);
+                  if (secondColumnRef.current) secondColumnRef.current.scrollTop = 0;
+                }}
+              >
+                <span className="sk-cascader-option-text">{option.label}</span>
+                {option.children?.length ? (
+                  <svg
+                    className="sk-cascader-expand"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z" />
+                  </svg>
+                ) : null}
+              </div>
+            ))}
+          </div>
+          <div className="sk-cascader-column" ref={secondColumnRef}>
+            {(active?.children ?? []).map((option) => (
+              <div
+                key={option.value}
+                role="option"
+                aria-selected={option.value === value}
+                className={`sk-cascader-option${
+                  option.value === value ? " is-selected" : ""
+                }`}
+                onClick={() => choose(option)}
+              >
+                <span className="sk-cascader-option-text">{option.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       ) : null}
     </div>
@@ -618,7 +835,15 @@ export function SkUpload({
         <img src={value} alt="" className="sk-upload-preview" />
       ) : (
         <>
-          <span className="sk-upload-plus">+</span>
+          <svg
+            className="sk-upload-plus"
+            viewBox="64 64 896 896"
+            fill="currentColor"
+            aria-hidden
+          >
+            <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+            <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+          </svg>
           <span>{label}</span>
         </>
       )}
