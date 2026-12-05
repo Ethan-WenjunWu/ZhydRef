@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { ACCOUNT } from "../data";
-import { DownIcon, SyncIcon } from "../icons";
+import { DownIcon, ReloadIcon, SyncIcon } from "../icons";
 import {
   SkActionLink,
   SkButton,
@@ -1430,7 +1430,7 @@ const EMPTY_ACCOUNT: Omit<AccountRow, "id"> = {
   name: "",
   company: ACCOUNT.company,
   type: "公司",
-  accountName: "",
+  accountName: ACCOUNT.company,
   bank: "",
   number: "",
   subject: "",
@@ -1470,7 +1470,9 @@ export function AccountsPage() {
       return false;
     }
     if (filters.company && row.company !== filters.company) return false;
-    if (filters.status && row.status !== (filters.status === "开启")) return false;
+    if (filters.status && filters.status !== "全部") {
+      if (row.status !== (filters.status === "正常")) return false;
+    }
     return true;
   });
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -1529,9 +1531,12 @@ export function AccountsPage() {
   };
 
   return (
-    <div className="sk-page">
-      <SkCard className="sk-fill">
-        <div className="sk-title sk-title-lg">收支账户配置</div>
+    <div className="sk-page sk-accounts">
+      <SkCard className="sk-accounts-card">
+        <div className="sk-accounts-head">
+          <div className="sk-title">收支账户配置</div>
+        </div>
+        <div className="sk-accounts-body">
         <div className="sk-search-inline">
           <SkInput
             placeholder="请输入条目名称"
@@ -1554,31 +1559,59 @@ export function AccountsPage() {
           <SkSelect
             placeholder="请选择状态"
             value={draft.status}
-            options={["开启", "关闭"]}
+            options={["全部", "正常", "禁用"]}
             onChange={(value) => setDraft((current) => ({ ...current, status: value }))}
           />
           <SkButton
+            className="sk-accounts-btn"
             onClick={() => {
               setDraft(ACCOUNT_FILTERS);
               setFilters(ACCOUNT_FILTERS);
             }}
           >
+            <ReloadIcon className="sk-btn-icon" />
             重置
           </SkButton>
           <SkButton
+            className="sk-accounts-btn"
             variant="primary"
             onClick={() => {
               setFilters(draft);
               setPage(1);
             }}
           >
+            <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+              <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+            </svg>
             搜索
           </SkButton>
           <span className="sk-inline-spacer" />
-          <SkButton onClick={() => importRef.current?.click()}>导入</SkButton>
-          <SkButton onClick={exportCsv}>导出</SkButton>
-          <SkButton variant="primary" onClick={openAdd}>
-            <span className="sk-plus">+</span>新增收支账户
+          <SkButton
+            className="sk-accounts-btn"
+            variant="outline"
+            onClick={() => importRef.current?.click()}
+          >
+            <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+              <path d="M505.7 661a8 8 0 0012.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
+            </svg>
+            导入
+          </SkButton>
+          <SkButton
+            className="sk-accounts-btn"
+            variant="outline"
+            onClick={exportCsv}
+          >
+            <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+              <path d="M400 317.7h73.9V656c0 4.4 3.6 8 8 8h60c4.4 0 8-3.6 8-8V317.7H624c6.7 0 10.4-7.7 6.3-12.9L518.3 163a8 8 0 00-12.6 0l-112 141.7c-4.1 5.3-.4 13 6.3 13zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
+            </svg>
+            导出
+          </SkButton>
+          <SkButton className="sk-accounts-add" variant="primary" onClick={openAdd}>
+            <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+              <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+              <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+            </svg>
+            新增收支账户
           </SkButton>
           <input
             ref={importRef}
@@ -1609,16 +1642,18 @@ export function AccountsPage() {
                   }}
                 />
               ),
-              width: 40,
+              width: 46,
+              align: "center",
             },
-            { key: "name", title: "条目名称" },
-            { key: "company", title: "收款公司" },
-            { key: "type", title: "账户类型" },
-            { key: "bank", title: "开户银行" },
-            { key: "account", title: "银行账号" },
-            { key: "status", title: "状态" },
-            { key: "op", title: "操作" },
+            { key: "name", title: "条目名称", width: 162 },
+            { key: "company", title: "收款公司", width: 152 },
+            { key: "type", title: "账户类型", width: 92 },
+            { key: "bank", title: "开户银行", width: 152 },
+            { key: "account", title: "银行账号", width: 160 },
+            { key: "status", title: "状态", width: 154 },
+            { key: "op", title: "操作", width: 154 },
           ]}
+          className="sk-table-accounts"
           rowClassName={(index) =>
             pageRows[index] && selected.includes(pageRows[index].id) ? "sk-row-selected" : ""
           }
@@ -1641,6 +1676,7 @@ export function AccountsPage() {
             row.number,
             <SkSwitch
               key="s"
+              showText
               checked={row.status}
               onChange={(checked) =>
                 setRows((current) =>
@@ -1669,12 +1705,14 @@ export function AccountsPage() {
             setPage(1);
           }}
         />
+        </div>
       </SkCard>
 
       <SkDrawer
         open={drawer !== null}
         title={drawer?.mode === "edit" ? "编辑收支账户" : "新增收支账户"}
         width={450}
+        className="sk-account-drawer"
         onClose={() => setDrawer(null)}
         footer={
           <>
@@ -1700,7 +1738,15 @@ export function AccountsPage() {
               onChange={(value) => setForm((current) => ({ ...current, company: value }))}
             />
           </Field>
-          <Field label="账户类型">
+          <Field
+            label={
+              <>
+                账户类型
+                <HelpTip text="账单只匹配个户流水则不支持开票" />
+              </>
+            }
+            required
+          >
             <div className="sk-radio-row">
               <SkRadio
                 label="公司"
@@ -1714,21 +1760,21 @@ export function AccountsPage() {
               />
             </div>
           </Field>
-          <Field label="账户名称">
+          <Field label="账户名称" required>
             <SkInput
               placeholder="请输入账户名称"
               value={form.accountName}
               onChange={(value) => setForm((current) => ({ ...current, accountName: value }))}
             />
           </Field>
-          <Field label="开户银行">
+          <Field label="开户银行" required>
             <SkInput
               placeholder="请输入开户银行"
               value={form.bank}
               onChange={(value) => setForm((current) => ({ ...current, bank: value }))}
             />
           </Field>
-          <Field label="银行账号">
+          <Field label="银行账号" required>
             <SkInput
               placeholder="请输入银行账号"
               value={form.number}
@@ -1742,8 +1788,9 @@ export function AccountsPage() {
               onChange={(value) => setForm((current) => ({ ...current, subject: value }))}
             />
           </Field>
-          <Field label="状态">
+          <Field label="状态" required>
             <SkSwitch
+              showText
               checked={form.status}
               onChange={(checked) => setForm((current) => ({ ...current, status: checked }))}
             />

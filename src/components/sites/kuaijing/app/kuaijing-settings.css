@@ -2491,6 +2491,189 @@
   height: 24px;
 }
 
+/* Accounts ---------------------------------------------------------------- */
+
+.kuaijing-app .sk-accounts {
+  gap: 0;
+  padding: 0;
+}
+
+.kuaijing-app .sk-accounts-card {
+  flex: 1;
+  padding: 0 0 7px;
+  border: 1px solid #f0f0f0;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-accounts-head {
+  display: flex;
+  align-items: center;
+  height: 49px;
+  padding: 0 12px;
+}
+
+.kuaijing-app .sk-accounts-head .sk-title {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-accounts-body {
+  padding: 12px;
+}
+
+.kuaijing-app .sk-accounts .sk-search-inline {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 6px 0 31px;
+}
+
+.kuaijing-app .sk-accounts .sk-search-inline > .sk-input,
+.kuaijing-app .sk-accounts .sk-search-inline > .sk-select {
+  width: 123.3px;
+}
+
+.kuaijing-app .sk-accounts .sk-search-inline .sk-select > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kuaijing-app .sk-accounts .sk-accounts-btn {
+  gap: 8px;
+  min-width: 74px;
+}
+
+.kuaijing-app .sk-accounts .sk-accounts-add {
+  gap: 8px;
+  min-width: 130px;
+}
+
+.kuaijing-app .sk-table-accounts {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kuaijing-app .sk-table-accounts th,
+.kuaijing-app .sk-table-accounts td {
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.kuaijing-app .sk-table-accounts th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-accounts td {
+  padding: 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 12px;
+  line-height: 18.858px;
+  vertical-align: middle;
+  white-space: normal;
+  word-break: break-word;
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-accounts tbody tr:hover td {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-accounts .sk-pagination {
+  gap: 0;
+  padding: 0;
+}
+
+.kuaijing-app .sk-accounts .sk-pagination .sk-page-btn {
+  min-width: 24px;
+  padding: 0 4px;
+}
+
+.kuaijing-app .sk-accounts .sk-pagination .sk-page-size {
+  justify-content: center;
+  width: 82px;
+  margin-left: 2px;
+  padding: 0 3px;
+  gap: 0;
+}
+
+.kuaijing-app .sk-accounts .sk-pagination .sk-page-size-trigger {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.kuaijing-app .sk-accounts .sk-pagination .sk-page-size-trigger span {
+  white-space: nowrap;
+}
+
+.kuaijing-app .sk-account-drawer {
+  width: 450px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 47px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-title {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-close {
+  position: static;
+  width: 16px;
+  height: 16px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-body {
+  padding: 16px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-form .sk-field {
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-form .sk-field:last-child .sk-switch {
+  margin-top: 6px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-radio-row {
+  gap: 16px;
+}
+
+.kuaijing-app .sk-account-drawer .sk-drawer-form .sk-field-label {
+  margin-bottom: 0;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
 /* Small screens --------------------------------------------------------- */
 
 @media (max-width: 1200px) {
