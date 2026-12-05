@@ -1668,14 +1668,6 @@
   cursor: pointer;
 }
 
-.kuaijing-app .sk-company-list .sk-table .sk-switch.is-checked {
-  width: 56px;
-}
-
-.kuaijing-app .sk-company-list .sk-table .sk-switch.is-checked .sk-switch-handle {
-  left: 36px;
-}
-
 .kuaijing-app .sk-company-list .sk-pagination {
   gap: 0;
   padding: 0;
@@ -1712,11 +1704,11 @@
 }
 
 .kuaijing-app .sk-table-wrap.is-ping-left .sk-cell-fixed-left-last {
-  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
+  box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.15);
 }
 
 .kuaijing-app .sk-table-wrap.is-ping-right .sk-cell-fixed-right-first {
-  box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.15);
 }
 
 .kuaijing-app .sk-collapse svg {
@@ -1832,14 +1824,6 @@
   white-space: nowrap;
 }
 
-.kuaijing-app .sk-company-modal .sk-switch.is-checked {
-  width: 56px;
-}
-
-.kuaijing-app .sk-company-modal .sk-switch.is-checked .sk-switch-handle {
-  left: 36px;
-}
-
 .kuaijing-app .sk-map-modal .sk-modal-body {
   padding: 16px;
 }
@@ -1932,6 +1916,363 @@
 
 .kuaijing-app .sk-map-selected span {
   color: rgba(0, 0, 0, 0.85);
+}
+
+.kuaijing-app .sk-import-modal .sk-modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-import-modal .sk-modal-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-import-modal .sk-modal-body {
+  padding: 16px;
+}
+
+.kuaijing-app .sk-import-modal .sk-modal-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-import-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.kuaijing-app .sk-import-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-import-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 145px;
+  text-align: center;
+  cursor: pointer;
+  background: #fafafa;
+  border: 1px dashed #d9d9d9;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-import-drop:hover {
+  border-color: #2681f3;
+}
+
+.kuaijing-app .sk-import-icon {
+  width: 48px;
+  height: 48px;
+  color: #2681f3;
+}
+
+.kuaijing-app .sk-import-main {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+}
+
+.kuaijing-app .sk-import-sub {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-field-drawer .sk-drawer-header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  box-sizing: border-box;
+  height: 47px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-field-drawer .sk-drawer-title {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-field-drawer .sk-drawer-close {
+  position: static;
+}
+
+.kuaijing-app .sk-field-drawer .sk-drawer-body {
+  padding: 24px;
+  background: #f7f8fa;
+}
+
+.kuaijing-app .sk-field-alert {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  color: #5c7da3;
+  font-size: 14px;
+  line-height: 23.8px;
+  background: #edf5ff;
+  border: 1px solid #dceaff;
+  border-radius: 5px;
+}
+
+.kuaijing-app .sk-field-card {
+  padding: 20px;
+  background: #fff;
+}
+
+.kuaijing-app .sk-field-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kuaijing-app .sk-field-count {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-field-search {
+  display: flex;
+  width: 283px;
+}
+
+.kuaijing-app .sk-field-search .sk-input {
+  width: 251px;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .sk-field-search-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 0 2px 2px 0;
+}
+
+.kuaijing-app .sk-field-search-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kuaijing-app .sk-field-add {
+  min-width: 61px;
+  margin-left: auto;
+}
+
+.kuaijing-app .sk-field-table {
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-field-tr {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  height: 39px;
+  padding: 0 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-field-th {
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-field-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 0;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-field-empty svg {
+  width: 48px;
+  height: 48px;
+  color: rgba(0, 0, 0, 0.15);
+}
+
+.kuaijing-app .sk-modal-panel.sk-field-modal {
+  top: 90px;
+  max-height: calc(100vh - 180px);
+}
+
+.kuaijing-app .sk-field-modal .sk-modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-field-modal .sk-modal-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-field-modal .sk-modal-body {
+  height: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.kuaijing-app .sk-field-editor {
+  display: flex;
+  height: 520px;
+}
+
+.kuaijing-app .sk-field-form {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 26px;
+  overflow-y: auto;
+}
+
+.kuaijing-app .sk-field-preview {
+  flex: none;
+  width: 371px;
+  padding: 20px;
+  overflow-y: auto;
+  background: #f7f9fc;
+  border-left: 1px solid #eef1f5;
+}
+
+.kuaijing-app .sk-field-section {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
+  color: #485665;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20.43px;
+}
+
+.kuaijing-app .sk-field-section::before {
+  width: 3px;
+  height: 14px;
+  content: "";
+  background: #2681f3;
+  border-radius: 1px;
+}
+
+.kuaijing-app .sk-modal-panel.sk-field-modal .sk-field {
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.kuaijing-app .sk-modal-panel.sk-field-modal .sk-field-label,
+.kuaijing-app .sk-modal-panel.sk-field-modal .sk-field > .sk-field-label {
+  margin-bottom: 0;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-field-row {
+  display: flex;
+  gap: 20px;
+}
+
+.kuaijing-app .sk-field-row .sk-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.kuaijing-app .sk-field-required {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #eef1f5;
+  border-radius: 4px;
+}
+
+.kuaijing-app .sk-field-required-title {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-field-required-desc {
+  margin-top: 4px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.kuaijing-app .sk-field-divider {
+  height: 1px;
+  margin: 24px 0;
+  background: #f0f0f0;
+}
+
+.kuaijing-app .sk-field-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: #758499;
+  font-size: 12px;
+  line-height: 18.86px;
+}
+
+.kuaijing-app .sk-field-preview-dot {
+  width: 6px;
+  height: 6px;
+  background: #52c41a;
+  border-radius: 50%;
+}
+
+.kuaijing-app .sk-field-preview-card {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #eef1f5;
+  border-radius: 4px;
+}
+
+.kuaijing-app .sk-field-preview-sub {
+  margin-bottom: 12px;
+  color: #758499;
+  font-size: 12px;
+}
+
+.kuaijing-app .sk-field-preview-name {
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-field-preview-hint {
+  margin: 16px 0 12px;
+  color: #758499;
+  font-size: 12px;
+  line-height: 18.86px;
+}
+
+.kuaijing-app .sk-field-preview-note {
+  padding: 8px 12px;
+  color: #5c7da3;
+  font-size: 12px;
+  background: #eef5ff;
+  border-radius: 2px;
 }
 
 /* Small screens --------------------------------------------------------- */
@@ -2035,7 +2376,7 @@
 
 .kuaijing-app .sk-cascader-dropdown {
   position: fixed;
-  z-index: 1200;
+  z-index: 1400;
   display: flex;
   box-sizing: border-box;
   width: 280px;
@@ -2212,6 +2553,24 @@
 .kuaijing-app .sk-switch.is-checked .sk-switch-inner {
   right: 22px;
   left: 4px;
+}
+
+.kuaijing-app .sk-switch.has-text {
+  width: 56px;
+}
+
+.kuaijing-app .sk-switch.has-text .sk-switch-inner {
+  right: 4px;
+  left: 22px;
+}
+
+.kuaijing-app .sk-switch.has-text.is-checked .sk-switch-inner {
+  right: 22px;
+  left: 4px;
+}
+
+.kuaijing-app .sk-switch.has-text.is-checked .sk-switch-handle {
+  left: 36px;
 }
 
 .kuaijing-app .sk-radio {

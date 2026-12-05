@@ -287,6 +287,27 @@ type CompanyRow = {
   status: boolean;
 };
 
+type FieldRow = {
+  id: number;
+  name: string;
+  type: string;
+  required: boolean;
+  sort: string;
+};
+
+const FIELD_TYPES = ["单行文本", "多行文本", "数字", "单选", "多选", "日期"];
+
+const EMPTY_FIELD_FORM = {
+  name: "",
+  type: FIELD_TYPES[0],
+  sort: "1",
+  required: false,
+  defaultValue: "",
+  minLen: "",
+  maxLen: "",
+  placeholder: "",
+};
+
 const EMPTY_COMPANY: CompanyRow = {
   name: "",
   short: "",
@@ -320,6 +341,13 @@ export function CompanyListPage() {
   const [draft, setDraft] = useState(COMPANY_FILTERS);
   const [filters, setFilters] = useState(COMPANY_FILTERS);
   const [filtersCollapsed, setFiltersCollapsed] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importFileName, setImportFileName] = useState("");
+  const [fieldsOpen, setFieldsOpen] = useState(false);
+  const [fieldModalOpen, setFieldModalOpen] = useState(false);
+  const [fieldSearch, setFieldSearch] = useState("");
+  const [fields, setFields] = useState<FieldRow[]>([]);
+  const [fieldForm, setFieldForm] = useState({ ...EMPTY_FIELD_FORM });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [selected, setSelected] = useState<string[]>([]);
@@ -329,7 +357,6 @@ export function CompanyListPage() {
   const [addressDraft, setAddressDraft] = useState("");
   const [addressSearch, setAddressSearch] = useState("");
   const [mapPoint, setMapPoint] = useState({ x: 50, y: 50 });
-  const importRef = useRef<HTMLInputElement>(null);
   const [removeTarget, setRemoveTarget] = useState<string[] | null>(null);
   const { show, node } = useSkMessage();
 
@@ -415,6 +442,55 @@ export function CompanyListPage() {
     setForm((current) => ({ ...current, address: addressDraft }));
     setAddressOpen(false);
   };
+
+  const downloadTemplate = () => {
+    const csv = "字段名称,字段类型,是否必填,排序\n";
+    const blob = new Blob([`﻿${csv}`], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "公司导入模板.csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const confirmImport = () => {
+    if (!importFileName) {
+      show("请选择要导入的文件");
+      return;
+    }
+    setImportOpen(false);
+    setImportFileName("");
+    show("导入成功");
+  };
+
+  const openFieldEditor = () => {
+    setFieldForm({ ...EMPTY_FIELD_FORM, sort: String(fields.length + 1) });
+    setFieldModalOpen(true);
+  };
+
+  const submitField = () => {
+    if (!fieldForm.name.trim()) {
+      show("请输入字段名称");
+      return;
+    }
+    setFields((current) => [
+      ...current,
+      {
+        id: Date.now(),
+        name: fieldForm.name.trim(),
+        type: fieldForm.type,
+        required: fieldForm.required,
+        sort: fieldForm.sort || "1",
+      },
+    ]);
+    setFieldModalOpen(false);
+    show("添加成功");
+  };
+
+  const filteredFields = fields.filter(
+    (field) => !fieldSearch.trim() || field.name.includes(fieldSearch.trim()),
+  );
 
   const submitCompany = () => {
     const required: Array<[keyof CompanyRow, string]> = [
@@ -539,7 +615,7 @@ export function CompanyListPage() {
                       <path d="M542.96818174 525.54090869l-139.90909043-76.45909043a32.72727305 32.72727305 0 0 0-31.37727305 57.43636348l149.89090869 81.94090957a53.18181826 53.18181826 0 0 0 70.15909131-17.79545479l93.68181827-144.81818173a32.72727305 32.72727305 0 0 0-54.98181827-35.59090958l-87.46363652 135.28636348z" />
                     </svg>
                   ),
-                  onClick: () => importRef.current?.click(),
+                  onClick: () => setImportOpen(true),
                 },
                 {
                   label: "导出数据",
@@ -564,7 +640,7 @@ export function CompanyListPage() {
                       <path d="M896 704a29.866667 29.866667 0 0 1-29.866667 29.866667h-324.266666a29.866667 29.866667 0 1 1 0-59.733334h324.266666a29.866667 29.866667 0 0 1 29.866667 29.866667z" />
                     </svg>
                   ),
-                  onClick: () => show("拓展字段"),
+                  onClick: () => setFieldsOpen(true),
                 },
               ]}
             />
@@ -633,6 +709,7 @@ export function CompanyListPage() {
             </span>,
             <SkSwitch
               key="s"
+              showText
               checked={company.status}
               onChange={(checked) =>
                 setCompanies((rows) =>
@@ -743,6 +820,7 @@ export function CompanyListPage() {
             </Field>
             <Field label="状态">
               <SkSwitch
+                showText
                 checked={form.status}
                 onChange={(checked) => setForm((current) => ({ ...current, status: checked }))}
               />
@@ -826,16 +904,228 @@ export function CompanyListPage() {
         </div>
       </SkModal>
 
-      <input
-        ref={importRef}
-        type="file"
-        accept=".csv,.xls,.xlsx"
-        hidden
-        onChange={(event) => {
-          if (event.target.files?.length) show("导入成功");
-          event.target.value = "";
-        }}
-      />
+      <SkModal
+        open={importOpen}
+        title="导入文件"
+        width={520}
+        className="sk-import-modal"
+        onClose={() => setImportOpen(false)}
+        footer={
+          <div className="sk-import-footer">
+            <SkButton onClick={downloadTemplate}>
+              <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M505.7 661a8 8 0 0012.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
+              </svg>
+              模板下载
+            </SkButton>
+            <div className="sk-import-actions">
+              <SkButton onClick={() => setImportOpen(false)}>取 消</SkButton>
+              <SkButton variant="primary" onClick={confirmImport}>
+                确 认
+              </SkButton>
+            </div>
+          </div>
+        }
+      >
+        <label className="sk-import-drop">
+          <input
+            type="file"
+            accept=".xlsx"
+            hidden
+            onChange={(event) => {
+              setImportFileName(event.target.files?.[0]?.name ?? "");
+              event.target.value = "";
+            }}
+          />
+          <svg className="sk-import-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+            <path d="M885.2 446.3l-.2-.8-112.2-285.1c-5-16.1-19.9-27.2-36.8-27.2H281.2c-17 0-32.1 11.3-36.9 27.6L139.4 443l-.3.7-.2.8c-1.3 4.9-1.7 9.9-1 14.8-.1 1.6-.2 3.2-.2 4.8V830a60.9 60.9 0 0060.8 60.8h627.2c33.5 0 60.8-27.3 60.9-60.8V464.1c0-1.3 0-2.6-.1-3.7.4-4.9 0-9.6-1.3-14.1zM512 623.9l-79.1-79.1h46.4V368h65.4v176.8h46.4L512 623.9zM840.8 464.1l-.1 1.3v364.4H183.3V465.4c0-.4-.1-.9-.1-1.3h145.2V341.3h367.2v122.8h145.2z" />
+          </svg>
+          <div className="sk-import-main">
+            {importFileName || "点击或将文件拖拽到这里上传"}
+          </div>
+          <div className="sk-import-sub">支持扩展名: .xlsx</div>
+        </label>
+      </SkModal>
+
+      <SkDrawer
+        open={fieldsOpen}
+        title="拓展字段"
+        width={1040}
+        className="sk-field-drawer"
+        onClose={() => setFieldsOpen(false)}
+      >
+        <div className="sk-field-alert">统一配置字段名称、类型及填写规则。</div>
+        <div className="sk-field-card">
+          <div className="sk-field-toolbar">
+            <span className="sk-field-count">
+              已配置字段 <b>{fields.length}</b>
+            </span>
+            <div className="sk-field-search">
+              <SkInput
+                placeholder="请输入字段名称"
+                value={fieldSearch}
+                onChange={setFieldSearch}
+              />
+              <button type="button" className="sk-field-search-btn" aria-label="search">
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                </svg>
+              </button>
+            </div>
+            <SkButton variant="primary" className="sk-field-add" onClick={openFieldEditor}>
+              + 新增
+            </SkButton>
+          </div>
+          <div className="sk-field-table">
+            <div className="sk-field-tr sk-field-th">
+              <span>字段名称</span>
+              <span>字段类型</span>
+              <span>是否必填</span>
+              <span>排序</span>
+              <span>操作</span>
+            </div>
+            {filteredFields.length ? (
+              filteredFields.map((field) => (
+                <div key={field.id} className="sk-field-tr">
+                  <span>{field.name}</span>
+                  <span>{field.type}</span>
+                  <span>{field.required ? "是" : "否"}</span>
+                  <span>{field.sort}</span>
+                  <span>
+                    <SkActionLink
+                      danger
+                      onClick={() =>
+                        setFields((current) => current.filter((item) => item.id !== field.id))
+                      }
+                    >
+                      删除
+                    </SkActionLink>
+                  </span>
+                </div>
+              ))
+            ) : (
+              <div className="sk-field-empty">
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M832 320H192c-17.7 0-32 14.3-32 32v384c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V352c0-17.7-14.3-32-32-32zm-40 416H232V392h560v344zM760 256H264c-4.4 0-8 3.6-8 8v32c0 4.4 3.6 8 8 8h496c4.4 0 8-3.6 8-8v-32c0-4.4-3.6-8-8-8z" />
+                </svg>
+                <span>暂无数据</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </SkDrawer>
+
+      <SkModal
+        open={fieldModalOpen}
+        title="添加字段"
+        width={960}
+        className="sk-field-modal"
+        onClose={() => setFieldModalOpen(false)}
+        footer={
+          <>
+            <SkButton onClick={() => setFieldModalOpen(false)}>取 消</SkButton>
+            <SkButton variant="primary" onClick={submitField}>
+              提 交
+            </SkButton>
+          </>
+        }
+      >
+        <div className="sk-field-editor">
+          <div className="sk-field-form">
+            <div className="sk-field-section">基础设置</div>
+            <Field label="字段名称" required>
+              <SkInput
+                placeholder="请输入字段名称"
+                value={fieldForm.name}
+                onChange={(value) => setFieldForm((current) => ({ ...current, name: value }))}
+              />
+            </Field>
+            <div className="sk-field-row">
+              <Field label="字段类型" required>
+                <SkSelect
+                  value={fieldForm.type}
+                  options={FIELD_TYPES}
+                  onChange={(value) => setFieldForm((current) => ({ ...current, type: value }))}
+                />
+              </Field>
+              <Field label="字段排序" required>
+                <SkInput
+                  value={fieldForm.sort}
+                  onChange={(value) => setFieldForm((current) => ({ ...current, sort: value }))}
+                />
+              </Field>
+            </div>
+            <div className="sk-field-required">
+              <div>
+                <div className="sk-field-required-title">是否必填</div>
+                <div className="sk-field-required-desc">必填项需完整填写后才能保存</div>
+              </div>
+              <SkSwitch
+                checked={fieldForm.required}
+                onChange={(checked) =>
+                  setFieldForm((current) => ({ ...current, required: checked }))
+                }
+              />
+            </div>
+            <div className="sk-field-divider" />
+            <div className="sk-field-section">输入设置</div>
+            <Field label="默认值">
+              <SkInput
+                value={fieldForm.defaultValue}
+                onChange={(value) =>
+                  setFieldForm((current) => ({ ...current, defaultValue: value }))
+                }
+              />
+            </Field>
+            <div className="sk-field-row">
+              <Field label="长度限制（最小）">
+                <SkInput
+                  value={fieldForm.minLen}
+                  onChange={(value) => setFieldForm((current) => ({ ...current, minLen: value }))}
+                />
+              </Field>
+              <Field label="长度限制（最大）">
+                <SkInput
+                  value={fieldForm.maxLen}
+                  onChange={(value) => setFieldForm((current) => ({ ...current, maxLen: value }))}
+                />
+              </Field>
+            </div>
+            <Field label="提示文字">
+              <SkInput
+                placeholder="请输入提示文字"
+                value={fieldForm.placeholder}
+                onChange={(value) =>
+                  setFieldForm((current) => ({ ...current, placeholder: value }))
+                }
+              />
+            </Field>
+          </div>
+          <div className="sk-field-preview">
+            <div className="sk-field-preview-title">
+              <span className="sk-field-preview-dot" />
+              填写效果预览
+            </div>
+            <div className="sk-field-preview-card">
+              <div className="sk-field-preview-sub">拓展信息</div>
+              <div className="sk-field-preview-name">
+                {fieldForm.name || "未命名字段"}
+              </div>
+              <input
+                className="sk-input"
+                placeholder={fieldForm.placeholder || "请输入"}
+                readOnly
+              />
+            </div>
+            <p className="sk-field-preview-hint">
+              预览会随左侧设置实时更新，可直接体验填写方式。
+            </p>
+            <div className="sk-field-preview-note">
+              {fieldForm.required ? "此字段为必填项，请填写。" : "此字段为选填项，可以留空。"}
+            </div>
+          </div>
+        </div>
+      </SkModal>
 
       <SkConfirm
         open={removeTarget !== null}

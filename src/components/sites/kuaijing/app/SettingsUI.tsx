@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { createPortal } from "react-dom";
 import { EMPTY_SVG } from "./empty-svg";
 import { CloseCircleIcon, CloseIcon, DownIcon, ReloadIcon } from "./icons";
 import "./kuaijing-settings.css";
@@ -234,7 +235,9 @@ export function SkCascader({
   const [position, setPosition] = useState<{ top: number; left: number } | null>(
     null,
   );
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const firstColumnRef = useRef<HTMLDivElement>(null);
   const secondColumnRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -264,6 +267,10 @@ export function SkCascader({
           : Math.max(8, rect.top - gap - height);
       setPosition({ top, left });
     }
+    setPortalTarget(
+      (rootRef.current?.closest(".kuaijing-app") as HTMLElement | null) ??
+        document.body,
+    );
     setActiveValue(selectedPath?.[0]?.value ?? options[0]?.value ?? "");
     setOpen(true);
   };
@@ -271,13 +278,23 @@ export function SkCascader({
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      if (
+        !rootRef.current?.contains(event.target as Node) &&
+        !dropdownRef.current?.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     const handleScroll = (event: Event) => {
-      if (rootRef.current?.contains(event.target as Node)) return;
+      if (
+        rootRef.current?.contains(event.target as Node) ||
+        dropdownRef.current?.contains(event.target as Node)
+      ) {
+        return;
+      }
       setOpen(false);
     };
     const handleResize = () => setOpen(false);
@@ -358,8 +375,10 @@ export function SkCascader({
         </span>
       ) : null}
       <DownIcon className="sk-cascader-arrow" />
-      {open && position ? (
+      {open && position && portalTarget
+        ? createPortal(
         <div
+          ref={dropdownRef}
           className="sk-cascader-dropdown"
           id={`${listId}-list`}
           role="listbox"
@@ -410,8 +429,10 @@ export function SkCascader({
               </div>
             ))}
           </div>
-        </div>
-      ) : null}
+        </div>,
+            portalTarget,
+          )
+        : null}
     </div>
   );
 }
@@ -447,11 +468,13 @@ export function SkSwitch({
   checked: controlled,
   onChange,
   disabled = false,
+  showText = false,
 }: {
   defaultChecked?: boolean;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
+  showText?: boolean;
 }) {
   const [internal, setInternal] = useState(defaultChecked);
   const checked = controlled === undefined ? internal : controlled;
@@ -466,10 +489,14 @@ export function SkSwitch({
       role="switch"
       aria-checked={checked}
       disabled={disabled}
-      className={`sk-switch${checked ? " is-checked" : ""}`}
+      className={`sk-switch${checked ? " is-checked" : ""}${
+        showText ? " has-text" : ""
+      }`}
       onClick={toggle}
     >
-      <span className="sk-switch-inner">{checked ? "开启" : ""}</span>
+      <span className="sk-switch-inner">
+        {showText ? (checked ? "开启" : "关闭") : checked ? "开启" : ""}
+      </span>
       <span className="sk-switch-handle" />
     </button>
   );
