@@ -1182,7 +1182,7 @@ export function RolesPage() {
   };
 
   return (
-    <div className="sk-page">
+    <div className="sk-page sk-roles-page">
       <div className="sk-roles-layout">
         <SkCard className="sk-roles-side">
           {roles.map((item) => (
@@ -1195,7 +1195,7 @@ export function RolesPage() {
                 setPage(1);
               }}
             >
-              <span className="sk-role-icon">♙</span>
+              <SpriteIcon name="org-menu-chengyuanguanli" className="sk-role-icon" />
               <span>{item.name}</span>
               {item.system ? (
                 <span className="sk-role-tag">系统角色</span>
@@ -1223,13 +1223,25 @@ export function RolesPage() {
           </div>
         </SkCard>
         <SkCard className="sk-roles-main">
-          <div className="sk-toolbar">
-            <div className="sk-members-title">
-              <strong>{role.name}</strong>
-              <span className="sk-edit-icon">✎</span>
-              <span className="sk-member-count">♙ {role.members.length}</span>
+          <div className="sk-roles-title-row">
+            <span className="sk-roles-title-bar" />
+            <strong>{role.name}</strong>
+            <span className="sk-roles-count">
+              <SpriteIcon name="org-menu-chengyuanguanli" />
+              {role.members.length}
+            </span>
+          </div>
+          <div className="sk-roles-filter-row">
+            <div className="sk-role-search">
+              <SkInput placeholder="搜索成员姓名" value={keyword} onChange={setKeyword} />
+              <button type="button" className="sk-role-search-btn" aria-label="search">
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                </svg>
+              </button>
             </div>
-            <div className="sk-toolbar-actions">
+            <span className="sk-inline-spacer" />
+            <div className="sk-roles-actions">
               <SkButton variant="primary" onClick={() => setPickerOpen(true)}>
                 添加成员
               </SkButton>
@@ -1237,10 +1249,6 @@ export function RolesPage() {
                 移除成员
               </SkButton>
             </div>
-          </div>
-          <div className="sk-role-search">
-            <SkInput placeholder="搜索成员姓名" value={keyword} onChange={setKeyword} />
-            <SkButton variant="primary">⌕</SkButton>
           </div>
           <SkTable
             columns={[
@@ -1263,14 +1271,16 @@ export function RolesPage() {
                     }}
                   />
                 ),
-                width: 40,
+                width: 50,
+                align: "center",
               },
-              { key: "name", title: "姓名" },
-              { key: "phone", title: "电话" },
-              { key: "no", title: "工号" },
-              { key: "dept", title: "所属部门" },
-              { key: "op", title: "操作" },
+              { key: "name", title: "姓名", width: 125 },
+              { key: "phone", title: "电话", width: 153 },
+              { key: "no", title: "工号", width: 58 },
+              { key: "dept", title: "所属部门", width: 270 },
+              { key: "op", title: "操作", width: 81 },
             ]}
+            className="sk-table-roles"
             rowClassName={(index) =>
               pageRows[index] && selected.includes(pageRows[index].id) ? "sk-row-selected" : ""
             }
