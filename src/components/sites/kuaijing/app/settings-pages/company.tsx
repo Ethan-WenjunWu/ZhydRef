@@ -1854,6 +1854,18 @@ export function PaymentConfigPage() {
   const [cycleDays, setCycleDays] = useState("0");
   const [delay, setDelay] = useState("0");
   const [removeId, setRemoveId] = useState<number | null>(null);
+  const [quickAccountOpen, setQuickAccountOpen] = useState(false);
+  const [quickMerchantOpen, setQuickMerchantOpen] = useState(false);
+  const [merchantType, setMerchantType] = useState("企业工商户");
+  const [quickAccountForm, setQuickAccountForm] = useState({
+    name: "",
+    type: "公司" as "公司" | "个人",
+    accountName: ACCOUNT.company,
+    bank: "",
+    number: "",
+    subject: "",
+    status: true,
+  });
   const { show, node } = useSkMessage();
   const router = useRouter();
 
@@ -2016,7 +2028,7 @@ export function PaymentConfigPage() {
                 <button
                   type="button"
                   className="sk-payment-link"
-                  onClick={() => show("快速添加")}
+                  onClick={() => setQuickAccountOpen(true)}
                 >
                   快速添加
                 </button>
@@ -2049,7 +2061,7 @@ export function PaymentConfigPage() {
               <button
                 type="button"
                 className="sk-payment-link sk-payment-create-link"
-                onClick={() => show("快速创建收款账户")}
+                onClick={() => setQuickMerchantOpen(true)}
               >
                 快速创建收款账户 &gt;
               </button>
@@ -2072,8 +2084,15 @@ export function PaymentConfigPage() {
                   value={form.fee}
                   onChange={(value) => setForm((current) => ({ ...current, fee: value }))}
                 />
-                <span className="sk-payment-addon">%</span>
+                <span className="sk-payment-addon">
+                  {feeMode === "比例" ? "%" : "元/笔"}
+                </span>
               </div>
+              {feeMode === "固定金额" ? (
+                <div className="sk-payment-hint">
+                  每笔支付成功收取一次；最低支付金额必须大于固定手续费。
+                </div>
+              ) : null}
             </div>
             <div className="sk-payment-field">
               <div className="sk-payment-label-row">
@@ -2081,7 +2100,9 @@ export function PaymentConfigPage() {
               </div>
               <SkInput value={minAmount} onChange={setMinAmount} />
               <div className="sk-payment-hint">
-                默认0元，仅支持整数元；订单金额大于或等于此金额时可用。
+                {feeMode === "固定金额"
+                  ? "最低支付金额必须大于固定手续费，不能相等。"
+                  : "默认0元，仅支持整数元；订单金额大于或等于此金额时可用。"}
               </div>
             </div>
             <div className="sk-payment-field">
@@ -2177,10 +2198,177 @@ export function PaymentConfigPage() {
                 >
                   <SkInput placeholder="可不填写" value={store} onChange={setStore} />
                 </Field>
+                {envs.includes("微信网页") ? (
+                  <Field label="绑定过的公众号">
+                    <SkSelect placeholder="请选择" options={[]} />
+                  </Field>
+                ) : null}
               </div>
             </div>
           </div>
         </div>
+      </SkModal>
+
+      <SkDrawer
+        open={quickAccountOpen}
+        title="新增收支账户"
+        width={450}
+        className="sk-account-drawer"
+        onClose={() => setQuickAccountOpen(false)}
+        footer={
+          <>
+            <SkButton onClick={() => setQuickAccountOpen(false)}>取 消</SkButton>
+            <SkButton
+              variant="primary"
+              onClick={() => {
+                setQuickAccountOpen(false);
+                show("保存成功");
+              }}
+            >
+              保 存
+            </SkButton>
+          </>
+        }
+      >
+        <div className="sk-drawer-form">
+          <Field label="条目名称" required>
+            <SkInput
+              placeholder="请输入条目名称"
+              value={quickAccountForm.name}
+              onChange={(value) =>
+                setQuickAccountForm((current) => ({ ...current, name: value }))
+              }
+            />
+          </Field>
+          <Field label="收款公司" required>
+            <SkSelect value={ACCOUNT.company} options={[ACCOUNT.company]} />
+          </Field>
+          <Field label="账户类型" required>
+            <div className="sk-radio-row">
+              <SkRadio
+                label="公司"
+                checked={quickAccountForm.type === "公司"}
+                onChange={() =>
+                  setQuickAccountForm((current) => ({ ...current, type: "公司" }))
+                }
+              />
+              <SkRadio
+                label="个人"
+                checked={quickAccountForm.type === "个人"}
+                onChange={() =>
+                  setQuickAccountForm((current) => ({ ...current, type: "个人" }))
+                }
+              />
+            </div>
+          </Field>
+          <Field label="账户名称" required>
+            <SkInput
+              placeholder="请输入账户名称"
+              value={quickAccountForm.accountName}
+              onChange={(value) =>
+                setQuickAccountForm((current) => ({ ...current, accountName: value }))
+              }
+            />
+          </Field>
+          <Field label="开户银行" required>
+            <SkInput
+              placeholder="请输入开户银行"
+              value={quickAccountForm.bank}
+              onChange={(value) =>
+                setQuickAccountForm((current) => ({ ...current, bank: value }))
+              }
+            />
+          </Field>
+          <Field label="银行账号" required>
+            <SkInput
+              placeholder="请输入银行账号"
+              value={quickAccountForm.number}
+              onChange={(value) =>
+                setQuickAccountForm((current) => ({ ...current, number: value }))
+              }
+            />
+          </Field>
+          <Field label="总分类账科目">
+            <SkInput
+              placeholder="请输入总分类账科目"
+              value={quickAccountForm.subject}
+              onChange={(value) =>
+                setQuickAccountForm((current) => ({ ...current, subject: value }))
+              }
+            />
+          </Field>
+          <Field label="状态" required>
+            <SkSwitch
+              showText
+              checked={quickAccountForm.status}
+              onChange={(checked) =>
+                setQuickAccountForm((current) => ({ ...current, status: checked }))
+              }
+            />
+          </Field>
+        </div>
+      </SkDrawer>
+
+      <SkModal
+        open={quickMerchantOpen}
+        title="新增收款账户"
+        width={1200}
+        className="sk-merchant-modal"
+        onClose={() => setQuickMerchantOpen(false)}
+        footer={
+          <div className="sk-merchant-footer">
+            <SkButton
+              className="sk-merchant-cancel"
+              onClick={() => setQuickMerchantOpen(false)}
+            >
+              取 消
+            </SkButton>
+            <SkButton
+              className="sk-merchant-ok"
+              onClick={() => {
+                setQuickMerchantOpen(false);
+                show("已提交");
+              }}
+            >
+              确 定
+            </SkButton>
+          </div>
+        }
+      >
+        <div className="sk-merchant-steps">
+          <button type="button" className="is-active">
+            选择身份证类型
+          </button>
+          <button type="button">提交基本资料</button>
+          <button type="button">设置收款账号</button>
+        </div>
+        <div className="sk-merchant-type-row">
+          <div className="sk-merchant-type-title">选择账户类型</div>
+          <div className="sk-merchant-types">
+            {["自然人", "个体工商户", "企业工商户"].map((type) => (
+              <button
+                key={type}
+                type="button"
+                className={merchantType === type ? "is-active" : undefined}
+                onClick={() => setMerchantType(type)}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="sk-merchant-divider" />
+        <div className="sk-merchant-ready">请准备以下资料</div>
+        <ol className="sk-merchant-list">
+          <li>法人代表身份证正反面（需原件拍照或者加盖公章的复印件）</li>
+          <li>
+            企业对公银行账户信息（企业账户、开户银行支行地址、银行开户名、联行号、银行预留手机号）
+          </li>
+          <li>店面门头照</li>
+          <li>店铺内景照</li>
+          <li>营业执照</li>
+          <li>开户许可证照片</li>
+        </ol>
       </SkModal>
 
       <SkConfirm
@@ -2211,29 +2399,127 @@ type SplitRow = {
   status: boolean;
 };
 
+type SplitParty = {
+  id: number;
+  company: string;
+  rate: string;
+};
+
+type SplitTier = {
+  id: number;
+  threshold: string;
+  parties: SplitParty[];
+};
+
 const EMPTY_SPLIT_FORM = {
-  company: ACCOUNT.company,
+  company: "",
   project: "",
   type: "",
-  attr: "",
-  delay: "0",
-  status: true,
 };
+
+const createTier = (): SplitTier => ({
+  id: Date.now() + Math.random(),
+  threshold: "0",
+  parties: [],
+});
 
 export function PaymentSplitPage() {
   const [rows, setRows] = useState<SplitRow[]>([]);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ...EMPTY_SPLIT_FORM });
+  const [cycleMode, setCycleMode] = useState<"月" | "年">("月");
+  const [tiers, setTiers] = useState<SplitTier[]>([createTier()]);
+  const [delayDays, setDelayDays] = useState("0");
+  const [status, setStatus] = useState(false);
   const { show, node } = useSkMessage();
 
+  const openDrawer = () => {
+    setForm({ ...EMPTY_SPLIT_FORM });
+    setCycleMode("月");
+    setTiers([createTier()]);
+    setDelayDays("0");
+    setStatus(false);
+    setOpen(true);
+  };
+
+  const updateTier = (tierId: number, patch: Partial<SplitTier>) => {
+    setTiers((current) =>
+      current.map((tier) => (tier.id === tierId ? { ...tier, ...patch } : tier)),
+    );
+  };
+
+  const addParty = (tierId: number) => {
+    setTiers((current) =>
+      current.map((tier) =>
+        tier.id === tierId
+          ? {
+              ...tier,
+              parties: [
+                ...tier.parties,
+                { id: Date.now() + Math.random(), company: "", rate: "" },
+              ],
+            }
+          : tier,
+      ),
+    );
+  };
+
+  const updateParty = (
+    tierId: number,
+    partyId: number,
+    patch: Partial<SplitParty>,
+  ) => {
+    setTiers((current) =>
+      current.map((tier) =>
+        tier.id === tierId
+          ? {
+              ...tier,
+              parties: tier.parties.map((party) =>
+                party.id === partyId ? { ...party, ...patch } : party,
+              ),
+            }
+          : tier,
+      ),
+    );
+  };
+
+  const removeParty = (tierId: number, partyId: number) => {
+    setTiers((current) =>
+      current.map((tier) =>
+        tier.id === tierId
+          ? { ...tier, parties: tier.parties.filter((party) => party.id !== partyId) }
+          : tier,
+      ),
+    );
+  };
+
   const submit = () => {
-    if (!form.project.trim()) {
-      show("请输入项目名称");
+    if (!form.company) {
+      show("请选择绑定公司");
       return;
     }
-    setRows((current) => [...current, { id: Date.now(), ...form }]);
+    if (!form.project) {
+      show("请选择绑定项目");
+      return;
+    }
+    if (!form.type) {
+      show("请选择抽成类型");
+      return;
+    }
+    setRows((current) => [
+      ...current,
+      {
+        id: Date.now(),
+        company: form.company,
+        project: form.project,
+        type: form.type,
+        attr: tiers[0]?.parties[0]?.rate ? `${tiers[0].parties[0].rate}%` : "--",
+        delay: delayDays,
+        status,
+      },
+    ]);
     setOpen(false);
-    show("新增成功");
+    show("保存成功");
   };
 
   return (
@@ -2267,14 +2553,7 @@ export function PaymentSplitPage() {
               <ReloadIcon className="sk-btn-icon" />
               刷新
             </SkButton>
-            <SkButton
-              className="sk-split-btn"
-              variant="primary"
-              onClick={() => {
-                setForm({ ...EMPTY_SPLIT_FORM });
-                setOpen(true);
-              }}
-            >
+            <SkButton className="sk-split-btn" variant="primary" onClick={openDrawer}>
               <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
                 <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
                 <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
@@ -2335,11 +2614,11 @@ export function PaymentSplitPage() {
         />
       </div>
 
-      <SkModal
+      <SkDrawer
         open={open}
-        title="新增分账配置"
-        width={640}
-        className="sk-payment-modal"
+        title="新增配置"
+        width={600}
+        className="sk-split-drawer"
         onClose={() => setOpen(false)}
         footer={
           <>
@@ -2350,69 +2629,150 @@ export function PaymentSplitPage() {
           </>
         }
       >
-        <div className="sk-payment-form">
-          <div className="sk-payment-grid">
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">公司名称</span>
-              </div>
-              <SkSelect
-                value={form.company}
-                options={[ACCOUNT.company]}
-                onChange={(value) => setForm((current) => ({ ...current, company: value }))}
-              />
-            </div>
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">项目名称</span>
-              </div>
-              <SkInput
-                placeholder="请选择项目"
-                value={form.project}
-                onChange={(value) => setForm((current) => ({ ...current, project: value }))}
-              />
-            </div>
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">抽成类型</span>
-              </div>
-              <SkSelect
-                value={form.type}
-                options={["按比例", "按固定金额"]}
-                onChange={(value) => setForm((current) => ({ ...current, type: value }))}
-              />
-            </div>
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">延迟分账天数</span>
-              </div>
-              <SkInput
-                value={form.delay}
-                onChange={(value) => setForm((current) => ({ ...current, delay: value }))}
-              />
-            </div>
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">抽成属性</span>
-              </div>
-              <SkInput
-                value={form.attr}
-                onChange={(value) => setForm((current) => ({ ...current, attr: value }))}
-              />
-            </div>
-            <div className="sk-payment-field">
-              <div className="sk-payment-label-row">
-                <span className="sk-payment-label">状态</span>
-              </div>
-              <SkSwitch
-                showText
-                checked={form.status}
-                onChange={(checked) => setForm((current) => ({ ...current, status: checked }))}
-              />
+        <div className="sk-drawer-form">
+          <Field label="绑定公司" required>
+            <SkSelect
+              placeholder="请选择"
+              value={form.company}
+              options={[ACCOUNT.company]}
+              onChange={(value) => setForm((current) => ({ ...current, company: value }))}
+            />
+          </Field>
+          <Field label="绑定项目" required>
+            <SkSelect
+              placeholder="请选择"
+              value={form.project}
+              options={["智慧园区", "测试项目"]}
+              onChange={(value) => setForm((current) => ({ ...current, project: value }))}
+            />
+          </Field>
+          <Field label="抽成类型" required>
+            <SkSelect
+              placeholder="请选择"
+              value={form.type}
+              options={["按比例", "按固定金额"]}
+              onChange={(value) => setForm((current) => ({ ...current, type: value }))}
+            />
+          </Field>
+
+          <div className="sk-split-section-head">
+            <span className="sk-split-section-bar" />
+            <span>分账配置</span>
+            <div className="sk-split-seg">
+              <button
+                type="button"
+                className={cycleMode === "月" ? "is-active" : undefined}
+                onClick={() => setCycleMode("月")}
+              >
+                按月
+              </button>
+              <button
+                type="button"
+                className={cycleMode === "年" ? "is-active" : undefined}
+                onClick={() => setCycleMode("年")}
+              >
+                按年
+              </button>
             </div>
           </div>
+
+          {tiers.map((tier) => (
+            <div key={tier.id} className="sk-split-tier">
+              <button
+                type="button"
+                className="sk-split-tier-del"
+                aria-label="删除"
+                onClick={() =>
+                  setTiers((current) =>
+                    current.length <= 1
+                      ? current
+                      : current.filter((item) => item.id !== tier.id),
+                  )
+                }
+              >
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z" />
+                </svg>
+              </button>
+              <div className="sk-payment-field">
+                <span className="sk-payment-label">交易金额下限（包含）</span>
+                <div className="sk-split-money">
+                  <span className="sk-split-yen">¥</span>
+                  <SkInput
+                    value={tier.threshold}
+                    onChange={(value) => updateTier(tier.id, { threshold: value })}
+                  />
+                </div>
+              </div>
+              <div className="sk-split-party-head">
+                <span className="sk-payment-label">分账方</span>
+                <button
+                  type="button"
+                  className="sk-split-add-company"
+                  onClick={() => addParty(tier.id)}
+                >
+                  +新增公司
+                </button>
+              </div>
+              <div className="sk-split-party-table">
+                <div className="sk-split-party-tr sk-split-party-th">
+                  <span>选择公司</span>
+                  <span>提成比例</span>
+                  <span>操作</span>
+                </div>
+                {tier.parties.length ? (
+                  tier.parties.map((party) => (
+                    <div key={party.id} className="sk-split-party-tr">
+                      <SkSelect
+                        placeholder="请选择绑定公司"
+                        value={party.company}
+                        options={[ACCOUNT.company]}
+                        onChange={(value) =>
+                          updateParty(tier.id, party.id, { company: value })
+                        }
+                      />
+                      <div className="sk-split-rate">
+                        <SkInput
+                          placeholder="请输入提成比例"
+                          value={party.rate}
+                          onChange={(value) =>
+                            updateParty(tier.id, party.id, { rate: value })
+                          }
+                        />
+                        <span>%</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="sk-split-del"
+                        onClick={() => removeParty(tier.id, party.id)}
+                      >
+                        删除
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="sk-split-party-empty">暂无数据</div>
+                )}
+              </div>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            className="sk-split-add-tier"
+            onClick={() => setTiers((current) => [...current, createTier()])}
+          >
+            +新增分账阶梯
+          </button>
+
+          <Field label="延期分账天数" required>
+            <SkInput value={delayDays} onChange={setDelayDays} />
+          </Field>
+          <Field label="状态" required>
+            <SkSwitch showText checked={status} onChange={setStatus} />
+          </Field>
         </div>
-      </SkModal>
+      </SkDrawer>
 
       {node}
     </div>
