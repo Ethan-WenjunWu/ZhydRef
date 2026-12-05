@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { ACCOUNT } from "../data";
-import { SyncIcon } from "../icons";
+import { DownIcon, SyncIcon } from "../icons";
 import {
   SkActionLink,
   SkButton,
@@ -295,7 +295,18 @@ type FieldRow = {
   sort: string;
 };
 
-const FIELD_TYPES = ["单行文本", "多行文本", "数字", "单选", "多选", "日期"];
+type FieldOption = { id: number; text: string };
+
+const FIELD_TYPES = [
+  "单行文本",
+  "多行文本",
+  "数字",
+  "日期时间",
+  "下拉单选",
+  "下拉多选",
+  "图片",
+  "附件",
+];
 
 const EMPTY_FIELD_FORM = {
   name: "",
@@ -303,9 +314,13 @@ const EMPTY_FIELD_FORM = {
   sort: "1",
   required: false,
   defaultValue: "",
-  minLen: "",
-  maxLen: "",
+  rangeMin: "",
+  rangeMax: "",
   placeholder: "",
+  dateType: "1",
+  options: [{ id: 1, text: "" }] as FieldOption[],
+  maxSelect: "",
+  maxCount: "",
 };
 
 const EMPTY_COMPANY: CompanyRow = {
@@ -348,6 +363,7 @@ export function CompanyListPage() {
   const [fieldSearch, setFieldSearch] = useState("");
   const [fields, setFields] = useState<FieldRow[]>([]);
   const [fieldForm, setFieldForm] = useState({ ...EMPTY_FIELD_FORM });
+  const [draggingOptionId, setDraggingOptionId] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [selected, setSelected] = useState<string[]>([]);
@@ -467,6 +483,36 @@ export function CompanyListPage() {
   const openFieldEditor = () => {
     setFieldForm({ ...EMPTY_FIELD_FORM, sort: String(fields.length + 1) });
     setFieldModalOpen(true);
+  };
+
+  const changeFieldType = (value: string) => {
+    setFieldForm((current) => ({
+      ...current,
+      type: value,
+      defaultValue: "",
+      rangeMin: "",
+      rangeMax: "",
+      placeholder: "",
+      dateType: "1",
+      maxSelect: "",
+      maxCount: value === "附件" ? "1" : "",
+      options:
+        value.startsWith("下拉") && current.options.length === 0
+          ? [{ id: Date.now(), text: "" }]
+          : current.options,
+    }));
+  };
+
+  const moveOption = (fromId: number, toId: number) => {
+    setFieldForm((current) => {
+      const fromIndex = current.options.findIndex((item) => item.id === fromId);
+      const toIndex = current.options.findIndex((item) => item.id === toId);
+      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return current;
+      const next = [...current.options];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return { ...current, options: next };
+    });
   };
 
   const submitField = () => {
@@ -1045,7 +1091,7 @@ export function CompanyListPage() {
                 <SkSelect
                   value={fieldForm.type}
                   options={FIELD_TYPES}
-                  onChange={(value) => setFieldForm((current) => ({ ...current, type: value }))}
+                  onChange={changeFieldType}
                 />
               </Field>
               <Field label="字段排序" required>
@@ -1069,37 +1115,201 @@ export function CompanyListPage() {
             </div>
             <div className="sk-field-divider" />
             <div className="sk-field-section">输入设置</div>
-            <Field label="默认值">
-              <SkInput
-                value={fieldForm.defaultValue}
-                onChange={(value) =>
-                  setFieldForm((current) => ({ ...current, defaultValue: value }))
-                }
-              />
-            </Field>
-            <div className="sk-field-row">
-              <Field label="长度限制（最小）">
+            {fieldForm.type === "单行文本" || fieldForm.type === "多行文本" ? (
+              <>
+                <Field label="默认值">
+                  <SkInput
+                    value={fieldForm.defaultValue}
+                    onChange={(value) =>
+                      setFieldForm((current) => ({ ...current, defaultValue: value }))
+                    }
+                  />
+                </Field>
+                <Field label="长度限制">
+                  <div className="sk-field-range">
+                    <SkInput
+                      value={fieldForm.rangeMin}
+                      onChange={(value) =>
+                        setFieldForm((current) => ({ ...current, rangeMin: value }))
+                      }
+                    />
+                    <span>至</span>
+                    <SkInput
+                      value={fieldForm.rangeMax}
+                      onChange={(value) =>
+                        setFieldForm((current) => ({ ...current, rangeMax: value }))
+                      }
+                    />
+                  </div>
+                </Field>
+                <Field label="提示文字">
+                  <SkInput
+                    placeholder="请输入"
+                    value={fieldForm.placeholder}
+                    onChange={(value) =>
+                      setFieldForm((current) => ({ ...current, placeholder: value }))
+                    }
+                  />
+                </Field>
+              </>
+            ) : null}
+            {fieldForm.type === "数字" ? (
+              <>
+                <Field label="默认值">
+                  <SkInput
+                    value={fieldForm.defaultValue}
+                    onChange={(value) =>
+                      setFieldForm((current) => ({ ...current, defaultValue: value }))
+                    }
+                  />
+                </Field>
+                <Field label="数值范围">
+                  <div className="sk-field-range">
+                    <SkInput
+                      value={fieldForm.rangeMin}
+                      onChange={(value) =>
+                        setFieldForm((current) => ({ ...current, rangeMin: value }))
+                      }
+                    />
+                    <span>至</span>
+                    <SkInput
+                      value={fieldForm.rangeMax}
+                      onChange={(value) =>
+                        setFieldForm((current) => ({ ...current, rangeMax: value }))
+                      }
+                    />
+                  </div>
+                </Field>
+                <Field label="提示文字">
+                  <SkInput
+                    placeholder="请输入"
+                    value={fieldForm.placeholder}
+                    onChange={(value) =>
+                      setFieldForm((current) => ({ ...current, placeholder: value }))
+                    }
+                  />
+                </Field>
+              </>
+            ) : null}
+            {fieldForm.type === "日期时间" ? (
+              <Field label="选择日期类型">
+                <div className="sk-segmented">
+                  {[
+                    ["1", "日期"],
+                    ["2", "日期+时间"],
+                    ["3", "时间"],
+                  ].map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={`sk-segmented-item${
+                        fieldForm.dateType === value ? " is-active" : ""
+                      }`}
+                      onClick={() => setFieldForm((current) => ({ ...current, dateType: value }))}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </Field>
+            ) : null}
+            {fieldForm.type === "下拉单选" || fieldForm.type === "下拉多选" ? (
+              <>
+                <Field label="选项数据">
+                  <div className="sk-option-list">
+                    {fieldForm.options.map((option) => (
+                      <div
+                        key={option.id}
+                        className={`sk-option-row${
+                          draggingOptionId === option.id ? " is-dragging" : ""
+                        }`}
+                        draggable
+                        onDragStart={() => setDraggingOptionId(option.id)}
+                        onDragOver={(event) => event.preventDefault()}
+                        onDrop={() => {
+                          if (draggingOptionId !== null) {
+                            moveOption(draggingOptionId, option.id);
+                          }
+                          setDraggingOptionId(null);
+                        }}
+                        onDragEnd={() => setDraggingOptionId(null)}
+                      >
+                        <svg className="sk-option-drag" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                          <path d="M909.3 506.3L781.7 405.6a7.23 7.23 0 00-11.7 5.7V476H548V254h64.8c6 0 9.4-7 5.7-11.7L517.7 114.7a7.14 7.14 0 00-11.3 0L405.6 242.3a7.23 7.23 0 005.7 11.7H476v222H254v-64.8c0-6-7-9.4-11.7-5.7L114.7 506.3a7.14 7.14 0 000 11.3l127.5 100.8c4.7 3.7 11.7.4 11.7-5.7V548h222v222h-64.8c-6 0-9.4 7-5.7 11.7l100.8 127.5c2.9 3.7 8.5 3.7 11.3 0l100.8-127.5c3.7-4.7.4-11.7-5.7-11.7H548V548h222v64.8c0 6 7 9.4 11.7 5.7l127.5-100.8a7.3 7.3 0 00.1-11.4z" />
+                        </svg>
+                        <SkInput
+                          placeholder="请输入"
+                          value={option.text}
+                          onChange={(value) =>
+                            setFieldForm((current) => ({
+                              ...current,
+                              options: current.options.map((item) =>
+                                item.id === option.id ? { ...item, text: value } : item,
+                              ),
+                            }))
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="sk-option-delete"
+                          aria-label="删除"
+                          disabled={fieldForm.options.length <= 1}
+                          onClick={() =>
+                            setFieldForm((current) => ({
+                              ...current,
+                              options: current.options.filter((item) => item.id !== option.id),
+                            }))
+                          }
+                        >
+                          <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                            <path d="M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z" />
+                          </svg>
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      className="sk-option-add"
+                      onClick={() =>
+                        setFieldForm((current) => ({
+                          ...current,
+                          options: [
+                            ...current.options,
+                            { id: Date.now(), text: "" },
+                          ],
+                        }))
+                      }
+                    >
+                      <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                        <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                        <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+                      </svg>
+                      添加选项
+                    </button>
+                  </div>
+                </Field>
+                {fieldForm.type === "下拉多选" ? (
+                  <Field label="最多可以选择的项目数">
+                    <SkInput
+                      value={fieldForm.maxSelect}
+                      onChange={(value) =>
+                        setFieldForm((current) => ({ ...current, maxSelect: value }))
+                      }
+                    />
+                  </Field>
+                ) : null}
+              </>
+            ) : null}
+            {fieldForm.type === "图片" || fieldForm.type === "附件" ? (
+              <Field label="最大允许上传个数">
                 <SkInput
-                  value={fieldForm.minLen}
-                  onChange={(value) => setFieldForm((current) => ({ ...current, minLen: value }))}
+                  value={fieldForm.maxCount}
+                  onChange={(value) =>
+                    setFieldForm((current) => ({ ...current, maxCount: value }))
+                  }
                 />
               </Field>
-              <Field label="长度限制（最大）">
-                <SkInput
-                  value={fieldForm.maxLen}
-                  onChange={(value) => setFieldForm((current) => ({ ...current, maxLen: value }))}
-                />
-              </Field>
-            </div>
-            <Field label="提示文字">
-              <SkInput
-                placeholder="请输入提示文字"
-                value={fieldForm.placeholder}
-                onChange={(value) =>
-                  setFieldForm((current) => ({ ...current, placeholder: value }))
-                }
-              />
-            </Field>
+            ) : null}
           </div>
           <div className="sk-field-preview">
             <div className="sk-field-preview-title">
@@ -1111,11 +1321,74 @@ export function CompanyListPage() {
               <div className="sk-field-preview-name">
                 {fieldForm.name || "未命名字段"}
               </div>
-              <input
-                className="sk-input"
-                placeholder={fieldForm.placeholder || "请输入"}
-                readOnly
-              />
+              {fieldForm.type === "单行文本" ? (
+                <input
+                  className="sk-input"
+                  placeholder={fieldForm.placeholder || "请输入"}
+                  readOnly
+                />
+              ) : null}
+              {fieldForm.type === "多行文本" ? (
+                <textarea
+                  className="sk-input"
+                  rows={3}
+                  placeholder={fieldForm.placeholder || "请输入"}
+                  readOnly
+                />
+              ) : null}
+              {fieldForm.type === "数字" ? (
+                <div className="sk-number-preview">
+                  <input className="sk-input" placeholder="请输入" readOnly />
+                  <span className="sk-number-handlers">
+                    <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                      <path d="M890.5 755.3L537.9 269.2c-12.8-17.6-39-17.6-51.7 0L133.5 755.3A8 8 0 00140 768h75c5.1 0 9.9-2.5 12.9-6.6L512 369.8l284.1 391.6c3 4.1 7.8 6.6 12.9 6.6h75c6.5 0 10.3-7.4 6.5-12.7z" />
+                    </svg>
+                    <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                      <path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z" />
+                    </svg>
+                  </span>
+                </div>
+              ) : null}
+              {fieldForm.type === "日期时间" ? (
+                <div className="sk-picker-preview">
+                  <input
+                    className="sk-input"
+                    placeholder={fieldForm.dateType === "3" ? "请选择时间" : "请选择日期"}
+                    readOnly
+                  />
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z" />
+                  </svg>
+                </div>
+              ) : null}
+              {fieldForm.type === "下拉单选" ? (
+                <div className="sk-select-preview">
+                  <span className="sk-placeholder">请选择</span>
+                  <DownIcon />
+                </div>
+              ) : null}
+              {fieldForm.type === "下拉多选" ? (
+                <div className="sk-select-preview is-multiple">
+                  <span className="sk-placeholder">请选择</span>
+                  <DownIcon />
+                </div>
+              ) : null}
+              {fieldForm.type === "图片" ? (
+                <div className="sk-upload-preview">
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M928 160H96c-17.7 0-32 14.3-32 32v640c0 17.7 14.3 32 32 32h832c17.7 0 32-14.3 32-32V192c0-17.7-14.3-32-32-32zm-40 632H136v-39.9l138.5-164.3 150.1 178L658.1 489 888 761.6V792zm0-129.8L664.2 396.8c-3.2-3.8-9-3.8-12.2 0L424.6 666.4l-144-170.7c-3.2-3.8-9-3.8-12.2 0L136 652.7V232h752v430.2zM304 456a88 88 0 100-176 88 88 0 000 176zm0-116c15.5 0 28 12.5 28 28s-12.5 28-28 28-28-12.5-28-28 12.5-28 28-28z" />
+                  </svg>
+                  <span>点击或拖拽上传</span>
+                </div>
+              ) : null}
+              {fieldForm.type === "附件" ? (
+                <div className="sk-upload-preview">
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M400 317.7h73.9V656c0 4.4 3.6 8 8 8h60c4.4 0 8-3.6 8-8V317.7H624c6.7 0 10.4-7.7 6.3-12.9L518.3 163a8 8 0 00-12.6 0l-112 141.7c-4.1 5.3-.4 13 6.3 13zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
+                  </svg>
+                  <span>选择附件</span>
+                </div>
+              ) : null}
             </div>
             <p className="sk-field-preview-hint">
               预览会随左侧设置实时更新，可直接体验填写方式。
