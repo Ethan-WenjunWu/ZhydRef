@@ -28,16 +28,6 @@
   text-overflow: ellipsis;
 }
 
-.kuaijing-app .ka-watermark {
-  position: fixed;
-  inset: 0;
-  z-index: 998;
-  pointer-events: none;
-  background-image: url("/sites/kuaijing/images/watermark.png");
-  background-repeat: repeat;
-  background-size: 380px 380px;
-}
-
 /* Header ------------------------------------------------------------------ */
 
 .kuaijing-app .ka-header {
@@ -1276,16 +1266,6 @@
   background: #fff;
   box-shadow: -6px 0 16px rgba(0, 0, 0, 0.08);
   animation: ka-drawer-in 0.3s ease-out;
-}
-
-.kuaijing-app .ka-drawer-watermark {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background-image: url("/sites/kuaijing/images/watermark.png");
-  background-repeat: repeat;
-  background-size: 380px 380px;
 }
 
 @keyframes ka-drawer-in {

@@ -267,10 +267,42 @@ A13「系统设置」的补足已完成。
 ---------------------------------------------------------------------------------
 # 07
 
+三项修改均已完成，并做了全站验证。
 
+## 改动
+
+1. **`<html translate="no">`** 和 **`<meta name="google" content="notranslate">`**
+   在根布局 [layout.tsx](src/app/layout.tsx) 中统一处理，所有路由（含后续新增页面）自动生效：
+   - `<html lang="zh-CN" translate="no" …>`
+   - `metadata.other = { google: "notranslate" }`，Next.js 会为每个页面的 `<head>` 输出 `<meta name="google" content="notranslate">`
+
+2. **删除页面水印**
+   - 移除 [AppShell.tsx](src/components/sites/kuaijing/app/AppShell.tsx) 中应用背景的 `ka-watermark` 和通知抽屉里的 `ka-drawer-watermark` 两个覆盖层；
+   - 删除 [kuaijing-app.css](src/components/sites/kuaijing/app/kuaijing-app.css) 中两条水印规则；
+   - 删除已无引用的 `public/sites/kuaijing/images/watermark.png`（git 中可随时找回）。
+   - 水印只在共享的应用外壳中实现，因此所有 `/orgs/**` 页面及后续基于 `AppShell` 新增的页面都不会再出现水印。
+
+3. **固化约定**
+   在 [docs/research/kuaijing/README.md](docs/research/kuaijing/README.md) 末尾新增「Deliberate deviations from the source」，记录上述两条全局规则，提示后续新增页面不要再引入水印或去掉 `translate="no"`。
+
+## 验证
+
+对 6 类路由（登录页、工作台、数据可视化、招商平台、协议页、资产页）抓取 SSR HTML：
+
+| 路由 | `translate="no"` | google meta | 水印引用 |
+| --- | --- | --- | --- |
+| `/` | ✓ | ✓ | 0 |
+| `/orgs/index` | ✓ | ✓ | 0 |
+| `/datav` | ✓ | ✓ | 0 |
+| `/platform` | ✓ | ✓ | 0 |
+| `/public/system/agreement/privacy` | ✓ | ✓ | 0 |
+| `/orgs/asset/overview` | ✓ | ✓ | 0 |
+
+浏览器中实际检查：`document.documentElement.translate === "no"`、`<meta name="google" content="notranslate">` 已注入、页面无 `watermark` 元素；企业信息页与通知抽屉截图确认水印消失，页面布局不受影响；`typecheck`、`eslint` 通过，控制台无报错。
 
 
 
 
 ---------------------------------------------------------------------------------
 # 08
+

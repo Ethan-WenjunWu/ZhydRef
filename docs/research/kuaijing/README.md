@@ -631,3 +631,15 @@ Screenshots live in `docs/design-references/`:
   `rent-local-contract-new.png`, `rent-local-econtract.png`,
   `rent-local-econtract-add.png`, `rent-local-print-template.png`,
   `rent-local-create-template.png`, `rent-local-rent-in.png`
+
+## Deliberate deviations from the source
+
+These apply to every existing and future cloned route:
+
+- `<html>` carries `translate="no"` and every `<head>` includes
+  `<meta name="google" content="notranslate">`; both live in
+  `src/app/layout.tsx` (`metadata.other.google`).
+- The account-traced watermark overlay (`王@…6033 / 2026-11-27 14:26`) is
+  removed from the app background and the notification drawer. Do not
+  reintroduce `ka-watermark` / `ka-drawer-watermark` or
+  `public/sites/kuaijing/images/watermark.png` when adding pages.

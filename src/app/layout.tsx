@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "快鲸资产管理运营系统",
   description: "快鲸资产管理运营系统登录",
   icons: [{ rel: "icon", url: "/sites/kuaijing/images/favicon.png" }],
+  other: { google: "notranslate" },
 };
 
 // Matches the source pages' meta viewport.
@@ -35,6 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
+      translate="no"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

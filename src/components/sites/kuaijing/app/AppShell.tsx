@@ -436,8 +436,6 @@ export function AppShell({
 
   return (
     <div className="kuaijing-app">
-      <div className="ka-watermark" aria-hidden />
-
       <header className="ka-header">
         <section className="ka-logo-box">
           <div className="ka-logo-square">
@@ -756,7 +754,6 @@ export function AppShell({
             aria-modal="true"
             aria-label="通知列表"
           >
-            <div className="ka-drawer-watermark" aria-hidden />
             <div className="ka-drawer-header">
               <button
                 type="button"
