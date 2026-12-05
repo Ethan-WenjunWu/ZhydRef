@@ -395,7 +395,7 @@ export function CompanyListPage() {
   };
 
   return (
-    <div className="sk-page">
+    <div className="sk-page sk-company-list">
       <SkCard className="sk-search-card">
         <div className="sk-search-top">
           <span>未选择筛选字段</span>
@@ -453,14 +453,23 @@ export function CompanyListPage() {
         </div>
       </SkCard>
 
-      <SkCard>
+      <SkCard className="sk-company-table-card">
         <div className="sk-toolbar">
           <div className="sk-title">公司列表</div>
           <div className="sk-toolbar-actions">
-            <SkButton variant="primary" onClick={openAdd}>
-              <span className="sk-plus">+</span>新增
+            <SkButton variant="primary" className="sk-company-add" onClick={openAdd}>
+              <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+              </svg>
+              新增
             </SkButton>
             <MoreMenu
+              icon={
+                <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M464 144H160c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V160c0-8.8-7.2-16-16-16zm-52 268H212V212h200v200zm452-268H560c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V160c0-8.8-7.2-16-16-16zm-52 268H612V212h200v200zM464 544H160c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V560c0-8.8-7.2-16-16-16zm-52 268H212V612h200v200zm452-268H560c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V560c0-8.8-7.2-16-16-16zm-52 268H612V612h200v200z" />
+                </svg>
+              }
               items={[
                 {
                   label: "导出",
@@ -495,20 +504,22 @@ export function CompanyListPage() {
                   }}
                 />
               ),
-              width: 40,
+              width: 50,
+              align: "center",
+              fixed: "left",
             },
-            { key: "name", title: "公司名称" },
-            { key: "short", title: "公司简称" },
-            { key: "tax", title: "纳税识别号" },
-            { key: "dept", title: "绑定部门" },
-            { key: "owner", title: "负责人" },
-            { key: "phone", title: "联系方式" },
-            { key: "address", title: "公司地址" },
-            { key: "accounts", title: "收支账户数量" },
-            { key: "status", title: "状态" },
-            { key: "op", title: "操作" },
+            { key: "name", title: "公司名称", width: 180, align: "center", fixed: "left" },
+            { key: "short", title: "公司简称", width: 180, align: "center" },
+            { key: "tax", title: "纳税识别号", width: 200, align: "center" },
+            { key: "dept", title: "绑定部门", width: 150, align: "center" },
+            { key: "owner", title: "负责人", width: 180, align: "center" },
+            { key: "phone", title: "联系方式", width: 150, align: "center" },
+            { key: "address", title: "公司地址", width: 150, align: "center" },
+            { key: "accounts", title: "收支账户数量", width: 150, align: "center" },
+            { key: "status", title: "状态", width: 150, align: "center" },
+            { key: "op", title: "操作", width: 180, align: "center", fixed: "right" },
           ]}
-          className="sk-table-wide"
+          className="sk-table-company"
           rowClassName={(index) =>
             pageRows[index] && selected.includes(pageRows[index].name) ? "sk-row-selected" : ""
           }
@@ -531,7 +542,9 @@ export function CompanyListPage() {
             company.owner,
             company.phone,
             company.address,
-            company.accounts,
+            <span key="a" className="sk-table-link">
+              {company.accounts}
+            </span>,
             <SkSwitch
               key="s"
               checked={company.status}

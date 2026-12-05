@@ -1543,6 +1543,170 @@
   min-width: 1200px;
 }
 
+/* Company list ------------------------------------------------------------ */
+
+.kuaijing-app .sk-btn-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.kuaijing-app .sk-company-list .sk-search-card {
+  padding: 10px;
+}
+
+.kuaijing-app .sk-company-list .sk-search-top {
+  height: 32px;
+  margin-bottom: 20px;
+}
+
+.kuaijing-app .sk-company-list .sk-search-actions .sk-link {
+  color: #f5222d;
+}
+
+.kuaijing-app .sk-company-list .sk-search-row {
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.kuaijing-app .sk-company-list .sk-search-row .sk-field {
+  flex: 0 0 166.7px;
+  max-width: 166.7px;
+}
+
+.kuaijing-app .sk-company-list .sk-search-buttons {
+  gap: 8px;
+  margin-left: 0;
+}
+
+.kuaijing-app .sk-company-list .sk-search-buttons .sk-btn {
+  gap: 8px;
+  min-width: 74px;
+}
+
+.kuaijing-app .sk-company-list .sk-company-table-card {
+  padding: 0;
+}
+
+.kuaijing-app .sk-company-list .sk-company-table-card .sk-toolbar {
+  min-height: 0;
+  margin-bottom: 0;
+  padding: 6px 0 7px;
+}
+
+.kuaijing-app .sk-company-list .sk-company-table-card .sk-title {
+  font-size: 16px;
+  line-height: 25.14px;
+}
+
+.kuaijing-app .sk-company-list .sk-toolbar-actions {
+  gap: 8px;
+}
+
+.kuaijing-app .sk-company-list .sk-company-add {
+  min-width: 74px;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-company-list .sk-more-wrap .sk-btn {
+  justify-content: center;
+  width: 86px;
+  padding: 4px 7px;
+  gap: 6px;
+}
+
+.kuaijing-app .sk-table-company {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kuaijing-app .sk-table-company th,
+.kuaijing-app .sk-table-company td {
+  border: 0;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.kuaijing-app .sk-table-company th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-company td {
+  height: 49px;
+  padding: 8px;
+  font-size: 12px;
+  line-height: 18.858px;
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-company .sk-cell-fixed-left,
+.kuaijing-app .sk-table-company .sk-cell-fixed-right {
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-company th.sk-cell-fixed-left,
+.kuaijing-app .sk-table-company th.sk-cell-fixed-right {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-company tbody tr:hover td {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-link {
+  color: #2681f3;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-company-list .sk-table .sk-switch.is-checked {
+  width: 56px;
+}
+
+.kuaijing-app .sk-company-list .sk-table .sk-switch.is-checked .sk-switch-handle {
+  left: 36px;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination {
+  gap: 0;
+  padding: 0;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination-total {
+  margin-right: 8px;
+  line-height: 24px;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination .sk-page-btn {
+  min-width: 24px;
+  padding: 0 4px;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination .sk-page-size {
+  justify-content: center;
+  width: 82px;
+  margin-left: 2px;
+  padding: 0 3px;
+  gap: 0;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination .sk-page-size-trigger {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.kuaijing-app .sk-company-list .sk-pagination .sk-page-size-trigger span {
+  white-space: nowrap;
+}
+
 /* Small screens --------------------------------------------------------- */
 
 @media (max-width: 1200px) {

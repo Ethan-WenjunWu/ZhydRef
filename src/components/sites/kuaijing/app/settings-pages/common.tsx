@@ -247,12 +247,14 @@ export function MoreMenu({
   className = "",
   buttonVariant = "default",
   showCaret = true,
+  icon,
 }: {
   items: MoreItem[];
   label?: ReactNode;
   className?: string;
   buttonVariant?: "default" | "text";
   showCaret?: boolean;
+  icon?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
@@ -283,6 +285,7 @@ export function MoreMenu({
   return (
     <div className={`sk-more-wrap${className ? ` ${className}` : ""}`} ref={ref}>
       <SkButton variant={buttonVariant} onClick={toggleMenu}>
+        {icon}
         {label}
         {showCaret ? <DownIcon /> : null}
       </SkButton>

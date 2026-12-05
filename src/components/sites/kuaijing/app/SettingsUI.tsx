@@ -13,7 +13,7 @@ import {
 } from "react";
 
 import { EMPTY_SVG } from "./empty-svg";
-import { CloseCircleIcon, CloseIcon, DownIcon } from "./icons";
+import { CloseCircleIcon, CloseIcon, DownIcon, ReloadIcon } from "./icons";
 import "./kuaijing-settings.css";
 
 export function SkButton({
@@ -551,7 +551,15 @@ export type SkColumn = {
   title: ReactNode;
   key: string;
   width?: number | string;
+  align?: "left" | "center" | "right";
+  fixed?: "left" | "right";
 };
+
+function columnWidth(width?: number | string) {
+  if (typeof width === "number") return width;
+  if (typeof width === "string") return Number.parseFloat(width) || 0;
+  return 0;
+}
 
 export function SkTable({
   columns,
@@ -566,13 +574,80 @@ export function SkTable({
   className?: string;
   rowClassName?: (index: number) => string;
 }) {
+  const hasFixed = columns.some((column) => column.fixed);
+  const totalWidth = columns.reduce(
+    (sum, column) => sum + columnWidth(column.width),
+    0,
+  );
+
+  const fixedLeft = columns.map((column, index) =>
+    column.fixed === "left"
+      ? columns
+          .slice(0, index)
+          .reduce(
+            (sum, item) =>
+              item.fixed === "left" ? sum + columnWidth(item.width) : sum,
+            0,
+          )
+      : null,
+  );
+  const fixedRight = columns.map((column, index) =>
+    column.fixed === "right"
+      ? columns
+          .slice(index + 1)
+          .reduce(
+            (sum, item) =>
+              item.fixed === "right" ? sum + columnWidth(item.width) : sum,
+            0,
+          )
+      : null,
+  );
+
+  const cellStyle = (
+    column: SkColumn,
+    index: number,
+  ): CSSProperties | undefined => {
+    const style: CSSProperties = {};
+    if (column.width) style.width = column.width;
+    if (column.align) style.textAlign = column.align;
+    const left = fixedLeft[index];
+    const right = fixedRight[index];
+    if (left !== null && left !== undefined) {
+      style.position = "sticky";
+      style.left = left;
+      style.zIndex = 2;
+    }
+    if (right !== null && right !== undefined) {
+      style.position = "sticky";
+      style.right = right;
+      style.zIndex = 2;
+    }
+    return Object.keys(style).length ? style : undefined;
+  };
+
+  const cellClass = (column: SkColumn, index: number) => {
+    const classes: string[] = [];
+    if (fixedLeft[index] !== null && fixedLeft[index] !== undefined) {
+      classes.push("sk-cell-fixed-left");
+    }
+    if (fixedRight[index] !== null && fixedRight[index] !== undefined) {
+      classes.push("sk-cell-fixed-right");
+    }
+    return classes.length ? ` ${classes.join(" ")}` : "";
+  };
+
   return (
     <div className="sk-table-wrap">
-      <table className={`sk-table${className ? ` ${className}` : ""}`}>
+      <table
+        className={`sk-table${hasFixed ? " sk-table-fixed" : ""}${
+          className ? ` ${className}` : ""
+        }`}
+        style={hasFixed ? { minWidth: totalWidth } : undefined}
+      >
         <thead>
           <tr>
-            {columns.map((column) => (
-              <th key={column.key} style={column.width ? { width: column.width } : undefined}>
+            {columns.map((column, index) => (
+              <th key={column.key} style={cellStyle(column, index)} className={cellClass(column, index).trim() || undefined}>
                 {column.title}
               </th>
             ))}
@@ -583,7 +658,13 @@ export function SkTable({
             rows.map((row, rowIndex) => (
               <tr key={rowIndex} className={rowClassName?.(rowIndex)}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex}>{cell}</td>
+                  <td
+                    key={cellIndex}
+                    style={cellStyle(columns[cellIndex], cellIndex)}
+                    className={cellClass(columns[cellIndex], cellIndex).trim() || undefined}
+                  >
+                    {cell}
+                  </td>
                 ))}
               </tr>
             ))
@@ -776,10 +857,15 @@ export function SkSearchButtonGroup({
   return (
     <div className="sk-search-buttons">
       <SkButton variant="primary" onClick={onSearch}>
-        <span className="sk-search-icon" />
+        <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden className="sk-btn-icon">
+          <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+        </svg>
         搜索
       </SkButton>
-      <SkButton onClick={onReset}>重置</SkButton>
+      <SkButton onClick={onReset}>
+        <ReloadIcon className="sk-btn-icon" />
+        重置
+      </SkButton>
     </div>
   );
 }
