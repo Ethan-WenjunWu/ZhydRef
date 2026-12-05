@@ -595,12 +595,14 @@ export function SkTable({
   columns,
   rows,
   emptyText = "暂无数据",
+  emptyContent,
   className = "",
   rowClassName,
 }: {
   columns: SkColumn[];
   rows: ReactNode[][];
   emptyText?: string;
+  emptyContent?: ReactNode;
   className?: string;
   rowClassName?: (index: number) => string;
 }) {
@@ -737,7 +739,7 @@ export function SkTable({
           ) : (
             <tr>
               <td colSpan={columns.length} className="sk-empty-cell">
-                <SkEmpty text={emptyText} />
+                {emptyContent ?? <SkEmpty text={emptyText} />}
               </td>
             </tr>
           )}

@@ -841,8 +841,16 @@ export const SETTINGS_PAGES: SettingsPage[] = [
   { id: "20", key: "menu-companyOperationLogList-30056", name: "操作日志", icon: "org-menu-caozuorizhi", slug: "operation-log" },
 ];
 
+export const SETTINGS_SPLIT_PAGE: SettingsPage = {
+  id: "04a",
+  key: "menu-paymentSplit-50004",
+  name: "分账配置",
+  icon: "org-menu-zhifupeizhi",
+  slug: "payment-split",
+};
+
 export const SETTINGS_PAGE_BY_KEY = Object.fromEntries(
-  SETTINGS_PAGES.map((page) => [page.key, page]),
+  [...SETTINGS_PAGES, SETTINGS_SPLIT_PAGE].map((page) => [page.key, page]),
 );
 
 export function settingsHref(key: string): string | undefined {

@@ -2674,6 +2674,424 @@
   line-height: 18.858px;
 }
 
+/* Payment ---------------------------------------------------------------- */
+
+.kuaijing-app .sk-modal-panel.sk-payment-modal {
+  top: 20px;
+  max-height: calc(100vh - 60px);
+}
+
+.kuaijing-app .sk-payment-modal .sk-modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-payment-modal .sk-modal-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-payment-modal .sk-modal-body {
+  padding: 16px;
+}
+
+.kuaijing-app .sk-payment-modal .sk-modal-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 16px;
+}
+
+.kuaijing-app .sk-modal-panel.sk-payment-modal .sk-field {
+  min-height: 0;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.kuaijing-app .sk-modal-panel.sk-payment-modal .sk-field-label,
+.kuaijing-app .sk-modal-panel.sk-payment-modal .sk-field > .sk-field-label {
+  margin-bottom: 0;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-payment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kuaijing-app .sk-payment-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kuaijing-app .sk-payment-label {
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-payment-link {
+  padding: 0;
+  color: #2681f3;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.kuaijing-app .sk-payment-create-link {
+  align-self: flex-start;
+  margin-top: -2px;
+}
+
+.kuaijing-app .sk-payment-hint {
+  margin-top: -5px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-payment-composite {
+  display: flex;
+  align-items: center;
+}
+
+.kuaijing-app .sk-payment-composite > .sk-select {
+  flex: none;
+  width: 167.6px;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .sk-payment-composite > .sk-input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+}
+
+.kuaijing-app .sk-payment-composite > .sk-input:first-child {
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .sk-payment-composite > .sk-input:last-child {
+  border-radius: 0 2px 2px 0;
+}
+
+.kuaijing-app .sk-payment-composite > .sk-payment-cycle-select {
+  width: 80px;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .sk-payment-addon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-left: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.kuaijing-app .sk-payment-section {
+  margin-top: 24px;
+  border: 1px solid #f0f0f0;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-payment-section-head {
+  padding: 16px 24px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-payment-section-body {
+  padding: 24px;
+}
+
+.kuaijing-app .sk-payment-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-payment-grid-card {
+  margin-top: 24px;
+}
+
+.kuaijing-app .sk-payment {
+  gap: 0;
+  padding: 0;
+}
+
+.kuaijing-app .sk-payment-card {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-payment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 5px 12px 0;
+}
+
+.kuaijing-app .sk-payment-head .sk-title {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-payment-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 3px;
+}
+
+.kuaijing-app .sk-payment-btn {
+  min-width: 102px;
+  gap: 6px;
+}
+
+.kuaijing-app .sk-payment-body {
+  padding: 0 12px;
+}
+
+.kuaijing-app .sk-table-payment {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kuaijing-app .sk-table-payment th,
+.kuaijing-app .sk-table-payment td {
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.kuaijing-app .sk-table-payment th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-payment td {
+  padding: 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 12px;
+  line-height: 18.858px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-payment .sk-cell-fixed-right {
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-payment th.sk-cell-fixed-right {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-payment tbody tr:hover td {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-payment .sk-empty-cell {
+  padding: 0 !important;
+  text-align: center;
+}
+
+.kuaijing-app .sk-payment-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 167px;
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-payment-empty svg {
+  width: 40px;
+  height: 40px;
+  color: rgba(0, 0, 0, 0.15);
+}
+
+/* Split config ----------------------------------------------------------- */
+
+.kuaijing-app .sk-split {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px;
+  background: #f0f2f5;
+}
+
+.kuaijing-app .sk-split-left {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 200px;
+  height: 684px;
+  margin-right: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+.kuaijing-app .sk-split-select {
+  flex: none;
+  width: 180px;
+}
+
+.kuaijing-app .sk-split-tree {
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  overflow: auto;
+}
+
+.kuaijing-app .sk-split-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.kuaijing-app .sk-split-tree-node svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #2681f3;
+}
+
+.kuaijing-app .sk-split-tree-node.is-root {
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-split-tree-node.is-child {
+  padding-left: 20px;
+}
+
+.kuaijing-app .sk-split-right {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-self: flex-start;
+  min-width: 0;
+  background: #fff;
+}
+
+.kuaijing-app .sk-split-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 49px;
+  padding: 0 8px;
+}
+
+.kuaijing-app .sk-split-title {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25.14px;
+}
+
+.kuaijing-app .sk-split-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-split-btn {
+  min-width: 74px;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-table-split {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kuaijing-app .sk-table-split th,
+.kuaijing-app .sk-table-split td {
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.kuaijing-app .sk-table-split th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-split td {
+  padding: 8px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 12px;
+  line-height: 18.858px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+.kuaijing-app .sk-table-split th.sk-cell-fixed-right {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-split tbody tr:hover td {
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-table-split .sk-empty-cell {
+  padding: 0 !important;
+  text-align: center;
+}
+
 /* Small screens --------------------------------------------------------- */
 
 @media (max-width: 1200px) {

@@ -8,6 +8,7 @@ import {
   CompanyInfoPage,
   CompanyListPage,
   PaymentConfigPage,
+  PaymentSplitPage,
 } from "./settings-pages/company";
 import {
   AppPage,
@@ -31,6 +32,7 @@ const SETTINGS_COMPONENTS: Record<string, () => ReactNode> = {
   "company-list": CompanyListPage,
   accounts: AccountsPage,
   "payment-config": PaymentConfigPage,
+  "payment-split": PaymentSplitPage,
   members: MembersPage,
   roles: RolesPage,
   menus: MenusPage,
