@@ -220,11 +220,13 @@ export function SkCascader({
   value,
   options,
   placeholder = "请选择",
+  changeOnSelect = false,
   onChange,
 }: {
   value?: string;
   options: SkCascaderOption[];
   placeholder?: string;
+  changeOnSelect?: boolean;
   onChange?: (value: string, path: SkCascaderOption[]) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -376,6 +378,7 @@ export function SkCascader({
                 onClick={() => {
                   setActiveValue(option.value);
                   if (secondColumnRef.current) secondColumnRef.current.scrollTop = 0;
+                  if (changeOnSelect) onChange?.(option.value, [option]);
                 }}
               >
                 <span className="sk-cascader-option-text">{option.label}</span>
@@ -625,19 +628,55 @@ export function SkTable({
     return Object.keys(style).length ? style : undefined;
   };
 
+  const lastFixedLeft = fixedLeft.reduce(
+    (acc, offset, index) => (offset !== null ? index : acc),
+    -1,
+  );
+  const firstFixedRight = fixedRight.findIndex((offset) => offset !== null);
+
   const cellClass = (column: SkColumn, index: number) => {
     const classes: string[] = [];
     if (fixedLeft[index] !== null && fixedLeft[index] !== undefined) {
       classes.push("sk-cell-fixed-left");
+      if (index === lastFixedLeft) classes.push("sk-cell-fixed-left-last");
     }
     if (fixedRight[index] !== null && fixedRight[index] !== undefined) {
       classes.push("sk-cell-fixed-right");
+      if (index === firstFixedRight) classes.push("sk-cell-fixed-right-first");
     }
     return classes.length ? ` ${classes.join(" ")}` : "";
   };
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [ping, setPing] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const element = wrapRef.current;
+    if (!element || !hasFixed) return;
+    const update = () => {
+      setPing({
+        left: element.scrollLeft > 0,
+        right:
+          element.scrollLeft + element.clientWidth < element.scrollWidth - 1,
+      });
+    };
+    update();
+    element.addEventListener("scroll", update);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => {
+      element.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, [hasFixed]);
+
   return (
-    <div className="sk-table-wrap">
+    <div
+      ref={wrapRef}
+      className={`sk-table-wrap${ping.left ? " is-ping-left" : ""}${
+        ping.right ? " is-ping-right" : ""
+      }`}
+    >
       <table
         className={`sk-table${hasFixed ? " sk-table-fixed" : ""}${
           className ? ` ${className}` : ""

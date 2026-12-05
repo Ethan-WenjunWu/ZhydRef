@@ -95,8 +95,20 @@ export function SearchActions({
         清除选项
       </span>
       <span className="sk-collapse" onClick={onToggle}>
+        {collapsed ? (
+          <DownIcon />
+        ) : (
+          <svg
+            viewBox="64 64 896 896"
+            fill="currentColor"
+            aria-hidden
+            width="12"
+            height="12"
+          >
+            <path d="M890.5 755.3L537.9 269.2c-12.8-17.6-39-17.6-51.7 0L133.5 755.3A8 8 0 00140 768h75c5.1 0 9.9-2.5 12.9-6.6L512 369.8l284.1 391.6c3 4.1 7.8 6.6 12.9 6.6h75c6.5 0 10.3-7.4 6.5-12.7z" />
+          </svg>
+        )}
         <span>{collapsed ? "展开" : "收起"}</span>
-        <span className={`sk-up-arrow${collapsed ? " is-down" : ""}`} />
       </span>
     </span>
   );
@@ -239,6 +251,7 @@ export type MoreItem = {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  icon?: ReactNode;
 };
 
 export function MoreMenu({
@@ -259,18 +272,31 @@ export function MoreMenu({
   const [open, setOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
 
-  const toggleMenu = () => {
+  const openMenu = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
     if (!open) {
       const rect = ref.current?.getBoundingClientRect();
       if (rect) {
         setMenuPos({
           top: rect.bottom + 4,
-          left: Math.max(8, Math.min(rect.right - 120, window.innerWidth - 136)),
+          left: Math.max(8, Math.min(rect.right - 118, window.innerWidth - 126)),
         });
       }
+      setOpen(true);
     }
-    setOpen((value) => !value);
+  };
+
+  const scheduleClose = () => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = null;
+      setOpen(false);
+    }, 100);
   };
 
   useEffect(() => {
@@ -282,9 +308,21 @@ export function MoreMenu({
     return () => document.removeEventListener("mousedown", close);
   }, [open]);
 
+  useEffect(
+    () => () => {
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    },
+    [],
+  );
+
   return (
-    <div className={`sk-more-wrap${className ? ` ${className}` : ""}`} ref={ref}>
-      <SkButton variant={buttonVariant} onClick={toggleMenu}>
+    <div
+      className={`sk-more-wrap${className ? ` ${className}` : ""}`}
+      ref={ref}
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
+    >
+      <SkButton variant={buttonVariant} onClick={openMenu}>
         {icon}
         {label}
         {showCaret ? <DownIcon /> : null}
@@ -294,6 +332,8 @@ export function MoreMenu({
           className="sk-more-menu"
           role="menu"
           style={menuPos ? { top: menuPos.top, left: menuPos.left } : undefined}
+          onMouseEnter={openMenu}
+          onMouseLeave={scheduleClose}
         >
           {items.map((item) => (
             <button
@@ -307,7 +347,8 @@ export function MoreMenu({
                 item.onClick();
               }}
             >
-              {item.label}
+              {item.icon}
+              <span className="sk-more-item-text">{item.label}</span>
             </button>
           ))}
         </div>

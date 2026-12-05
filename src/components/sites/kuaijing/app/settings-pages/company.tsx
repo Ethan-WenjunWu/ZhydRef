@@ -319,12 +319,17 @@ export function CompanyListPage() {
   ]);
   const [draft, setDraft] = useState(COMPANY_FILTERS);
   const [filters, setFilters] = useState(COMPANY_FILTERS);
+  const [filtersCollapsed, setFiltersCollapsed] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [selected, setSelected] = useState<string[]>([]);
   const [modal, setModal] = useState<{ mode: "add" | "edit"; name?: string } | null>(null);
   const [form, setForm] = useState<CompanyRow>(EMPTY_COMPANY);
-  const [mapOpen, setMapOpen] = useState(false);
+  const [addressOpen, setAddressOpen] = useState(false);
+  const [addressDraft, setAddressDraft] = useState("");
+  const [addressSearch, setAddressSearch] = useState("");
+  const [mapPoint, setMapPoint] = useState({ x: 50, y: 50 });
+  const importRef = useRef<HTMLInputElement>(null);
   const [removeTarget, setRemoveTarget] = useState<string[] | null>(null);
   const { show, node } = useSkMessage();
 
@@ -340,7 +345,9 @@ export function CompanyListPage() {
     }
     if (filters.owner && !company.owner.includes(filters.owner)) return false;
     if (filters.phone && !company.phone.includes(filters.phone)) return false;
-    if (filters.status && company.status !== (filters.status === "开启")) return false;
+    if (filters.status && filters.status !== "全部") {
+      if (company.status !== (filters.status === "正常")) return false;
+    }
     return true;
   });
 
@@ -351,14 +358,62 @@ export function CompanyListPage() {
 
   const openAdd = () => {
     setForm(EMPTY_COMPANY);
-    setMapOpen(false);
+    setAddressOpen(false);
     setModal({ mode: "add" });
   };
 
   const openEdit = (company: CompanyRow) => {
     setForm({ ...company });
-    setMapOpen(false);
+    setAddressOpen(false);
     setModal({ mode: "edit", name: company.name });
+  };
+
+  const regionPath = (() => {
+    for (const province of REGION_OPTIONS) {
+      if (province.value === form.region) return [province];
+      const city = province.children?.find((item) => item.value === form.region);
+      if (city) return [province, city];
+    }
+    return [];
+  })();
+  const districtLabel = regionPath[regionPath.length - 1]?.label ?? "";
+  const addressSuggestions = ["人民路", "中山路", "解放路", "长江路", "黄河路", "胜利路"].map(
+    (street, index) => `${districtLabel}${street}${9 + index * 11}号`,
+  );
+  const visibleSuggestions = addressSuggestions.filter(
+    (address) => !addressSearch.trim() || address.includes(addressSearch.trim()),
+  );
+
+  const openAddressPicker = () => {
+    if (!form.region) {
+      show("请先选择所属地区");
+      return;
+    }
+    setAddressDraft(form.address === "--" ? "" : form.address);
+    setAddressSearch("");
+    setMapPoint({ x: 50, y: 50 });
+    setAddressOpen(true);
+  };
+
+  const searchAddress = () => {
+    const keyword = addressSearch.trim();
+    const match =
+      addressSuggestions.find((address) => keyword && address.includes(keyword)) ??
+      visibleSuggestions[0];
+    if (!match) {
+      show("未找到相关地址");
+      return;
+    }
+    setAddressDraft(match);
+  };
+
+  const confirmAddress = () => {
+    if (!addressDraft) {
+      show("请选择地址");
+      return;
+    }
+    setForm((current) => ({ ...current, address: addressDraft }));
+    setAddressOpen(false);
   };
 
   const submitCompany = () => {
@@ -396,16 +451,19 @@ export function CompanyListPage() {
 
   return (
     <div className="sk-page sk-company-list">
-      <SkCard className="sk-search-card">
+      <SkCard className={`sk-search-card${filtersCollapsed ? " is-collapsed" : ""}`}>
         <div className="sk-search-top">
           <span>未选择筛选字段</span>
           <SearchActions
+            collapsed={filtersCollapsed}
+            onToggle={() => setFiltersCollapsed((value) => !value)}
             onClear={() => {
               setDraft(COMPANY_FILTERS);
               setFilters(COMPANY_FILTERS);
             }}
           />
         </div>
+        {filtersCollapsed ? null : (
         <div className="sk-search-row">
           <Field label="公司名称">
             <SkInput
@@ -435,7 +493,7 @@ export function CompanyListPage() {
             <SkSelect
               placeholder="请选择状态"
               value={draft.status}
-              options={["开启", "关闭"]}
+              options={["全部", "正常", "禁用"]}
               onChange={(value) => setDraft((current) => ({ ...current, status: value }))}
             />
           </Field>
@@ -451,6 +509,7 @@ export function CompanyListPage() {
             }}
           />
         </div>
+        )}
       </SkCard>
 
       <SkCard className="sk-company-table-card">
@@ -472,13 +531,40 @@ export function CompanyListPage() {
               }
               items={[
                 {
-                  label: "导出",
+                  label: "导入数据",
+                  icon: (
+                    <svg className="sk-more-item-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+                      <path d="M135.63636347 500.34090869v309.19090957c0 43.52727305 35.30454521 78.83181826 78.83181827 78.83181827h595.06363652a78.83181826 78.83181826 0 0 0 78.83181826-78.83181827V214.46818174A78.83181826 78.83181826 0 0 0 809.53181826 135.63636347h-284.27727305a32.72727305 32.72727305 0 0 1 0-65.45454521h284.27727305A144.28636348 144.28636348 0 0 1 953.81818174 214.46818174v595.06363652a144.28636348 144.28636348 0 0 1-144.28636348 144.28636348H214.46818174A144.28636348 144.28636348 0 0 1 70.18181826 809.53181826v-309.19090957a32.72727305 32.72727305 0 1 1 65.45454522 0z" />
+                      <path d="M101.15 176.50454521l15.13636347 0.81818174a423.9 423.9 0 0 1 396.24545479 358.56818174 32.72727305 32.72727305 0 0 0 64.67727305-9.98181738A489.35454521 489.35454521 0 0 0 119.84545479 111.95l-15.17727305-0.81818174A32.72727305 32.72727305 0 0 0 101.15 176.54545479z" />
+                      <path d="M542.96818174 525.54090869l-139.90909043-76.45909043a32.72727305 32.72727305 0 0 0-31.37727305 57.43636348l149.89090869 81.94090957a53.18181826 53.18181826 0 0 0 70.15909131-17.79545479l93.68181827-144.81818173a32.72727305 32.72727305 0 0 0-54.98181827-35.59090958l-87.46363652 135.28636348z" />
+                    </svg>
+                  ),
+                  onClick: () => importRef.current?.click(),
+                },
+                {
+                  label: "导出数据",
+                  icon: (
+                    <svg className="sk-more-item-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+                      <path d="M846.28 924.13H182.41c-44.7 0-81.07-36.37-81.07-81.07V179.19c0-44.7 36.37-81.07 81.07-81.07h332.6c16.57 0 30 13.43 30 30s-13.43 30-30 30h-332.6c-11.62 0-21.07 9.45-21.07 21.07v663.87c0 11.62 9.45 21.07 21.07 21.07h663.87c11.62 0 21.07-9.45 21.07-21.07V491.04c0-16.57 13.43-30 30-30s30 13.43 30 30v352.02c0 44.7-36.37 81.07-81.07 81.07zM861.61 171.62H665.17c-16.57 0-30-13.43-30-30s13.43-30 30-30h196.44c16.57 0 30 13.43 30 30s-13.43 30-30 30z" />
+                      <path d="M864.95 372.84c-16.57 0-30-13.43-30-30V146.4c0-16.57 13.43-30 30-30s30 13.43 30 30v196.44c0 16.57-13.43 30-30 30z" />
+                      <path d="M498.01 540.99c-8.12 0-15.9-3.35-21.37-8.81-11.72-11.72-11.71-30.71 0-42.43L796.99 169.4l0.04-0.04 0.18-0.18c12.03-11.8 30.61-11.83 42.43-0.01 11.81 11.81 11.78 30.37-0.01 42.43l-0.22 0.22-0.05 0.05-0.05 0.05L519.43 531.8l-0.37 0.37c-6.34 6.17-13.83 8.82-21.05 8.82zM735.58 777.7H352.9c-16.57 0-30-13.43-30-30s13.43-30 30-30h382.68c16.57 0 30 13.43 30 30s-13.43 30-30 30z" />
+                    </svg>
+                  ),
                   onClick: () => show(`已导出 ${filtered.length} 条公司数据`),
                 },
                 {
-                  label: "批量删除",
-                  disabled: selected.length === 0,
-                  onClick: () => setRemoveTarget(selected),
+                  label: "拓展字段",
+                  icon: (
+                    <svg className="sk-more-item-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+                      <path d="M256 256h341.333333v59.733333H256z" />
+                      <path d="M285.866667 362.666667a29.866667 29.866667 0 0 1-29.866667-29.866667V256h59.733333v76.8a29.866667 29.866667 0 0 1-29.866666 29.866667zM567.552 362.666667a29.866667 29.866667 0 0 1-29.866667-29.866667V256h59.733334v76.8a29.866667 29.866667 0 0 1-29.866667 29.866667z" />
+                      <path d="M426.538667 682.666667a29.866667 29.866667 0 0 1-29.866667-29.866667V285.866667a29.866667 29.866667 0 1 1 59.733333 0v366.933333a29.866667 29.866667 0 0 1-29.866666 29.866667z" />
+                      <path d="M128.128 200.618667A72.533333 72.533333 0 0 1 200.661333 128H823.466667A72.533333 72.533333 0 0 1 896 200.618667l-0.256 281.173333a29.866667 29.866667 0 0 1-59.690667-0.042667l0.256-281.173333a12.8 12.8 0 0 0-12.8-12.8H200.618667a12.8 12.8 0 0 0-12.8 12.842667L187.733333 823.381333a12.8 12.8 0 0 0 12.8 12.8h281.557334a29.866667 29.866667 0 1 1 0 59.818667H200.490667A72.533333 72.533333 0 0 1 128 823.381333l0.128-622.762666z" />
+                      <path d="M703.872 896a29.866667 29.866667 0 0 1-29.866667-29.866667v-324.266666a29.866667 29.866667 0 1 1 59.733334 0v324.266666a29.866667 29.866667 0 0 1-29.866667 29.866667z" />
+                      <path d="M896 704a29.866667 29.866667 0 0 1-29.866667 29.866667h-324.266666a29.866667 29.866667 0 1 1 0-59.733334h324.266666a29.866667 29.866667 0 0 1 29.866667 29.866667z" />
+                    </svg>
+                  ),
+                  onClick: () => show("拓展字段"),
                 },
               ]}
             />
@@ -584,6 +670,7 @@ export function CompanyListPage() {
         open={modal !== null}
         title={modal?.mode === "edit" ? "编辑公司" : "添加公司"}
         width={900}
+        className="sk-company-modal"
         onClose={() => setModal(null)}
         footer={
           <>
@@ -633,34 +720,26 @@ export function CompanyListPage() {
               />
             </Field>
             <Field label="所属地区" required>
-              <SkSelect
+              <SkCascader
                 placeholder="请选择位置"
                 value={form.region}
-                options={["辽宁 / 大连", "辽宁 / 沈阳", "北京 / 北京市", "上海 / 上海市"]}
+                options={REGION_OPTIONS}
+                changeOnSelect
                 onChange={(value) => setForm((current) => ({ ...current, region: value }))}
               />
             </Field>
             <Field label="详细地址" required className="is-full">
-              {mapOpen ? (
-                <SkInput
-                  placeholder="请输入详细地址"
-                  value={form.address}
-                  onChange={(value) => setForm((current) => ({ ...current, address: value }))}
-                />
-              ) : (
-                <div
-                  className="sk-map-picker"
-                  onClick={() => {
-                    setMapOpen(true);
-                    setForm((current) => ({
-                      ...current,
-                      address: current.address === "--" ? "" : current.address,
-                    }));
-                  }}
-                >
-                  点击打开地图选取详细地址
-                </div>
-              )}
+              <div className="sk-map-picker" onClick={openAddressPicker}>
+                {form.address ? (
+                  <span className="sk-map-picker-value" title={form.address}>
+                    {form.address}
+                  </span>
+                ) : (
+                  <span className="sk-map-picker-placeholder">
+                    点击打开地图选取详细地址
+                  </span>
+                )}
+              </div>
             </Field>
             <Field label="状态">
               <SkSwitch
@@ -671,6 +750,92 @@ export function CompanyListPage() {
           </div>
         </div>
       </SkModal>
+
+      <SkModal
+        open={addressOpen}
+        title="选择地址"
+        width={720}
+        className="sk-map-modal"
+        onClose={() => setAddressOpen(false)}
+        footer={
+          <>
+            <SkButton onClick={() => setAddressOpen(false)}>取 消</SkButton>
+            <SkButton variant="primary" onClick={confirmAddress}>
+              确 定
+            </SkButton>
+          </>
+        }
+      >
+        <div className="sk-map-search">
+          <SkInput
+            placeholder="请输入地址关键词"
+            value={addressSearch}
+            onChange={setAddressSearch}
+            onEnter={searchAddress}
+          />
+          <SkButton variant="primary" onClick={searchAddress}>
+            搜索
+          </SkButton>
+        </div>
+        <div
+          className="sk-map-canvas"
+          onClick={(event) => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = Math.min(
+              95,
+              Math.max(5, ((event.clientX - rect.left) / rect.width) * 100),
+            );
+            const y = Math.min(
+              90,
+              Math.max(10, ((event.clientY - rect.top) / rect.height) * 100),
+            );
+            setMapPoint({ x, y });
+            const pool = visibleSuggestions.length
+              ? visibleSuggestions
+              : addressSuggestions;
+            const index = Math.min(
+              pool.length - 1,
+              Math.floor((x / 100) * Math.max(1, pool.length)),
+            );
+            if (pool[index]) setAddressDraft(pool[index]);
+          }}
+        >
+          <span className="sk-map-road sk-map-road-h" />
+          <span className="sk-map-road sk-map-road-v" />
+          <span className="sk-map-pin" style={{ left: `${mapPoint.x}%`, top: `${mapPoint.y}%` }} />
+        </div>
+        <div className="sk-map-suggestions">
+          {(visibleSuggestions.length ? visibleSuggestions : addressSuggestions).map(
+            (address) => (
+              <button
+                key={address}
+                type="button"
+                className={`sk-map-suggestion${address === addressDraft ? " is-active" : ""}`}
+                onClick={() => {
+                  setAddressDraft(address);
+                  setMapPoint({ x: 50, y: 50 });
+                }}
+              >
+                {address}
+              </button>
+            ),
+          )}
+        </div>
+        <div className="sk-map-selected">
+          已选地址：<span>{addressDraft || "未选择"}</span>
+        </div>
+      </SkModal>
+
+      <input
+        ref={importRef}
+        type="file"
+        accept=".csv,.xls,.xlsx"
+        hidden
+        onChange={(event) => {
+          if (event.target.files?.length) show("导入成功");
+          event.target.value = "";
+        }}
+      />
 
       <SkConfirm
         open={removeTarget !== null}
