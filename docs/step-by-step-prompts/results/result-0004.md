@@ -838,6 +838,32 @@ A13「系统设置」的补足已完成。
 
 改动：[org.tsx](src/components/sites/kuaijing/app/settings-pages/org.tsx)、[kuaijing-settings.css](src/components/sites/kuaijing/app/kuaijing-settings.css)。
 
+
+
+
+
 ---------------------------------------------------------------------------------
 # 18
+
+已完成【系统设置 › 成员/部门】8 项不一致的修复，并在 1280 宽度下逐项与目标站核对。
+
+1. **根节点 ⋮**：显示【添加子部门】，点击打开 450px【新增部门】抽屉；抽屉含部门名称、上级部门、负责人/审批负责人铅笔选择、部门层级，坐标与目标一致。
+2. **后勤部 ⋮**：显示【编辑部门 / 添加子部门 / 删除】；编辑抽屉预填后勤部、王、专业部门；添加子部门预填上级部门为后勤部。
+3. **添加成员**：改为目标同款 600px 抽屉，包含蓝色提示条、基本信息/工作信息/个人信息三个页签及完整字段。字段位置已按目标校准（标签 12px `#848FAD`、头像 90×90、行距约 86px、密码问号提示与占位文案）。
+4. **申请人列表**：不再弹抽屉，改为打开独立的【成员申请列表】页签页面，含状态筛选（全部/待审核/已通过/已拒绝）与申请人/手机号码/部门/邀请方式/操作表格及空状态；按钮补上了目标站的 solution 图标。
+5. **更多**：改为【成员导入 / 拓展字段】；成员导入打开 600px 导入弹窗（拖拽上传、自动生成部门开关、模板下载/取消/确认），拓展字段复用与支付配置一致的 1040px 字段抽屉。
+6. **首行 checkbox**：王所在行已禁用并显示禁用底色，全选逻辑也排除该行。
+7. **第 1 行 ⋯**：菜单为【编辑、重置登录密码】。
+8. **第 2 行起 ⋯**：菜单为【编辑、楼宇权限、转移资源、暂停账号、重置登录密码、操作离职】，尺寸对齐目标（130px 宽、34px 行高）。
+
+同时修复了下拉菜单被表格固定列遮挡的问题（改为挂载到 `.kuaijing-app` 的 portal），并让 `SkTable` 在行列数不一致时不再导致预渲染崩溃。
+
+验证结果：`npm run lint`、`npm run typecheck`、`npm run build` 全部通过，浏览器控制台无错误/警告。涉及文件：[org.tsx](src/components/sites/kuaijing/app/settings-pages/org.tsx)、[common.tsx](src/components/sites/kuaijing/app/settings-pages/common.tsx)、[kuaijing-settings.css](src/components/sites/kuaijing/app/kuaijing-settings.css)、[data.ts](src/components/sites/kuaijing/app/data.ts)。
+
+
+
+
+
+---------------------------------------------------------------------------------
+# 19
 

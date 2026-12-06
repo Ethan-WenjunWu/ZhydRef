@@ -22,6 +22,7 @@ import { OperationLogPage } from "./settings-pages/logs";
 import {
   ContactAuthPage,
   ContactDisplayPage,
+  MemberApplicationsPage,
   MembersPage,
   MenusPage,
   RolesPage,
@@ -34,6 +35,7 @@ const SETTINGS_COMPONENTS: Record<string, () => ReactNode> = {
   "payment-config": PaymentConfigPage,
   "payment-split": PaymentSplitPage,
   members: MembersPage,
+  "member-applications": MemberApplicationsPage,
   roles: RolesPage,
   menus: MenusPage,
   "contact-auth": ContactAuthPage,

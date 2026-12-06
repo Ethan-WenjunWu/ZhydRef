@@ -725,15 +725,24 @@ export function SkTable({
           {rows.length ? (
             rows.map((row, rowIndex) => (
               <tr key={rowIndex} className={rowClassName?.(rowIndex)}>
-                {row.map((cell, cellIndex) => (
-                  <td
-                    key={cellIndex}
-                    style={cellStyle(columns[cellIndex], cellIndex)}
-                    className={cellClass(columns[cellIndex], cellIndex).trim() || undefined}
-                  >
-                    {cell}
-                  </td>
-                ))}
+                {row.map((cell, cellIndex) => {
+                  const cellColumn = columns[cellIndex];
+                  return (
+                    <td
+                      key={cellIndex}
+                      style={
+                        cellColumn ? cellStyle(cellColumn, cellIndex) : undefined
+                      }
+                      className={
+                        cellColumn
+                          ? cellClass(cellColumn, cellIndex).trim() || undefined
+                          : undefined
+                      }
+                    >
+                      {cell}
+                    </td>
+                  );
+                })}
               </tr>
             ))
           ) : (

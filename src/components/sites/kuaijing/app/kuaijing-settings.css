@@ -5075,3 +5075,374 @@
 .kuaijing-app .sk-page-size {
   border-color: #d9d9d9;
 }
+
+/* Members tree context menu ------------------------------------------------ */
+.kuaijing-app .sk-tree-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+}
+
+.kuaijing-app .sk-tree-menu {
+  position: fixed;
+  z-index: 1401;
+  box-sizing: border-box;
+  width: 118px;
+  padding: 5px 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kuaijing-app .sk-tree-menu-item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 12px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-tree-menu-item:hover {
+  background: #f5f5f5;
+}
+
+/* Department drawer ------------------------------------------------------- */
+.kuaijing-app .sk-dept-drawer .sk-drawer-header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  box-sizing: border-box;
+  height: 47px;
+  padding: 0 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-dept-drawer .sk-drawer-title {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.kuaijing-app .sk-dept-drawer .sk-drawer-body {
+  padding: 16px 16px 80px;
+  overflow-y: auto;
+}
+
+.kuaijing-app .sk-dept-form .sk-field {
+  margin-bottom: 20px;
+}
+
+.kuaijing-app .sk-dept-form .sk-field-label {
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.kuaijing-app .sk-dept-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kuaijing-app .sk-dept-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.kuaijing-app .sk-dept-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 7px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 12px;
+  line-height: 20px;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-dept-chip button {
+  padding: 0;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-dept-pencil {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: #2681f3;
+  border: 1px solid #2681f3;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-dept-pencil svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Add member drawer ------------------------------------------------------- */
+.kuaijing-app .sk-member-drawer .sk-drawer-header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  box-sizing: border-box;
+  height: 47px;
+  padding: 0 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-member-drawer .sk-drawer-title {
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.kuaijing-app .sk-member-drawer .sk-drawer-body {
+  padding: 16px 16px 80px;
+  overflow-y: auto;
+}
+
+.kuaijing-app .sk-member-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  line-height: 22px;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 6px;
+}
+
+.kuaijing-app .sk-member-alert-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background: #2681f3;
+  border-radius: 50%;
+}
+
+.kuaijing-app .sk-member-drawer-tabs .sk-page-tabs {
+  height: 47px;
+  margin: 0 0 13px;
+  padding: 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-member-drawer-tabs .sk-page-tab {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-member-form .sk-field {
+  gap: 9.6px;
+  margin-bottom: 26px;
+}
+
+.kuaijing-app .sk-member-form .sk-field:first-child {
+  margin-bottom: 32px;
+}
+
+.kuaijing-app .sk-member-drawer .sk-upload {
+  width: 90px;
+  height: 90px;
+  min-height: 90px;
+}
+
+.kuaijing-app .sk-member-form .sk-field-label {
+  margin-bottom: 0;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.8px;
+}
+
+.kuaijing-app .sk-phone-input {
+  display: flex;
+  width: 100%;
+}
+
+.kuaijing-app .sk-phone-addon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 42px;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.kuaijing-app .sk-phone-input .sk-input {
+  flex: 1;
+  border-radius: 0 2px 2px 0;
+}
+
+.kuaijing-app .sk-password-input {
+  position: relative;
+  width: 100%;
+}
+
+.kuaijing-app .sk-password-input .sk-input {
+  padding-right: 30px;
+}
+
+.kuaijing-app .sk-password-eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: rgba(0, 0, 0, 0.45);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.kuaijing-app .sk-password-eye svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Import members modal ---------------------------------------------------- */
+.kuaijing-app .sk-import-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  line-height: 32px;
+}
+
+.kuaijing-app .sk-import-option > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kuaijing-app .sk-import-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* Member applications page ------------------------------------------------ */
+.kuaijing-app .sk-applications-page {
+  padding: 0;
+  background: #fff;
+}
+
+.kuaijing-app .sk-applications-card {
+  min-height: calc(100vh - 96px);
+  padding: 0;
+  background: #fff;
+  border-radius: 0;
+}
+
+.kuaijing-app .sk-applications-body {
+  padding: 33px 15px 0;
+}
+
+.kuaijing-app .sk-applications-title {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.kuaijing-app .sk-applications-filter {
+  display: flex;
+  align-items: center;
+  margin: 14px 0 7px;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.kuaijing-app .sk-applications-filter .sk-status-pill {
+  margin-right: 8px;
+  line-height: 21px;
+}
+
+.kuaijing-app .sk-table-applications th,
+.kuaijing-app .sk-table-applications td {
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-more-menu.sk-member-tool-menu {
+  width: 96px;
+  min-width: 96px;
+}
+
+.kuaijing-app .sk-member-tool-menu .sk-more-item {
+  height: 32px;
+}
+
+.kuaijing-app .sk-more-menu.sk-member-row-menu {
+  width: 130px;
+  min-width: 130px;
+  padding: 10px;
+}
+
+.kuaijing-app .sk-member-row-menu .sk-more-item {
+  width: 110px;
+  height: 34px;
+}
+
+.kuaijing-app .sk-checkbox-box:disabled {
+  background: #f5f5f5;
+  border-color: #d9d9d9;
+  cursor: not-allowed;
+}

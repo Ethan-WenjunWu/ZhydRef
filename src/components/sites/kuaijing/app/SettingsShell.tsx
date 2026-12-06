@@ -15,7 +15,11 @@ export function SettingsShell({
   children: React.ReactNode;
 }) {
   const leafKey =
-    page.slug === "payment-split" ? "menu-companyPayList-50003" : page.key;
+    page.slug === "payment-split"
+      ? "menu-companyPayList-50003"
+      : page.slug === "member-applications"
+        ? "menu-companyDepartmentUser-30090"
+        : page.key;
 
   return (
     <AppShell
@@ -24,7 +28,11 @@ export function SettingsShell({
       sidebarTitle="系统设置"
       sidebarTitleIcon="org-menu-system-setting"
       activeLeafKey={leafKey}
-      activeTabKey={page.slug === "payment-split" ? page.key : undefined}
+      activeTabKey={
+        page.slug === "payment-split" || page.slug === "member-applications"
+          ? page.key
+          : undefined
+      }
       tabTitle={page.name}
       tabIcon={page.icon}
       leafHref={settingsHref}

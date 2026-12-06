@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { ACCOUNT } from "../data";
 import { SpriteIcon } from "../icons";
@@ -15,16 +16,19 @@ import {
   SkInput,
   SkModal,
   SkPagination,
+  SkRadio,
   SkSelect,
   SkSwitch,
   SkTable,
   SkTabs,
+  SkUpload,
   useSkMessage,
 } from "../SettingsUI";
 import {
   ALL_USERS,
   CheckCell,
   Field,
+  HelpTip,
   MODULES,
   MoreMenu,
   PickerModal,
@@ -103,13 +107,50 @@ export function MembersPage() {
   const [selected, setSelected] = useState<number[]>([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerSelected, setPickerSelected] = useState<string[]>([]);
+  const router = useRouter();
   const [detailId, setDetailId] = useState<number | null>(null);
   const [editMember, setEditMember] = useState<Member | null>(null);
   const [removeIds, setRemoveIds] = useState<number[] | null>(null);
-  const [applicantOpen, setApplicantOpen] = useState(false);
   const { show, node } = useSkMessage();
+
+  const [treeMenu, setTreeMenu] = useState<{
+    kind: "root" | "dept" | "leaf";
+    name: string;
+    id?: number;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  const [memberDrawer, setMemberDrawer] = useState(false);
+  const [memberTab, setMemberTab] = useState(0);
+  const [memberForm, setMemberForm] = useState({
+    avatar: "",
+    name: "",
+    pinyin: "",
+    phone: "",
+    password: "",
+    showPassword: false,
+    email: "",
+    workPhone: "",
+    no: "",
+    joinDate: "",
+    role: "",
+    dept: "",
+    position: "",
+    title: "",
+    superior: "",
+    gender: "男",
+    birth: "",
+    idType: "",
+    idNo: "",
+    idAddress: "",
+    politics: "",
+    face: "",
+  });
+  const [importOpen, setImportOpen] = useState(false);
+  const [autoDept, setAutoDept] = useState(false);
+  const [fieldsOpen, setFieldsOpen] = useState(false);
+  const [fieldKeyword, setFieldKeyword] = useState("");
 
   const [departments, setDepartments] = useState<DeptRow[]>([
     { id: 1, name: "后勤部", level: "专业部门", count: "13", leader: "王" },
@@ -118,9 +159,13 @@ export function MembersPage() {
   const [deptModal, setDeptModal] = useState<{
     mode: "add" | "edit" | "child";
     id?: number;
+    parent?: string;
   } | null>(null);
   const [deptName, setDeptName] = useState("");
   const [deptLeader, setDeptLeader] = useState("王");
+  const [deptUpper, setDeptUpper] = useState(ACCOUNT.company);
+  const [deptApprover, setDeptApprover] = useState("");
+  const [deptLevel, setDeptLevel] = useState("");
   const [deptRemove, setDeptRemove] = useState<number[] | null>(null);
 
   const [jobGroups, setJobGroups] = useState<JobGroup[]>(INITIAL_JOB_GROUPS);
@@ -166,35 +211,6 @@ export function MembersPage() {
     name.includes(keyword) ||
     members.some((member) => member.name.includes(keyword) && member.dept.includes(name));
 
-  const addPickedMembers = () => {
-    const dept =
-      selectedDept === ACCOUNT.company || selectedDept === "后勤部"
-        ? ""
-        : selectedDept;
-    const next = ALL_USERS.filter(
-      (person) =>
-        pickerSelected.includes(person.name) &&
-        !members.some(
-          (member) =>
-            member.name === person.name &&
-            (dept ? member.dept === dept : member.dept === person.dept),
-        ),
-    ).map((person, index) => ({
-      id: Date.now() + index,
-      name: person.name,
-      status: "正常" as const,
-      email: "--",
-      phone: person.phone,
-      dept: dept || person.dept,
-      gender: "男",
-      no: person.no,
-    }));
-    setMembers((current) => [...current, ...next]);
-    setPickerSelected([]);
-    setPickerOpen(false);
-    show("添加成功");
-  };
-
   const saveMember = () => {
     if (!editMember) return;
     if (!editMember.name.trim()) {
@@ -206,6 +222,25 @@ export function MembersPage() {
     );
     setEditMember(null);
     show("保存成功");
+  };
+
+  const openDeptDrawer = (
+    mode: "add" | "edit",
+    options: {
+      id?: number;
+      name?: string;
+      leader?: string;
+      upper?: string;
+      approver?: string;
+      level?: string;
+    },
+  ) => {
+    setDeptName(options.name ?? "");
+    setDeptLeader(options.leader ?? "");
+    setDeptUpper(options.upper ?? ACCOUNT.company);
+    setDeptApprover(options.approver ?? "");
+    setDeptLevel(options.level ?? "");
+    setDeptModal({ mode, id: options.id, parent: options.upper });
   };
 
   const filteredDepts = departments.filter((dept) => dept.name.includes(keyword));
@@ -233,7 +268,21 @@ export function MembersPage() {
                 >
                   <span className="sk-tree-caret">⌄</span>
                   <span>{ACCOUNT.company}</span>
-                  <span className="sk-tree-more">⋮</span>
+                  <span
+                    className="sk-tree-more"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      setTreeMenu({
+                        kind: "root",
+                        name: ACCOUNT.company,
+                        x: rect.right - 8,
+                        y: rect.bottom + 2,
+                      });
+                    }}
+                  >
+                    ⋮
+                  </span>
                 </div>
                 <div className="sk-tree-group">
                   {treeMatches("后勤部") ? (
@@ -244,7 +293,22 @@ export function MembersPage() {
                       >
                         <span className="sk-tree-caret">⌄</span>
                         <span>后勤部</span>
-                        <span className="sk-tree-more">⋮</span>
+                        <span
+                          className="sk-tree-more"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            const rect = event.currentTarget.getBoundingClientRect();
+                            setTreeMenu({
+                              kind: "dept",
+                              name: "后勤部",
+                              id: 1,
+                              x: rect.right - 8,
+                              y: rect.bottom + 2,
+                            });
+                          }}
+                        >
+                          ⋮
+                        </span>
                       </div>
                       {DEPT_GROUPS.filter(treeMatches).map((name) => (
                         <div
@@ -256,7 +320,21 @@ export function MembersPage() {
                         >
                           <SpriteIcon name="org-menu-chengyuanguanli" className="sk-tree-person" />
                           <span>{name}</span>
-                          <span className="sk-tree-more">⋮</span>
+                          <span
+                            className="sk-tree-more"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              const rect = event.currentTarget.getBoundingClientRect();
+                              setTreeMenu({
+                                kind: "leaf",
+                                name,
+                                x: rect.right - 8,
+                                y: rect.bottom + 2,
+                              });
+                            }}
+                          >
+                            ⋮
+                          </span>
                         </div>
                       ))}
                     </>
@@ -272,22 +350,59 @@ export function MembersPage() {
                   <span className="sk-help-icon">ⓘ</span>
                 </div>
                 <div className="sk-toolbar-actions">
-                  <SkButton variant="primary" onClick={() => setPickerOpen(true)}>
+                  <SkButton
+                    variant="primary"
+                    onClick={() => {
+                      setMemberTab(0);
+                      setMemberForm((current) => ({
+                        ...current,
+                        name: "",
+                        pinyin: "",
+                        phone: "",
+                        password: "",
+                        email: "",
+                        workPhone: "",
+                        no: "",
+                        role: "",
+                        dept: "",
+                        position: "",
+                        title: "",
+                        superior: "",
+                        joinDate: "",
+                        birth: "",
+                        idType: "",
+                        idNo: "",
+                        idAddress: "",
+                        politics: "",
+                      }));
+                      setMemberDrawer(true);
+                    }}
+                  >
                     <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
                       <path d="M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z" />
                     </svg>
                     添加成员
                   </SkButton>
-                  <SkButton onClick={() => setApplicantOpen(true)}>申请人列表</SkButton>
+                  <SkButton
+                    onClick={() => router.push("/orgs/settings/member-applications")}
+                  >
+                    <svg
+                      className="sk-btn-icon"
+                      viewBox="64 64 896 896"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path d="M688 264c0-4.4-3.6-8-8-8H296c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8v-48zm-8 136H296c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8zM480 544H296c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h184c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8zm-48 308H208V148h560v344c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V108c0-17.7-14.3-32-32-32H168c-17.7 0-32 14.3-32 32v784c0 17.7 14.3 32 32 32h264c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm356.8-74.4c29-26.3 47.2-64.3 47.2-106.6 0-79.5-64.5-144-144-144s-144 64.5-144 144c0 42.3 18.2 80.3 47.2 106.6-57 32.5-96.2 92.7-99.2 162.1-.2 4.5 3.5 8.3 8 8.3h48.1c4.2 0 7.7-3.3 8-7.6C564 871.2 621.7 816 692 816s128 55.2 131.9 124.4c.2 4.2 3.7 7.6 8 7.6H880c4.6 0 8.2-3.8 8-8.3-2.9-69.5-42.2-129.6-99.2-162.1zM692 591c44.2 0 80 35.8 80 80s-35.8 80-80 80-80-35.8-80-80 35.8-80 80-80z" />
+                    </svg>
+                    申请人列表
+                  </SkButton>
                   <MoreMenu
                     items={[
-                      { label: "批量导入成员", onClick: () => show("请选择要导入的成员文件") },
-                      {
-                        label: "批量删除成员",
-                        disabled: selected.length === 0,
-                        onClick: () => setRemoveIds(selected),
-                      },
+                      { label: "成员导入", onClick: () => setImportOpen(true) },
+                      { label: "拓展字段", onClick: () => setFieldsOpen(true) },
                     ]}
+                    menuWidth={96}
+                    menuClassName="sk-member-tool-menu"
                   />
                 </div>
               </div>
@@ -314,11 +429,15 @@ export function MembersPage() {
                     title: (
                       <CheckCell
                         checked={
-                          memberRows.length > 0 &&
-                          memberRows.every((member) => selected.includes(member.id))
+                          memberRows.some((member) => member.id !== 1) &&
+                          memberRows
+                            .filter((member) => member.id !== 1)
+                            .every((member) => selected.includes(member.id))
                         }
                         onChange={() => {
-                          const ids = memberRows.map((member) => member.id);
+                          const ids = memberRows
+                            .filter((member) => member.id !== 1)
+                            .map((member) => member.id);
                           const all = ids.every((id) => selected.includes(id));
                           setSelected((current) =>
                             all
@@ -350,6 +469,7 @@ export function MembersPage() {
                   <CheckCell
                     key="c"
                     checked={selected.includes(member.id)}
+                    disabled={member.id === 1}
                     onChange={() =>
                       setSelected((current) =>
                         current.includes(member.id)
@@ -373,17 +493,47 @@ export function MembersPage() {
                       label="···"
                       buttonVariant="text"
                       showCaret={false}
-                      items={[
-                        { label: "编辑", onClick: () => setEditMember({ ...member }) },
-                        {
-                          label: "重置密码",
-                          onClick: () => show(`已重置 ${member.name} 的密码`),
-                        },
-                        {
-                          label: "删除",
-                          onClick: () => setRemoveIds([member.id]),
-                        },
-                      ]}
+                      menuWidth={130}
+                      menuClassName="sk-member-row-menu"
+                      items={
+                        member.id === 1
+                          ? [
+                              {
+                                label: "编辑",
+                                onClick: () => setEditMember({ ...member }),
+                              },
+                              {
+                                label: "重置登录密码",
+                                onClick: () => show(`已重置 ${member.name} 的登录密码`),
+                              },
+                            ]
+                          : [
+                              {
+                                label: "编辑",
+                                onClick: () => setEditMember({ ...member }),
+                              },
+                              {
+                                label: "楼宇权限",
+                                onClick: () => show("楼宇权限设置"),
+                              },
+                              {
+                                label: "转移资源",
+                                onClick: () => show("转移资源"),
+                              },
+                              {
+                                label: "暂停账号",
+                                onClick: () => show(`已暂停 ${member.name} 的账号`),
+                              },
+                              {
+                                label: "重置登录密码",
+                                onClick: () => show(`已重置 ${member.name} 的登录密码`),
+                              },
+                              {
+                                label: "操作离职",
+                                onClick: () => setRemoveIds([member.id]),
+                              },
+                            ]
+                      }
                     />
                   </span>,
                 ])}
@@ -441,11 +591,7 @@ export function MembersPage() {
                 <div className="sk-toolbar-actions">
                   <SkButton
                     variant="primary"
-                    onClick={() => {
-                      setDeptName("");
-                      setDeptLeader("王");
-                      setDeptModal({ mode: "add" });
-                    }}
+                    onClick={() => openDeptDrawer("add", {})}
                   >
                     新建部门
                   </SkButton>
@@ -507,20 +653,22 @@ export function MembersPage() {
                   dept.leader,
                   <span key="op">
                     <SkActionLink
-                      onClick={() => {
-                        setDeptName(dept.name);
-                        setDeptLeader(dept.leader);
-                        setDeptModal({ mode: "edit", id: dept.id });
-                      }}
+                      onClick={() =>
+                        openDeptDrawer("edit", {
+                          id: dept.id,
+                          name: dept.name,
+                          leader: dept.leader,
+                          upper: ACCOUNT.company,
+                          level: dept.level,
+                        })
+                      }
                     >
                       编辑
                     </SkActionLink>
                     <SkActionLink
-                      onClick={() => {
-                        setDeptName("");
-                        setDeptLeader("王");
-                        setDeptModal({ mode: "child", id: dept.id });
-                      }}
+                      onClick={() =>
+                        openDeptDrawer("add", { upper: dept.name })
+                      }
                     >
                       添加子部门
                     </SkActionLink>
@@ -674,15 +822,6 @@ export function MembersPage() {
         ) : null}
       </SkCard>
 
-      <PickerModal
-        open={pickerOpen}
-        title="请选择成员"
-        selected={pickerSelected}
-        onChange={setPickerSelected}
-        onClose={() => setPickerOpen(false)}
-        onOk={addPickedMembers}
-      />
-
       <SkDrawer
         open={detailId !== null}
         title="成员详情"
@@ -816,26 +955,11 @@ export function MembersPage() {
         }}
       />
 
-      <SkModal
-        open={applicantOpen}
-        title="申请人列表"
-        width={640}
-        onClose={() => setApplicantOpen(false)}
-        footer={<SkButton onClick={() => setApplicantOpen(false)}>关 闭</SkButton>}
-      >
-        <div className="sk-empty-inline">暂无申请</div>
-      </SkModal>
-
-      <SkModal
+      <SkDrawer
         open={deptModal !== null}
-        title={
-          deptModal?.mode === "edit"
-            ? "编辑部门"
-            : deptModal?.mode === "child"
-              ? "添加子部门"
-              : "新建部门"
-        }
-        width={480}
+        title={deptModal?.mode === "edit" ? "编辑部门" : "新增部门"}
+        width={450}
+        className="sk-dept-drawer"
         onClose={() => setDeptModal(null)}
         footer={
           <>
@@ -861,7 +985,7 @@ export function MembersPage() {
                     {
                       id: Date.now(),
                       name: deptName,
-                      level: deptModal?.mode === "child" ? "部门子级" : "专业部门",
+                      level: deptLevel || "专业部门",
                       count: "0",
                       leader: deptLeader,
                     },
@@ -871,12 +995,12 @@ export function MembersPage() {
                 show("保存成功");
               }}
             >
-              确 定
+              保 存
             </SkButton>
           </>
         }
       >
-        <div className="sk-modal-form">
+        <div className="sk-drawer-form sk-dept-form">
           <Field label="部门名称" required>
             <SkInput
               placeholder="请输入部门名称"
@@ -884,15 +1008,74 @@ export function MembersPage() {
               onChange={setDeptName}
             />
           </Field>
-          <Field label="部门负责人">
+          <Field label="上级部门" required>
             <SkSelect
-              value={deptLeader}
-              options={["王", "AAA", "李保洁", "张保洁"]}
-              onChange={setDeptLeader}
+              value={deptUpper}
+              options={[ACCOUNT.company, ...departments.map((dept) => dept.name)]}
+              onChange={setDeptUpper}
+            />
+          </Field>
+          <Field label="部门负责人">
+            <div className="sk-dept-person">
+              {deptLeader ? (
+                <span className="sk-dept-chip">
+                  {deptLeader}
+                  <button type="button" onClick={() => setDeptLeader("")}>
+                    ×
+                  </button>
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className="sk-dept-pencil"
+                aria-label="选择部门负责人"
+                onClick={() => setDeptLeader("王")}
+              >
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M257.7 752c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 000-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 009.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9zM725.9 92.1L820.9 187c1.5 1.5 1.5 3.9 0 5.4l-47.4 47.4c-1.5 1.5-3.9 1.5-5.4 0l-95-95c-1.5-1.5-1.5-3.9 0-5.4l47.4-47.4c1.5-1.5 3.9-1.5 5.4 0z" />
+                </svg>
+              </button>
+            </div>
+          </Field>
+          <Field
+            label={
+              <span className="sk-dept-label">
+                部门审批负责人
+                <HelpTip text="部门审批负责人" />
+              </span>
+            }
+          >
+            <div className="sk-dept-person">
+              {deptApprover ? (
+                <span className="sk-dept-chip">
+                  {deptApprover}
+                  <button type="button" onClick={() => setDeptApprover("")}>
+                    ×
+                  </button>
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className="sk-dept-pencil"
+                aria-label="选择部门审批负责人"
+                onClick={() => setDeptApprover("王")}
+              >
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M257.7 752c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 000-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 009.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9zM725.9 92.1L820.9 187c1.5 1.5 1.5 3.9 0 5.4l-47.4 47.4c-1.5 1.5-3.9 1.5-5.4 0l-95-95c-1.5-1.5-1.5-3.9 0-5.4l47.4-47.4c1.5-1.5 3.9-1.5 5.4 0z" />
+                </svg>
+              </button>
+            </div>
+          </Field>
+          <Field label="部门层级" required>
+            <SkSelect
+              placeholder="请选择部门层级"
+              value={deptLevel}
+              options={["专业部门", "职能部门", "项目部门"]}
+              onChange={setDeptLevel}
             />
           </Field>
         </div>
-      </SkModal>
+      </SkDrawer>
 
       <SkConfirm
         open={deptRemove !== null}
@@ -906,6 +1089,474 @@ export function MembersPage() {
           show("删除成功");
         }}
       />
+
+      {treeMenu ? (
+        <>
+          <div
+            className="sk-tree-menu-backdrop"
+            onClick={() => setTreeMenu(null)}
+          />
+          <div
+            className="sk-tree-menu"
+            style={{ left: treeMenu.x - 110, top: treeMenu.y }}
+            role="menu"
+          >
+            {treeMenu.kind === "root" ? (
+              <button
+                type="button"
+                className="sk-tree-menu-item"
+                onClick={() => {
+                  const name = treeMenu.name;
+                  setTreeMenu(null);
+                  openDeptDrawer("add", { upper: name });
+                }}
+              >
+                添加子部门
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="sk-tree-menu-item"
+                  onClick={() => {
+                    const node = treeMenu;
+                    setTreeMenu(null);
+                    const found = departments.find(
+                      (dept) => dept.name === node.name,
+                    );
+                    openDeptDrawer("edit", {
+                      id: found?.id,
+                      name: node.name,
+                      leader: found?.leader,
+                      upper: ACCOUNT.company,
+                      level: found?.level,
+                    });
+                  }}
+                >
+                  编辑部门
+                </button>
+                <button
+                  type="button"
+                  className="sk-tree-menu-item"
+                  onClick={() => {
+                    const node = treeMenu;
+                    setTreeMenu(null);
+                    openDeptDrawer("add", { upper: node.name });
+                  }}
+                >
+                  添加子部门
+                </button>
+                <button
+                  type="button"
+                  className="sk-tree-menu-item"
+                  onClick={() => {
+                    const node = treeMenu;
+                    setTreeMenu(null);
+                    const found = departments.find(
+                      (dept) => dept.name === node.name,
+                    );
+                    if (found) setDeptRemove([found.id]);
+                    else show("删除成功");
+                  }}
+                >
+                  删除
+                </button>
+              </>
+            )}
+          </div>
+        </>
+      ) : null}
+
+      <SkDrawer
+        open={memberDrawer}
+        title="添加成员"
+        width={600}
+        className="sk-member-drawer"
+        onClose={() => setMemberDrawer(false)}
+        footer={
+          <>
+            <SkButton onClick={() => setMemberDrawer(false)}>取 消</SkButton>
+            <SkButton
+              variant="primary"
+              onClick={() => {
+                if (!memberForm.name.trim()) {
+                  show("请输入成员姓名");
+                  return;
+                }
+                if (!memberForm.phone.trim()) {
+                  show("请输入成员手机号");
+                  return;
+                }
+                setMembers((current) => [
+                  ...current,
+                  {
+                    id: Date.now(),
+                    name: memberForm.name,
+                    status: "正常",
+                    email: memberForm.email || "--",
+                    phone: `+86 ${memberForm.phone}`,
+                    dept: memberForm.dept || ACCOUNT.company,
+                    gender: memberForm.gender,
+                    no: memberForm.no || "--",
+                  },
+                ]);
+                setMemberDrawer(false);
+                show("添加成功");
+              }}
+            >
+              保 存
+            </SkButton>
+          </>
+        }
+      >
+        <div className="sk-member-alert">
+          <span className="sk-member-alert-icon">i</span>
+          <span>
+            未注册手机号添加后状态为“待激活”，业务类操作无法选择该成员。请及时通知该成员登录手机号自动激活。
+          </span>
+        </div>
+        <div className="sk-member-drawer-tabs">
+          <SkTabs
+            items={["基本信息", "工作信息", "个人信息"]}
+            active={memberTab}
+            onChange={setMemberTab}
+          />
+        </div>
+        {memberTab === 0 ? (
+          <div className="sk-drawer-form sk-member-form">
+            <Field label="成员头像">
+              <SkUpload
+                square
+                value={memberForm.avatar}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, avatar: value }))
+                }
+              />
+            </Field>
+            <Field label="成员姓名" required>
+              <SkInput
+                placeholder="请输入成员姓名"
+                value={memberForm.name}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, name: value }))
+                }
+              />
+            </Field>
+            <Field label="姓名拼音">
+              <SkInput
+                placeholder="请输入姓名拼音"
+                value={memberForm.pinyin}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, pinyin: value }))
+                }
+              />
+            </Field>
+            <Field label="成员手机号" required>
+              <div className="sk-phone-input">
+                <span className="sk-phone-addon">+86</span>
+                <SkInput
+                  placeholder="请输入成员手机号"
+                  value={memberForm.phone}
+                  onChange={(value) =>
+                    setMemberForm((current) => ({ ...current, phone: value }))
+                  }
+                />
+              </div>
+            </Field>
+            <Field
+              label={
+                <span className="sk-dept-label">
+                  密码
+                  <HelpTip text="密码长度需大于8位" />
+                </span>
+              }
+            >
+              <div className="sk-password-input">
+                <SkInput
+                  type={memberForm.showPassword ? "text" : "password"}
+                  placeholder="请输入长度大于8位的安全密码"
+                  value={memberForm.password}
+                  onChange={(value) =>
+                    setMemberForm((current) => ({ ...current, password: value }))
+                  }
+                />
+                <button
+                  type="button"
+                  className="sk-password-eye"
+                  aria-label="显示密码"
+                  onClick={() =>
+                    setMemberForm((current) => ({
+                      ...current,
+                      showPassword: !current.showPassword,
+                    }))
+                  }
+                >
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d="M942.3 469.7C854.1 321.2 697.8 228 512 228S169.9 321.2 81.7 469.7a64.7 64.7 0 000 68.6C169.9 686.8 326.2 780 512 780s342.1-93.2 430.3-241.7a64.7 64.7 0 000-68.6zM512 706c-155.5 0-292.2-78.7-371.9-194C219.8 396.7 356.5 318 512 318s292.2 78.7 371.9 194C804.2 627.3 667.5 706 512 706z" />
+                    <path d="M512 378a134 134 0 100 268 134 134 0 000-268zm0 204a70 70 0 110-140 70 70 0 010 140z" />
+                  </svg>
+                </button>
+              </div>
+            </Field>
+            <Field label="邮箱地址">
+              <SkInput
+                placeholder="请输入邮箱地址"
+                value={memberForm.email}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, email: value }))
+                }
+              />
+            </Field>
+            <Field label="工作电话">
+              <SkInput
+                placeholder="请输入工作电话"
+                value={memberForm.workPhone}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, workPhone: value }))
+                }
+              />
+            </Field>
+            <Field label="工号">
+              <SkInput
+                placeholder="请输入工号"
+                value={memberForm.no}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, no: value }))
+                }
+              />
+            </Field>
+          </div>
+        ) : null}
+        {memberTab === 1 ? (
+          <div className="sk-drawer-form sk-member-form">
+            <Field label="入职时间">
+              <SkInput
+                placeholder="请选择入职时间"
+                value={memberForm.joinDate}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, joinDate: value }))
+                }
+              />
+            </Field>
+            <Field label="所属角色">
+              <SkSelect
+                placeholder="请选择角色"
+                value={memberForm.role}
+                options={["超级管理员", "使用人员"]}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, role: value }))
+                }
+              />
+            </Field>
+            <Field label="所属部门">
+              <SkSelect
+                placeholder="请选择成员所属部门"
+                value={memberForm.dept}
+                options={[ACCOUNT.company, "后勤部", ...DEPT_GROUPS]}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, dept: value }))
+                }
+              />
+            </Field>
+            <Field label="职位">
+              <SkInput
+                placeholder="请输入职位"
+                value={memberForm.position}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, position: value }))
+                }
+              />
+            </Field>
+            <Field label="职称">
+              <SkInput
+                placeholder="请输入职称"
+                value={memberForm.title}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, title: value }))
+                }
+              />
+            </Field>
+            <Field label="直属上级">
+              <SkInput
+                placeholder="请选择直属上级"
+                value={memberForm.superior}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, superior: value }))
+                }
+              />
+            </Field>
+          </div>
+        ) : null}
+        {memberTab === 2 ? (
+          <div className="sk-drawer-form sk-member-form">
+            <Field label="成员性别">
+              <div className="sk-radio-row">
+                {["男", "女", "未知"].map((item) => (
+                  <SkRadio
+                    key={item}
+                    label={item}
+                    checked={memberForm.gender === item}
+                    onChange={() =>
+                      setMemberForm((current) => ({ ...current, gender: item }))
+                    }
+                  />
+                ))}
+              </div>
+            </Field>
+            <Field label="出生年月">
+              <SkInput
+                placeholder="请选择出生年月"
+                value={memberForm.birth}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, birth: value }))
+                }
+              />
+            </Field>
+            <Field label="证件类型">
+              <SkSelect
+                placeholder="请选择证件类型"
+                value={memberForm.idType}
+                options={["身份证", "护照", "港澳通行证", "台湾通行证", "华侨证", "士兵证", "军官证", "其他"]}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, idType: value }))
+                }
+              />
+            </Field>
+            <Field label="证件号码">
+              <SkInput
+                placeholder="请输入证件号码"
+                value={memberForm.idNo}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, idNo: value }))
+                }
+              />
+            </Field>
+            <Field label="证件地址">
+              <SkInput
+                placeholder="请输入证件地址"
+                value={memberForm.idAddress}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, idAddress: value }))
+                }
+              />
+            </Field>
+            <Field label="政治面貌">
+              <SkSelect
+                placeholder="请选择政治面貌"
+                value={memberForm.politics}
+                options={["群众", "中共党员", "预备党员", "共青团员", "无党派人士"]}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, politics: value }))
+                }
+              />
+            </Field>
+            <Field label="成员人脸照片">
+              <SkUpload
+                label="上传"
+                value={memberForm.face}
+                onChange={(value) =>
+                  setMemberForm((current) => ({ ...current, face: value }))
+                }
+              />
+            </Field>
+          </div>
+        ) : null}
+      </SkDrawer>
+
+      <SkModal
+        open={importOpen}
+        title="导入成员"
+        width={600}
+        className="sk-import-modal"
+        onClose={() => setImportOpen(false)}
+        footer={
+          <div className="sk-import-footer">
+            <SkButton onClick={() => show("模板下载")}>模板下载</SkButton>
+            <div className="sk-import-actions">
+              <SkButton onClick={() => setImportOpen(false)}>取 消</SkButton>
+              <SkButton
+                variant="primary"
+                onClick={() => {
+                  setImportOpen(false);
+                  show("导入成功");
+                }}
+              >
+                确 认
+              </SkButton>
+            </div>
+          </div>
+        }
+      >
+        <label className="sk-import-drop">
+          <input type="file" accept=".xlsx,.xls" hidden />
+          <svg className="sk-import-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+            <path d="M885.2 446.3l-.2-.8-112.2-285.1c-5-16.1-19.9-27.2-36.8-27.2H281.2c-17 0-32.1 11.3-36.9 27.6L139.4 443l-.3.7-.2.8c-1.3 4.9-1.7 9.9-1 14.8-.1 1.6-.2 3.2-.2 4.8V830a60.9 60.9 0 0060.8 60.8h627.2c33.5 0 60.8-27.3 60.9-60.8V464.1c0-1.3 0-2.6-.1-3.7.4-4.9 0-9.6-1.3-14.1zM512 623.9l-79.1-79.1h46.4V368h65.4v176.8h46.4L512 623.9zM840.8 464.1l-.1 1.3v364.4H183.3V465.4c0-.4-.1-.9-.1-1.3h145.2V341.3h367.2v122.8h145.2z" />
+          </svg>
+          <div className="sk-import-main">点击或将文件拖拽到这里上传</div>
+          <div className="sk-import-sub">支持扩展名: .xls、.xlsx</div>
+        </label>
+        <div className="sk-import-option">
+          <span>
+            自动生成部门
+            <HelpTip text="根据导入内容自动生成部门" />
+          </span>
+          <span className="sk-import-switch">
+            <SkSwitch checked={autoDept} onChange={setAutoDept} />
+            <span>{autoDept ? "是" : "否"}</span>
+          </span>
+        </div>
+      </SkModal>
+
+      <SkDrawer
+        open={fieldsOpen}
+        title="拓展字段"
+        width={1040}
+        className="sk-field-drawer"
+        onClose={() => setFieldsOpen(false)}
+      >
+        <div className="sk-field-alert">统一配置字段名称、类型及填写规则。</div>
+        <div className="sk-field-card">
+          <div className="sk-field-toolbar">
+            <span className="sk-field-count">
+              已配置字段 <b>0</b>
+            </span>
+            <div className="sk-field-search">
+              <SkInput
+                placeholder="请输入字段名称"
+                value={fieldKeyword}
+                onChange={setFieldKeyword}
+              />
+              <button type="button" className="sk-field-search-btn" aria-label="search">
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                </svg>
+              </button>
+            </div>
+            <SkButton
+              variant="primary"
+              className="sk-field-add"
+              onClick={() => show("新增字段")}
+            >
+              + 新增
+            </SkButton>
+          </div>
+          <div className="sk-field-table">
+            <div className="sk-field-tr sk-field-th">
+              <span>字段名称</span>
+              <span>字段类型</span>
+              <span>是否必填</span>
+              <span>排序</span>
+              <span>操作</span>
+            </div>
+            <div className="sk-field-empty">
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M832 320H192c-17.7 0-32 14.3-32 32v384c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V352c0-17.7-14.3-32-32-32zm-40 416H232V392h560v344zM760 256H264c-4.4 0-8 3.6-8 8v32c0 4.4 3.6 8 8 8h496c4.4 0 8-3.6 8-8v-32c0-4.4-3.6-8-8-8z" />
+              </svg>
+              <span>暂无数据</span>
+            </div>
+          </div>
+        </div>
+      </SkDrawer>
 
       <PickerModal
         open={jobPickerOpen}
@@ -2040,6 +2691,45 @@ export function ContactDisplayPage() {
         />
       </SkModal>
       {node}
+    </div>
+  );
+}
+
+/* 成员申请列表 ------------------------------------------------------------ */
+
+export function MemberApplicationsPage() {
+  const [status, setStatus] = useState("待审核");
+
+  return (
+    <div className="sk-page sk-applications-page">
+      <SkCard className="sk-applications-card">
+        <div className="sk-applications-body">
+          <h2 className="sk-applications-title">成员申请列表</h2>
+          <div className="sk-applications-filter">
+            <span className="sk-applications-filter-label">状态：</span>
+            {["全部", "待审核", "已通过", "已拒绝"].map((item) => (
+              <span
+                key={item}
+                className={`sk-status-pill${status === item ? " is-active" : ""}`}
+                onClick={() => setStatus(item)}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+          <SkTable
+            columns={[
+              { key: "applicant", title: "申请人" },
+              { key: "phone", title: "手机号码" },
+              { key: "dept", title: "部门" },
+              { key: "way", title: "邀请方式" },
+              { key: "op", title: "操作" },
+            ]}
+            rows={[]}
+            className="sk-table-applications"
+          />
+        </div>
+      </SkCard>
     </div>
   );
 }

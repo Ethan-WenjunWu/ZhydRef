@@ -186,7 +186,7 @@ export function PersonFormDrawer({
           </OfficeField>
           <OfficeField label="身份" required><SkSelect defaultValue="老板/超级管理员" options={["老板/超级管理员", "员工/普通人员"]} /></OfficeField>
           <OfficeField label="邮箱"><SkInput placeholder="请输入邮箱" defaultValue={isEdit ? "--" : undefined} /></OfficeField>
-          <OfficeField label="证件类型"><SkSelect defaultValue="身份证" options={["身份证", "护照", "港澳通行证", "台胞证"]} /></OfficeField>
+          <OfficeField label="证件类型"><SkSelect defaultValue="身份证" options={["身份证", "护照", "港澳通行证", "台湾通行证", "华侨证", "士兵证", "军官证", "其他"]} /></OfficeField>
           <OfficeField label="证件号码：">
             <div className="cus-inline">
               <SkInput placeholder="请输入证件号码" />

@@ -261,6 +261,8 @@ export function MoreMenu({
   buttonVariant = "default",
   showCaret = true,
   icon,
+  menuWidth = 118,
+  menuClassName = "",
 }: {
   items: MoreItem[];
   label?: ReactNode;
@@ -268,9 +270,12 @@ export function MoreMenu({
   buttonVariant?: "default" | "text";
   showCaret?: boolean;
   icon?: ReactNode;
+  menuWidth?: number;
+  menuClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
 
@@ -284,9 +289,15 @@ export function MoreMenu({
       if (rect) {
         setMenuPos({
           top: rect.bottom + 4,
-          left: Math.max(8, Math.min(rect.right - 118, window.innerWidth - 126)),
+          left: Math.max(
+            8,
+            Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8),
+          ),
         });
       }
+      setPortalTarget(
+        (ref.current?.closest(".kuaijing-app") as HTMLElement | null) ?? document.body,
+      );
       setOpen(true);
     }
   };
@@ -327,32 +338,36 @@ export function MoreMenu({
         {label}
         {showCaret ? <DownIcon /> : null}
       </SkButton>
-      {open ? (
-        <div
-          className="sk-more-menu"
-          role="menu"
-          style={menuPos ? { top: menuPos.top, left: menuPos.left } : undefined}
-          onMouseEnter={openMenu}
-          onMouseLeave={scheduleClose}
-        >
-          {items.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              role="menuitem"
-              className="sk-more-item"
-              disabled={item.disabled}
-              onClick={() => {
-                setOpen(false);
-                item.onClick();
-              }}
+      {open && portalTarget
+        ? createPortal(
+            <div
+              className={`sk-more-menu${menuClassName ? ` ${menuClassName}` : ""}`}
+              role="menu"
+              style={menuPos ? { top: menuPos.top, left: menuPos.left } : undefined}
+              onMouseDown={(event) => event.stopPropagation()}
+              onMouseEnter={openMenu}
+              onMouseLeave={scheduleClose}
             >
-              {item.icon}
-              <span className="sk-more-item-text">{item.label}</span>
-            </button>
-          ))}
-        </div>
-      ) : null}
+              {items.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  role="menuitem"
+                  className="sk-more-item"
+                  disabled={item.disabled}
+                  onClick={() => {
+                    setOpen(false);
+                    item.onClick();
+                  }}
+                >
+                  {item.icon}
+                  <span className="sk-more-item-text">{item.label}</span>
+                </button>
+              ))}
+            </div>,
+            portalTarget,
+          )
+        : null}
     </div>
   );
 }
