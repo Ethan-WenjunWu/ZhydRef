@@ -85,6 +85,197 @@ export function SkInput({
   );
 }
 
+function pad2(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+export function SkDatePicker({
+  value,
+  onChange,
+  placeholder = "请选择日期",
+  className = "",
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState(() => {
+    const parsed = value ? new Date(`${value}T00:00:00`) : new Date();
+    return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  });
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(
+    null,
+  );
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const openPanel = () => {
+    const rect = wrapRef.current?.getBoundingClientRect();
+    if (rect) {
+      setPosition({
+        top: rect.bottom + 4,
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - 288)),
+      });
+    }
+    setPortalTarget(
+      (wrapRef.current?.closest(".kuaijing-app") as HTMLElement | null) ??
+        document.body,
+    );
+    if (value) {
+      const parsed = new Date(`${value}T00:00:00`);
+      if (!Number.isNaN(parsed.getTime())) setView(parsed);
+    }
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onMouseDown = (event: MouseEvent) => {
+      if (
+        !wrapRef.current?.contains(event.target as Node) &&
+        !panelRef.current?.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    return () => document.removeEventListener("mousedown", onMouseDown);
+  }, [open]);
+
+  const year = view.getFullYear();
+  const month = view.getMonth();
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const startDate = new Date(year, month, 1 - firstWeekday);
+  const cells = Array.from(
+    { length: 42 },
+    (_, index) =>
+      new Date(
+        startDate.getFullYear(),
+        startDate.getMonth(),
+        startDate.getDate() + index,
+      ),
+  );
+  const today = new Date();
+  const selectedDate = value ? new Date(`${value}T00:00:00`) : null;
+
+  const pick = (date: Date) => {
+    onChange(
+      `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`,
+    );
+    setOpen(false);
+  };
+
+  return (
+    <div className={`sk-datepicker${className ? ` ${className}` : ""}`} ref={wrapRef}>
+      <input
+        className="sk-input sk-datepicker-input"
+        readOnly
+        value={value}
+        placeholder={placeholder}
+        onClick={openPanel}
+      />
+      <span className="sk-datepicker-icon" onClick={openPanel}>
+        <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+          <path d="M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zm0-448H184v-96h128v40c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-40h256v40c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-40h128v96z" />
+        </svg>
+      </span>
+      {open && portalTarget && position
+        ? createPortal(
+            <div
+              className="sk-datepicker-panel"
+              ref={panelRef}
+              style={{ top: position.top, left: position.left }}
+            >
+              <div className="sk-datepicker-head">
+                <div className="sk-datepicker-nav">
+                  <button
+                    type="button"
+                    aria-label="上一年"
+                    onClick={() => setView(new Date(year - 1, month, 1))}
+                  >
+                    «
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="上个月"
+                    onClick={() => setView(new Date(year, month - 1, 1))}
+                  >
+                    ‹
+                  </button>
+                </div>
+                <span className="sk-datepicker-title">
+                  {year}年{month + 1}月
+                </span>
+                <div className="sk-datepicker-nav">
+                  <button
+                    type="button"
+                    aria-label="下个月"
+                    onClick={() => setView(new Date(year, month + 1, 1))}
+                  >
+                    ›
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="下一年"
+                    onClick={() => setView(new Date(year + 1, month, 1))}
+                  >
+                    »
+                  </button>
+                </div>
+              </div>
+              <div className="sk-datepicker-week">
+                {["一", "二", "三", "四", "五", "六", "日"].map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+              <div className="sk-datepicker-grid">
+                {cells.map((date, index) => {
+                  const outside = date.getMonth() !== month;
+                  const isToday =
+                    date.getFullYear() === today.getFullYear() &&
+                    date.getMonth() === today.getMonth() &&
+                    date.getDate() === today.getDate();
+                  const isSelected =
+                    !!selectedDate &&
+                    date.getFullYear() === selectedDate.getFullYear() &&
+                    date.getMonth() === selectedDate.getMonth() &&
+                    date.getDate() === selectedDate.getDate();
+                  return (
+                    <button
+                      key={index}
+                      type="button"
+                      className={`sk-datepicker-cell${outside ? " is-outside" : ""}${
+                        isToday ? " is-today" : ""
+                      }${isSelected ? " is-selected" : ""}`}
+                      onClick={() => pick(date)}
+                    >
+                      {date.getDate()}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="sk-datepicker-foot">
+                <button
+                  type="button"
+                  onClick={() => {
+                    pick(today);
+                    setView(today);
+                  }}
+                >
+                  今天
+                </button>
+              </div>
+            </div>,
+            portalTarget,
+          )
+        : null}
+    </div>
+  );
+}
+
 export type SkSelectOption = string | { label: string; value: string };
 
 function optionLabel(option: SkSelectOption) {
