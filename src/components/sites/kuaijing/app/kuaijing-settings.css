@@ -3654,29 +3654,33 @@
 
 .kuaijing-app .sk-roles-page {
   gap: 0;
-  padding: 0;
+  padding: 0 24px;
   background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 2px;
 }
 
 .kuaijing-app .sk-roles-page .sk-roles-layout {
-  min-height: calc(100vh - 96px);
-  padding: 25px 10px 0 15px;
-  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  padding: 24px 0;
+  gap: 0;
 }
 
 .kuaijing-app .sk-roles-page .sk-roles-side {
-  align-self: flex-start;
-  width: 270px;
-  height: 663px;
+  position: relative;
+  align-self: stretch;
+  width: 250px;
+  height: auto;
   min-height: 0;
   margin-right: 0;
-  padding: 10px;
+  padding: 10px 0 70px;
 }
 
 .kuaijing-app .sk-roles-page .sk-role-item {
   height: 43px;
   padding: 8px;
-  gap: 8px;
+  gap: 0;
 }
 
 .kuaijing-app .sk-roles-page .sk-role-item.is-active {
@@ -3685,8 +3689,11 @@
 }
 
 .kuaijing-app .sk-roles-page .sk-role-icon {
-  width: 14px;
-  height: 14px;
+  flex: none;
+  align-self: flex-start;
+  width: 18px;
+  height: 18px;
+  margin: 3px 12px 0 10px;
   color: currentColor;
 }
 
@@ -3710,29 +3717,48 @@
   border-color: #87e8de;
 }
 
+.kuaijing-app .sk-roles-page .sk-roles-add {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 0;
+}
+
 .kuaijing-app .sk-roles-page .sk-roles-add-btn {
+  width: 100%;
   height: 32px;
   color: #2681f3;
   border-color: #2681f3;
 }
 
 .kuaijing-app .sk-roles-page .sk-roles-main {
-  flex: none;
-  width: 780px;
-  padding: 0 20px 10px;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin-left: 20px;
+  padding: 0 20px;
 }
 
 .kuaijing-app .sk-roles-title-row {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 28px;
-  margin-top: 11px;
+  height: 50px;
+  margin-top: 0;
+  padding-left: 15px;
 }
 
 .kuaijing-app .sk-roles-title-bar {
-  width: 3px;
-  height: 16px;
-  margin-right: 12px;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 4px;
+  height: 26px;
+  margin-right: 0;
   background: #2681f3;
 }
 
@@ -3744,28 +3770,60 @@
   line-height: 28.287px;
 }
 
+.kuaijing-app .sk-roles-count-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
 .kuaijing-app .sk-roles-count {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: rgba(0, 0, 0, 0.45);
-  font-size: 14px;
+  margin-left: 5px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+  line-height: 25.144px;
 }
 
-.kuaijing-app .sk-roles-count svg {
-  width: 14px;
-  height: 14px;
+.kuaijing-app .sk-roles-head-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 20px;
+}
+
+.kuaijing-app .sk-roles-head-actions .sk-btn {
+  gap: 8px;
+  height: 32px;
+  padding: 4px 11px;
+  background: transparent;
+}
+
+.kuaijing-app .sk-roles-head-actions .sk-btn:hover {
+  background: transparent;
+}
+
+.kuaijing-app .sk-roles-edit-btn {
+  color: #2681f3;
+  border-color: #2681f3;
+}
+
+.kuaijing-app .sk-roles-delete-btn {
+  color: #f5222d;
+  border-color: #f5222d;
 }
 
 .kuaijing-app .sk-roles-filter-row {
   display: flex;
   align-items: center;
-  margin-top: 19px;
+  height: 48px;
+  margin-top: 0;
+  padding: 0 8px 0 9px;
 }
 
 .kuaijing-app .sk-roles-page .sk-role-search {
-  width: 295px;
-  margin: 0 0 0 10px;
+  width: 300px;
+  margin: 0;
 }
 
 .kuaijing-app .sk-roles-page .sk-role-search .sk-input {
@@ -3794,7 +3852,7 @@
 .kuaijing-app .sk-roles-actions {
   display: flex;
   gap: 10px;
-  margin-right: 8px;
+  margin-right: 0;
 }
 
 .kuaijing-app .sk-roles-actions .sk-btn {
@@ -3802,15 +3860,16 @@
 }
 
 .kuaijing-app .sk-roles-page .sk-table-wrap {
-  width: 739px;
-  margin-top: 9px;
+  width: 100%;
+  margin-top: 0;
 }
 
 .kuaijing-app .sk-table-roles {
-  width: 739px;
+  width: 100%;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
+  border-top: 1px solid #f0f0f0;
 }
 
 .kuaijing-app .sk-table-roles th,
@@ -4896,10 +4955,33 @@
 
 .kuaijing-app .sk-more-wrap.sk-role-more .sk-btn {
   height: 24px;
-  padding: 0 6px;
+  padding: 0 4px;
   color: rgba(0, 0, 0, 0.45);
   border: 0;
   box-shadow: none;
+}
+
+.kuaijing-app .sk-role-more-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.kuaijing-app .sk-role-menu .sk-more-item {
+  padding: 5px 8px;
+}
+
+.kuaijing-app .sk-more-menu.sk-role-menu {
+  width: 90px;
+  min-width: 90px;
+}
+
+.kuaijing-app .sk-role-menu .sk-more-item.is-primary {
+  color: #2681f3;
+}
+
+.kuaijing-app .sk-role-menu .sk-more-item.is-danger {
+  color: #f5222d;
 }
 
 .kuaijing-app .sk-more-menu {

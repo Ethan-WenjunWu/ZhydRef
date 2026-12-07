@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { ACCOUNT } from "../data";
@@ -2810,8 +2810,42 @@ const INITIAL_ROLES: Role[] = [
       },
     ],
   },
-  { id: 2, name: "使用人员", system: false, members: [] },
+  {
+    id: 2,
+    name: "使用人员",
+    system: false,
+    members: [
+      {
+        id: 2,
+        name: "李保洁",
+        phone: "+86 139****0001",
+        no: "2",
+        dept: "保洁组",
+      },
+    ],
+  },
 ];
+
+/* Width ratios measured from the source table (checkbox column is fixed). */
+const ROLE_MEMBER_RATIOS = [0.18195, 0.22271, 0.08443, 0.39301, 0.1179];
+
+const USER_ICON_PATH =
+  "M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z";
+
+const TEAM_ICON_PATH =
+  "M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z";
+
+const ELLIPSIS_ICON_PATH =
+  "M456 231a56 56 0 10112 0 56 56 0 10-112 0zm0 280a56 56 0 10112 0 56 56 0 10-112 0zm0 280a56 56 0 10112 0 56 56 0 10-112 0z";
+
+const EDIT_ICON_PATH =
+  "M355.9 534.9L354 653.8c-.1 8.9 7.1 16.2 16 16.2h.4l118-2.9c2-.1 4-.9 5.4-2.3l415.9-415c3.1-3.1 3.1-8.2 0-11.3L785.4 114.3c-1.6-1.6-3.6-2.3-5.7-2.3s-4.1.8-5.7 2.3l-415.8 415a8.3 8.3 0 00-2.3 5.6zm63.5 23.6L779.7 199l45.2 45.1-360.5 359.7-45.7 1.1.7-46.4z";
+
+const EDIT_FRAME_PATH =
+  "M904 512h-56c-4.4 0-8 3.6-8 8v320H184V184h320c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H144c-17.7 0-32 14.3-32 32v736c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V520c0-4.4-3.6-8-8-8z";
+
+const DELETE_ICON_PATH =
+  "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z";
 
 export function RolesPage() {
   const [roles, setRoles] = useState<Role[]>(INITIAL_ROLES);
@@ -2821,6 +2855,7 @@ export function RolesPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editingRoleId, setEditingRoleId] = useState<number | null>(null);
   const [roleName, setRoleName] = useState("");
   const [roleDesc, setRoleDesc] = useState("");
   const [roleDefault, setRoleDefault] = useState(false);
@@ -2832,6 +2867,34 @@ export function RolesPage() {
   const [transferTarget, setTransferTarget] = useState("");
   const [removeRole, setRemoveRole] = useState<Role | null>(null);
   const { show, node } = useSkMessage();
+  const layoutRef = useRef<HTMLDivElement | null>(null);
+  const [tableWidth, setTableWidth] = useState(900);
+
+  useEffect(() => {
+    const element = layoutRef.current;
+    if (!element) return;
+    const update = () => {
+      const next = element.clientWidth - 310;
+      if (next > 0) setTableWidth(next);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const memberBase = Math.max(0, tableWidth - 50);
+  const memberWidths: number[] = [];
+  let consumedWidth = 0;
+  ROLE_MEMBER_RATIOS.forEach((ratio, index) => {
+    if (index === ROLE_MEMBER_RATIOS.length - 1) {
+      memberWidths.push(memberBase - consumedWidth);
+      return;
+    }
+    const width = Math.round(memberBase * ratio);
+    memberWidths.push(width);
+    consumedWidth += width;
+  });
 
   const role = roles.find((item) => item.id === selectedRoleId) ?? roles[0];
   const filteredMembers = role.members.filter(
@@ -2849,6 +2912,16 @@ export function RolesPage() {
       show("请输入角色名称");
       return;
     }
+    if (editingRoleId !== null) {
+      setRoles((current) =>
+        current.map((item) =>
+          item.id === editingRoleId ? { ...item, name: roleName } : item,
+        ),
+      );
+      setDrawerOpen(false);
+      show("保存成功");
+      return;
+    }
     const next: Role = {
       id: Date.now(),
       name: roleName,
@@ -2864,6 +2937,38 @@ export function RolesPage() {
     setReadonly(false);
     setPermissions([]);
     show("新增成功");
+  };
+
+  const openCreateRole = () => {
+    setEditingRoleId(null);
+    setRoleName("");
+    setRoleDesc("");
+    setRoleDefault(false);
+    setReadonly(false);
+    setPermissions([]);
+    setDrawerOpen(true);
+  };
+
+  const openEditRole = (target: Role) => {
+    setEditingRoleId(target.id);
+    setRoleName(target.name);
+    setRoleDesc("");
+    setRoleDefault(false);
+    setReadonly(true);
+    setPermissions([]);
+    setDrawerOpen(true);
+  };
+
+  const removeMember = (memberId: number) => {
+    setRoles((current) =>
+      current.map((item) =>
+        item.id === role.id
+          ? { ...item, members: item.members.filter((member) => member.id !== memberId) }
+          : item,
+      ),
+    );
+    setSelected([]);
+    show("移除成功");
   };
 
   const addMembers = () => {
@@ -2933,7 +3038,7 @@ export function RolesPage() {
 
   return (
     <div className="sk-page sk-roles-page">
-      <div className="sk-roles-layout">
+      <div className="sk-roles-layout" ref={layoutRef}>
         <SkCard className="sk-roles-side">
           {roles.map((item) => (
             <div
@@ -2945,18 +3050,45 @@ export function RolesPage() {
                 setPage(1);
               }}
             >
-              <SpriteIcon name="org-menu-chengyuanguanli" className="sk-role-icon" />
+              <svg
+                className="sk-role-icon"
+                viewBox="64 64 896 896"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d={USER_ICON_PATH} />
+              </svg>
               <span>{item.name}</span>
               {item.system ? (
                 <span className="sk-role-tag">系统角色</span>
               ) : (
                 <MoreMenu
-                  label="⋯"
+                  label={
+                    <svg
+                      className="sk-role-more-icon"
+                      viewBox="64 64 896 896"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path d={ELLIPSIS_ICON_PATH} />
+                    </svg>
+                  }
                   buttonVariant="text"
                   className="sk-role-more"
                   showCaret={false}
+                  menuWidth={90}
+                  menuClassName="sk-role-menu"
                   items={[
-                    { label: "删除角色", onClick: () => setRemoveRole(item) },
+                    {
+                      label: "编辑角色",
+                      tone: "primary",
+                      onClick: () => openEditRole(item),
+                    },
+                    {
+                      label: "删除角色",
+                      tone: "danger",
+                      onClick: () => setRemoveRole(item),
+                    },
                   ]}
                 />
               )}
@@ -2966,7 +3098,7 @@ export function RolesPage() {
             <SkButton
               variant="outline"
               className="sk-roles-add-btn"
-              onClick={() => setDrawerOpen(true)}
+              onClick={openCreateRole}
             >
               新增角色
             </SkButton>
@@ -2976,10 +3108,50 @@ export function RolesPage() {
           <div className="sk-roles-title-row">
             <span className="sk-roles-title-bar" />
             <strong>{role.name}</strong>
-            <span className="sk-roles-count">
-              <SpriteIcon name="org-menu-chengyuanguanli" />
-              {role.members.length}
-            </span>
+            <svg
+              className="sk-roles-count-icon"
+              viewBox="64 64 896 896"
+              fill="currentColor"
+              aria-hidden
+            >
+              <path d={TEAM_ICON_PATH} />
+            </svg>
+            <span className="sk-roles-count">{role.members.length}</span>
+            {!role.system ? (
+              <div className="sk-roles-head-actions">
+                <SkButton
+                  variant="outline"
+                  className="sk-roles-edit-btn"
+                  onClick={() => openEditRole(role)}
+                >
+                  <svg
+                    className="sk-btn-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d={EDIT_FRAME_PATH} />
+                    <path d={EDIT_ICON_PATH} />
+                  </svg>
+                  编辑角色
+                </SkButton>
+                <SkButton
+                  variant="outline"
+                  className="sk-roles-delete-btn"
+                  onClick={() => setRemoveRole(role)}
+                >
+                  <svg
+                    className="sk-btn-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d={DELETE_ICON_PATH} />
+                  </svg>
+                  删除角色
+                </SkButton>
+              </div>
+            ) : null}
           </div>
           <div className="sk-roles-filter-row">
             <div className="sk-role-search">
@@ -3010,8 +3182,14 @@ export function RolesPage() {
                       pageRows.length > 0 &&
                       pageRows.every((member) => selected.includes(member.id))
                     }
+                    disabled={
+                      pageRows.length === 0 ||
+                      pageRows.every((member) => member.creator)
+                    }
                     onChange={() => {
-                      const ids = pageRows.map((member) => member.id);
+                      const ids = pageRows
+                        .filter((member) => !member.creator)
+                        .map((member) => member.id);
                       const all = ids.every((id) => selected.includes(id));
                       setSelected((current) =>
                         all
@@ -3024,11 +3202,11 @@ export function RolesPage() {
                 width: 50,
                 align: "center",
               },
-              { key: "name", title: "姓名", width: 125 },
-              { key: "phone", title: "电话", width: 153 },
-              { key: "no", title: "工号", width: 58 },
-              { key: "dept", title: "所属部门", width: 270 },
-              { key: "op", title: "操作", width: 81 },
+              { key: "name", title: "姓名", width: memberWidths[0] },
+              { key: "phone", title: "电话", width: memberWidths[1] },
+              { key: "no", title: "工号", width: memberWidths[2] },
+              { key: "dept", title: "所属部门", width: memberWidths[3] },
+              { key: "op", title: "操作", width: memberWidths[4] },
             ]}
             className="sk-table-roles"
             rowClassName={(index) =>
@@ -3038,6 +3216,7 @@ export function RolesPage() {
               <CheckCell
                 key="c"
                 checked={selected.includes(member.id)}
+                disabled={member.creator}
                 onChange={() =>
                   setSelected((current) =>
                     current.includes(member.id)
@@ -3053,15 +3232,25 @@ export function RolesPage() {
               member.phone,
               member.no,
               member.dept,
-              <SkActionLink
-                key="op"
-                onClick={() => {
-                  setSelected([member.id]);
-                  setTransferOpen(true);
-                }}
-              >
-                转移
-              </SkActionLink>,
+              role.system ? (
+                <SkActionLink
+                  key="op"
+                  onClick={() => {
+                    setSelected([member.id]);
+                    setTransferOpen(true);
+                  }}
+                >
+                  转移
+                </SkActionLink>
+              ) : (
+                <SkActionLink
+                  key="op"
+                  danger
+                  onClick={() => removeMember(member.id)}
+                >
+                  移除
+                </SkActionLink>
+              ),
             ])}
           />
           <SkPagination
@@ -3080,7 +3269,7 @@ export function RolesPage() {
 
       <SkDrawer
         open={drawerOpen}
-        title="添加角色"
+        title={editingRoleId !== null ? "编辑角色" : "添加角色"}
         width={1000}
         onClose={() => setDrawerOpen(false)}
         footer={

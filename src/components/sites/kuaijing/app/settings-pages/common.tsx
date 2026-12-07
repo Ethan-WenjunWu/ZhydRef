@@ -252,6 +252,7 @@ export type MoreItem = {
   onClick: () => void;
   disabled?: boolean;
   icon?: ReactNode;
+  tone?: "primary" | "danger";
 };
 
 export function MoreMenu({
@@ -353,7 +354,7 @@ export function MoreMenu({
                   key={item.label}
                   type="button"
                   role="menuitem"
-                  className="sk-more-item"
+                  className={`sk-more-item${item.tone ? ` is-${item.tone}` : ""}`}
                   disabled={item.disabled}
                   onClick={() => {
                     setOpen(false);
