@@ -1465,6 +1465,99 @@
   height: 100px;
 }
 
+/* Add custom menu modal -------------------------------------------------- */
+
+.kuaijing-app .sk-modal-panel.sk-menu-add-modal {
+  top: 100px;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-header {
+  box-sizing: border-box;
+  height: 47px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-title {
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-close {
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-body {
+  padding: 16px;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-menu-add-modal .sk-modal-footer .sk-btn {
+  min-width: 56px;
+}
+
+.kuaijing-app .sk-menu-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.kuaijing-app .sk-menu-field {
+  margin-bottom: 24px;
+}
+
+.kuaijing-app .sk-menu-label {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 9px;
+  color: #848fad;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-menu-required {
+  margin-right: 4px;
+  color: #ff4d4f;
+}
+
+.kuaijing-app .sk-menu-field .sk-input,
+.kuaijing-app .sk-menu-field .sk-select {
+  height: 32px;
+}
+
+.kuaijing-app .sk-menu-icon-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.kuaijing-app .sk-menu-icon-tile:hover {
+  border-color: #52a5ff;
+}
+
+.kuaijing-app .sk-menu-icon-tile svg {
+  width: 30px;
+  height: 30px;
+}
+
 /* Contact auth ---------------------------------------------------------- */
 
 .kuaijing-app .sk-auth-section {

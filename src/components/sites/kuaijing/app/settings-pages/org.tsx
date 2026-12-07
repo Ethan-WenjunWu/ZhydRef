@@ -3787,7 +3787,8 @@ export function MenusPage() {
       <SkModal
         open={addOpen}
         title="添加自定义菜单"
-        width={560}
+        width={520}
+        className="sk-menu-add-modal"
         onClose={() => setAddOpen(false)}
         footer={
           <>
@@ -3814,27 +3815,47 @@ export function MenusPage() {
           </>
         }
       >
-        <div className="sk-modal-form">
-          <Field label="菜单名称" required>
+        <div className="sk-menu-form">
+          <div className="sk-menu-field">
+            <label className="sk-menu-label">
+              <span className="sk-menu-required">*</span>菜单名称
+            </label>
             <SkInput placeholder="请输入" value={menuName} onChange={setMenuName} />
-          </Field>
-          <Field label="菜单图标">
-            <SkInput placeholder="请输入" value={menuIcon} onChange={setMenuIcon} />
-          </Field>
-          <Field label="跳转地址">
+          </div>
+          <div className="sk-menu-field is-icon">
+            <label className="sk-menu-label">
+              <span className="sk-menu-required">*</span>菜单图标
+            </label>
+            <button type="button" className="sk-menu-icon-tile" aria-label="选择图标">
+              {menuIcon ? (
+                <SpriteIcon name={menuIcon} />
+              ) : (
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                  <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+                </svg>
+              )}
+            </button>
+          </div>
+          <div className="sk-menu-field">
+            <label className="sk-menu-label">
+              <span className="sk-menu-required">*</span>跳转地址
+            </label>
             <SkInput placeholder="请输入" value={menuUrl} onChange={setMenuUrl} />
-          </Field>
-          <Field label="排序">
+          </div>
+          <div className="sk-menu-field">
+            <label className="sk-menu-label">排序</label>
             <SkInput placeholder="请输入" value={menuSort} onChange={setMenuSort} />
-          </Field>
-          <Field label="上级菜单">
+          </div>
+          <div className="sk-menu-field">
+            <label className="sk-menu-label">上级菜单</label>
             <SkSelect
               placeholder="请选择"
               value={menuParent}
               options={["顶部菜单", "左侧菜单"]}
               onChange={setMenuParent}
             />
-          </Field>
+          </div>
         </div>
       </SkModal>
       {node}
