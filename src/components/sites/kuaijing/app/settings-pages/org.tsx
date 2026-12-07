@@ -4209,6 +4209,56 @@ const DISPLAY_FIELDS = [
   "政治面貌",
 ];
 
+const DISPLAY_FIXED_FIELDS = ["姓名", "部门"];
+
+const DISPLAY_EDIT_ICON =
+  "M257.7 752c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 000-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 009.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9zm67.4-174.4L687.8 215l73.3 73.3-362.7 362.6-88.9 15.7 15.6-89zM880 836H144c-17.7 0-32 14.3-32 32v36c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-36c0-17.7-14.3-32-32-32z";
+
+const DISPLAY_VIEW_ICON =
+  "M688 312v-48c0-4.4-3.6-8-8-8H296c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8zm-392 88c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h184c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H296zm144 452H208V148h560v344c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V108c0-17.7-14.3-32-32-32H168c-17.7 0-32 14.3-32 32v784c0 17.7 14.3 32 32 32h272c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm445.7 51.5l-93.3-93.3C814.7 780.7 828 743.9 828 704c0-97.2-78.8-176-176-176s-176 78.8-176 176 78.8 176 176 176c35.8 0 69-10.7 96.8-29l94.7 94.7c1.6 1.6 3.6 2.3 5.6 2.3s4.1-.8 5.6-2.3l31-31a7.9 7.9 0 000-11.2zM652 816c-61.9 0-112-50.1-112-112s50.1-112 112-112 112 50.1 112 112-50.1 112-112 112z";
+
+const DISPLAY_PLUS_ICON =
+  "M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z";
+
+type SensitiveRule = {
+  id: number;
+  targets: string[];
+  fields: string[];
+};
+
+function DisplayFieldGrid({
+  value,
+  onChange,
+}: {
+  value: string[];
+  onChange: (next: string[]) => void;
+}) {
+  return (
+    <div className="sk-display-grid">
+      {DISPLAY_FIELDS.map((name) => {
+        const disabled = DISPLAY_FIXED_FIELDS.includes(name);
+        return (
+          <div key={name} className="sk-display-field">
+            <SkCheckbox
+              label={name}
+              checked={disabled || value.includes(name)}
+              disabled={disabled}
+              onChange={(checked) => {
+                if (disabled) return;
+                onChange(
+                  checked
+                    ? [...value, name]
+                    : value.filter((item) => item !== name),
+                );
+              }}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ContactDisplayPage() {
   const [fields, setFields] = useState([
     "姓名",
@@ -4220,52 +4270,113 @@ export function ContactDisplayPage() {
   ]);
   const [draft, setDraft] = useState<string[]>(fields);
   const [editOpen, setEditOpen] = useState(false);
-  const [viewOpen, setViewOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [ruleEditingId, setRuleEditingId] = useState<number | null>(null);
+  const [ruleMembers, setRuleMembers] = useState<string[]>([]);
+  const [ruleFields, setRuleFields] = useState<string[]>([]);
+  const [rulePickerOpen, setRulePickerOpen] = useState(false);
+  const [ruleAlertVisible, setRuleAlertVisible] = useState(true);
+  const [rules, setRules] = useState<SensitiveRule[]>([]);
   const { show, node } = useSkMessage();
 
+  const memberCount = new Set(rules.flatMap((rule) => rule.targets)).size;
+
+  const openAddRule = () => {
+    setRuleEditingId(null);
+    setRuleMembers([]);
+    setRuleFields([]);
+    setRuleAlertVisible(true);
+    setAddOpen(true);
+  };
+
+  const openEditRule = (rule: SensitiveRule) => {
+    setRuleEditingId(rule.id);
+    setRuleMembers(rule.targets);
+    setRuleFields(
+      rule.fields.filter((item) => !DISPLAY_FIXED_FIELDS.includes(item)),
+    );
+    setRuleAlertVisible(true);
+    setAddOpen(true);
+  };
+
+  const saveRule = () => {
+    if (ruleMembers.length === 0) {
+      show("请选择部门或成员");
+      return;
+    }
+    const displayFields = Array.from(
+      new Set([...DISPLAY_FIXED_FIELDS, ...ruleFields]),
+    );
+    if (ruleEditingId !== null) {
+      setRules((current) =>
+        current.map((rule) =>
+          rule.id === ruleEditingId
+            ? { ...rule, targets: ruleMembers, fields: displayFields }
+            : rule,
+        ),
+      );
+    } else {
+      setRules((current) => [
+        ...current,
+        { id: Date.now(), targets: ruleMembers, fields: displayFields },
+      ]);
+    }
+    setAddOpen(false);
+    setRuleEditingId(null);
+    show(ruleEditingId !== null ? "保存成功" : "添加成功");
+  };
+
   return (
-    <div className="sk-page">
-      <SkCard className="sk-fill">
-        <div className="sk-page-title">成员资料显示</div>
-        <div className="sk-section-head sk-display-head">
-          <div className="sk-section-title">
-            <span className="sk-section-bar" />
-            企业内资料展示 <span className="sk-help-icon">ⓘ</span>
-          </div>
+    <div className="sk-page sk-display-page">
+      <div className="sk-display-main">
+        <div className="sk-display-header">成员资料显示</div>
+        <div className="sk-display-section-title">
+          企业内资料展示
+          <HelpTip text="企业内资料展示说明" />
         </div>
-        <div className="sk-display-table">
-          <div className="sk-display-row">
-            <div className="sk-display-label">个人信息显示</div>
-            <div className="sk-display-value">{fields.join("、")}</div>
+        <div className="sk-display-setting">
+          <div className="sk-display-setting-item">
+            <div className="sk-display-setting-label">个人信息显示</div>
+            <div className="sk-display-setting-value">{fields.join("、")}</div>
             <button
               type="button"
-              className="sk-action-link"
+              className="sk-display-action"
               onClick={() => {
                 setDraft(fields);
                 setEditOpen(true);
               }}
             >
-              ✎ 修改
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d={DISPLAY_EDIT_ICON} />
+              </svg>
+              修改
             </button>
           </div>
-          <div className="sk-display-row">
-            <div className="sk-display-label">敏感成员信息显示</div>
-            <div className="sk-display-value">0条规则，0位成员，0个部门</div>
+          <div className="sk-display-setting-item">
+            <div className="sk-display-setting-label">敏感成员信息显示</div>
+            <div className="sk-display-setting-value">
+              {rules.length}条规则，{memberCount}位成员，0个部门
+            </div>
             <button
               type="button"
-              className="sk-action-link"
-              onClick={() => setViewOpen(true)}
+              className="sk-display-action"
+              onClick={() => setRulesOpen(true)}
             >
-              ◉ 查看
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d={DISPLAY_VIEW_ICON} />
+              </svg>
+              查看
             </button>
           </div>
         </div>
-      </SkCard>
+      </div>
 
       <SkModal
         open={editOpen}
         title="个人信息显示"
-        width={640}
+        width={880}
+        className="sk-display-modal"
         onClose={() => setEditOpen(false)}
         footer={
           <>
@@ -4287,45 +4398,215 @@ export function ContactDisplayPage() {
           </>
         }
       >
-        <div className="sk-modal-form">
-          <div className="sk-modal-section-title">基本信息</div>
-          <div className="sk-check-row sk-display-check-row">
-            {DISPLAY_FIELDS.map((fieldName) => (
-              <SkCheckbox
-                key={fieldName}
-                label={fieldName}
-                checked={draft.includes(fieldName)}
-                onChange={(checked) =>
-                  setDraft((current) =>
-                    checked
-                      ? [...current, fieldName]
-                      : current.filter((item) => item !== fieldName),
-                  )
-                }
-              />
-            ))}
+        <div className="sk-display-modal-content is-edit">
+          <div className="sk-display-subtitle">基本信息</div>
+          <DisplayFieldGrid value={draft} onChange={setDraft} />
+          <div className="sk-display-subtitle">拓展字段</div>
+          <div className="sk-display-empty">
+            <SkEmpty text="暂无数据" />
           </div>
-          <div className="sk-modal-section-title sk-display-section">拓展字段</div>
-          <div className="sk-empty-inline">暂无数据</div>
         </div>
       </SkModal>
 
-      <SkModal
-        open={viewOpen}
-        title="敏感成员信息"
-        width={640}
-        onClose={() => setViewOpen(false)}
-        footer={<SkButton onClick={() => setViewOpen(false)}>关 闭</SkButton>}
+      <SkDrawer
+        open={rulesOpen}
+        title="敏感成员信息列表"
+        width={1000}
+        className="sk-display-drawer"
+        onClose={() => setRulesOpen(false)}
       >
+        <div className="sk-display-drawer-head">
+          <span className="sk-display-drawer-title">敏感成员规则列表</span>
+          <div className="sk-auth-section-actions">
+            <SkButton onClick={() => show("刷新成功")}>
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d={MENU_RELOAD_PATH} />
+              </svg>
+              刷新
+            </SkButton>
+            <SkButton variant="outline" onClick={openAddRule}>
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d={DISPLAY_PLUS_ICON} />
+              </svg>
+              新增
+            </SkButton>
+          </div>
+        </div>
         <SkTable
+          className="sk-auth-table sk-display-rule-table"
           columns={[
-            { key: "target", title: "部门/成员", width: "45%" },
-            { key: "display", title: "显示", width: "45%" },
-            { key: "op", title: "操作" },
+            { key: "target", title: "部门/成员" },
+            { key: "display", title: "显示", width: "40%" },
+            { key: "op", title: "操作", width: 120 },
           ]}
-          rows={[]}
+          rows={rules.map((rule) => [
+            <div key="targets" className="sk-auth-source-list">
+              {rule.targets.map((target) => (
+                <span key={target} className="sk-auth-row-tag">
+                  <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                    <path d={USER_ICON_PATH} />
+                  </svg>
+                  {target}
+                </span>
+              ))}
+            </div>,
+            rule.fields.join("、"),
+            <span key="op" className="sk-auth-row-actions">
+              <SkActionLink onClick={() => openEditRule(rule)}>
+                编辑
+              </SkActionLink>
+              <SkActionLink
+                danger
+                onClick={() =>
+                  setRules((current) =>
+                    current.filter((item) => item.id !== rule.id),
+                  )
+                }
+              >
+                删除
+              </SkActionLink>
+            </span>,
+          ])}
+          emptyContent={
+            <div className="sk-auth-empty">
+              <div
+                className="sk-auth-empty-image"
+                dangerouslySetInnerHTML={{ __html: AUTH_EMPTY_SVG }}
+              />
+              <p>暂无数据</p>
+            </div>
+          }
         />
+      </SkDrawer>
+
+      <SkModal
+        open={addOpen}
+        title={`${ruleEditingId !== null ? "编辑" : "添加"}敏感成员信息显示`}
+        width={880}
+        className="sk-display-modal sk-display-add-modal"
+        onClose={() => {
+          setAddOpen(false);
+          setRuleEditingId(null);
+        }}
+        footer={
+          <>
+            <SkButton
+              onClick={() => {
+                setAddOpen(false);
+                setRuleEditingId(null);
+              }}
+            >
+              取 消
+            </SkButton>
+            <SkButton variant="primary" onClick={saveRule}>
+              确 定
+            </SkButton>
+          </>
+        }
+      >
+        <div className="sk-display-modal-content is-add">
+          {ruleAlertVisible ? (
+            <div className="sk-info-alert sk-display-alert">
+              <div className="sk-display-alert-text">
+                被勾选的字段为需要显示的信息
+              </div>
+              <button
+                type="button"
+                className="sk-alert-close"
+                aria-label="close"
+                onClick={() => setRuleAlertVisible(false)}
+              >
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d={MENU_CLOSE_PATH} />
+                </svg>
+              </button>
+            </div>
+          ) : null}
+          <div className="sk-display-picker-field">
+            <label className="sk-display-picker-label">
+              <span className="sk-menu-required">*</span>部门/成员
+            </label>
+            {ruleMembers.length ? (
+              <div className="sk-auth-user-list">
+                {ruleMembers.map((name) => (
+                  <span key={name} className="sk-auth-tag">
+                    <svg
+                      className="sk-auth-tag-icon"
+                      viewBox="64 64 896 896"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path d={USER_ICON_PATH} />
+                    </svg>
+                    {name}
+                    <button
+                      type="button"
+                      className="sk-auth-tag-del"
+                      aria-label="remove"
+                      onClick={() =>
+                        setRuleMembers((current) =>
+                          current.filter((item) => item !== name),
+                        )
+                      }
+                    >
+                      <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                        <path d={MENU_CLOSE_PATH} />
+                      </svg>
+                    </button>
+                  </span>
+                ))}
+                <SkButton
+                  variant="outline"
+                  className="sk-auth-edit-btn"
+                  onClick={() => setRulePickerOpen(true)}
+                >
+                  <svg
+                    className="sk-auth-edit-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d={DISPLAY_PLUS_ICON} />
+                  </svg>
+                  编辑
+                </SkButton>
+              </div>
+            ) : (
+              <SkButton
+                variant="outline"
+                className="sk-auth-edit-btn"
+                onClick={() => setRulePickerOpen(true)}
+              >
+                <svg
+                  className="sk-auth-edit-icon"
+                  viewBox="64 64 896 896"
+                  fill="currentColor"
+                  aria-hidden
+                >
+                  <path d={DISPLAY_PLUS_ICON} />
+                </svg>
+                编辑
+              </SkButton>
+            )}
+          </div>
+          <div className="sk-display-subtitle">基本信息</div>
+          <DisplayFieldGrid value={ruleFields} onChange={setRuleFields} />
+          <div className="sk-display-subtitle">拓展字段</div>
+          <div className="sk-display-empty">
+            <SkEmpty text="暂无数据" />
+          </div>
+        </div>
       </SkModal>
+
+      <PickerModal
+        open={rulePickerOpen}
+        title="请选择部门或成员"
+        exclude={[]}
+        selected={ruleMembers}
+        onChange={setRuleMembers}
+        onClose={() => setRulePickerOpen(false)}
+        onOk={() => setRulePickerOpen(false)}
+      />
       {node}
     </div>
   );
