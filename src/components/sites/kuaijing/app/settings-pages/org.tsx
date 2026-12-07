@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { ACCOUNT } from "../data";
@@ -3501,13 +3501,45 @@ const DEFAULT_MENUS = [
   "物业管理",
   "行政办公",
   "智慧物联",
-  "系统设置",
 ];
+
+const DEFAULT_MENU_TREE = DEFAULT_MENUS.map((name) => {
+  const node = PERMISSION_TREE.find((item) => item.title === name);
+  return {
+    name,
+    children: node ? node.children.map((child) => child.title) : [],
+  };
+});
+
+const MENU_CARET_PATH =
+  "M715.8 493.5L335 165.1c-14.2-12.2-35-1.2-35 18.5v656.8c0 19.7 20.8 30.7 35 18.5l380.8-328.4c10.9-9.4 10.9-27.6 0-37z";
+
+const MENU_DRAG_PATH =
+  "M909.3 506.3L781.7 405.6a7.23 7.23 0 00-11.7 5.7V476H548V254h64.8c6 0 9.4-7 5.7-11.7L517.7 114.7a7.14 7.14 0 00-11.3 0L405.6 242.3a7.23 7.23 0 005.7 11.7H476v222H254v-64.8c0-6-7-9.4-11.7-5.7L114.7 506.3a7.14 7.14 0 000 11.3l127.5 100.8c4.7 3.7 11.7.4 11.7-5.7V548h222v222h-64.8c-6 0-9.4 7-5.7 11.7l100.8 127.5c2.9 3.7 8.5 3.7 11.3 0l100.8-127.5c3.7-4.7.4-11.7-5.7-11.7H548V548h222v64.8c0 6 7 9.4 11.7 5.7l127.5-100.8a7.3 7.3 0 00.1-11.4z";
+
+const MENU_SWAP_PATH =
+  "M847.9 592H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h605.2L612.9 851c-4.1 5.2-.4 13 6.3 13h72.5c4.9 0 9.5-2.2 12.6-6.1l168.8-214.1c16.5-21 1.6-51.8-25.2-51.8zM872 356H266.8l144.3-183c4.1-5.2.4-13-6.3-13h-72.5c-4.9 0-9.5 2.2-12.6 6.1L150.9 380.2c-16.5 21-1.6 51.8 25.1 51.8h696c4.4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z";
+
+const MENU_RELOAD_PATH =
+  "M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z";
+
+const MENU_CLEAR_PATH =
+  "M899.1 869.6l-53-305.6H864c14.4 0 26-11.6 26-26V346c0-14.4-11.6-26-26-26H618V138c0-14.4-11.6-26-26-26H432c-14.4 0-26 11.6-26 26v182H160c-14.4 0-26 11.6-26 26v192c0 14.4 11.6 26 26 26h17.9l-53 305.6a25.95 25.95 0 0025.6 30.4h723c1.5 0 3-.1 4.4-.4a25.88 25.88 0 0021.2-30zM204 390h272V182h72v208h272v104H204V390zm468 440V674c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v156H416V674c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v156H202.8l45.1-260H776l45.1 260H672z";
+
+const MENU_CONTAINER_PATH =
+  "M832 64H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32zm-40 824H232V687h97.9c11.6 32.8 32 62.3 59.1 84.7 34.5 28.5 78.2 44.3 123 44.3s88.5-15.7 123-44.3c27.1-22.4 47.5-51.9 59.1-84.7H792v-63H643.6l-5.2 24.7C626.4 708.5 573.2 752 512 752s-114.4-43.5-126.5-103.3l-5.2-24.7H232V136h560v752zM320 341h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H320c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8zm0 160h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H320c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8z";
+
+const MENU_SAVE_PATH =
+  "M893.3 293.3L730.7 130.7c-7.5-7.5-16.7-13-26.7-16V112H144c-17.7 0-32 14.3-32 32v736c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V338.5c0-17-6.7-33.2-18.7-45.2zM384 184h256v104H384V184zm456 656H184V184h136v136c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V205.8l136 136V840zM512 442c-79.5 0-144 64.5-144 144s64.5 144 144 144 144-64.5 144-144-64.5-144-144-144zm0 224c-44.2 0-80-35.8-80-80s35.8-80 80-80 80 35.8 80 80-35.8 80-80 80z";
+
+const MENU_CLOSE_PATH =
+  "M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z";
 
 export function MenusPage() {
   const [alertVisible, setAlertVisible] = useState(true);
   const [customTop, setCustomTop] = useState<string[]>([]);
   const [customLeft, setCustomLeft] = useState<string[]>([]);
+  const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
   const [dragOver, setDragOver] = useState<"top" | "left" | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [menuName, setMenuName] = useState("");
@@ -3532,20 +3564,26 @@ export function MenusPage() {
   };
 
   return (
-    <div className="sk-page">
+    <div className="sk-page sk-menus-page">
       {alertVisible ? (
-        <div className="sk-info-alert">
-          <span>
-            在菜单管理中，企业可依据自身实际业务需求，灵活自定义菜单的名称以及其在界面中的显示位置。完成菜单的自定义设置后，在后续角色管理工作中，系统会以已自定义好的菜单架构为基础，为不同角色分配相应的菜单权限。
-            三级菜单的布局受到限制，不可脱离其原本关联的二级菜单所在位置而进行单独拖动调整。
-          </span>
+        <div className="sk-info-alert sk-menus-alert">
+          <div className="sk-menus-alert-text">
+            <div>
+              在菜单管理中，企业可依据自身实际业务需求，灵活自定义菜单的名称以及其在界面中的显示位置。完成菜单的自定义设置后，在后续角色管理工作时，系统会以已自定义好的菜单架构为基础，为不同角色分配相应的菜单权限。
+            </div>
+            <div>
+              三级菜单的布局受到限制，不可脱离其原本关联的二级菜单所在位置而进行单独拖动调整。
+            </div>
+          </div>
           <button
             type="button"
             className="sk-alert-close"
             aria-label="close"
             onClick={() => setAlertVisible(false)}
           >
-            ×
+            <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+              <path d={MENU_CLOSE_PATH} />
+            </svg>
           </button>
         </div>
       ) : null}
@@ -3553,27 +3591,60 @@ export function MenusPage() {
         <SkCard className="sk-menus-side">
           <div className="sk-menu-side-title">默认菜单</div>
           <div className="sk-menu-list">
-            {DEFAULT_MENUS.map((name) => (
-              <div
-                key={name}
-                className="sk-menu-row"
-                draggable
-                onDragStart={(event) => {
-                  event.dataTransfer.setData("text/plain", name);
-                  event.dataTransfer.effectAllowed = "copy";
-                }}
-              >
-                <span className="sk-menu-caret">▸</span>
-                <span>{name}</span>
-                <span
-                  className="sk-menu-plus"
-                  title="添加到左侧菜单"
-                  onClick={() => addMenu(name, "left")}
-                >
-                  +
-                </span>
-              </div>
-            ))}
+            {DEFAULT_MENU_TREE.map((menu) => {
+              const expanded = expandedMenus.includes(menu.name);
+              return (
+                <Fragment key={menu.name}>
+                  <div
+                    className="sk-menu-row"
+                    draggable
+                    onDragStart={(event) => {
+                      event.dataTransfer.setData("text/plain", menu.name);
+                      event.dataTransfer.effectAllowed = "copy";
+                    }}
+                  >
+                    <span
+                      className="sk-menu-main"
+                      onClick={() =>
+                        setExpandedMenus((current) =>
+                          expanded
+                            ? current.filter((item) => item !== menu.name)
+                            : [...current, menu.name],
+                        )
+                      }
+                    >
+                      <span className={`sk-menu-caret${expanded ? " is-open" : ""}`}>
+                        <svg viewBox="0 0 1024 1024" fill="currentColor" aria-hidden>
+                          <path d={MENU_CARET_PATH} />
+                        </svg>
+                      </span>
+                      <span className="sk-menu-name">{menu.name}</span>
+                    </span>
+                    <span className="sk-menu-drag" aria-hidden>
+                      <svg viewBox="64 64 896 896" fill="currentColor">
+                        <path d={MENU_DRAG_PATH} />
+                      </svg>
+                    </span>
+                  </div>
+                  {expanded
+                    ? menu.children.map((child) => (
+                        <div
+                          key={`${menu.name}-${child}`}
+                          className="sk-menu-row is-child"
+                          draggable
+                          onDragStart={(event) => {
+                            event.dataTransfer.setData("text/plain", child);
+                            event.dataTransfer.effectAllowed = "copy";
+                          }}
+                        >
+                          <span className="sk-menu-caret is-empty" />
+                          <span className="sk-menu-name">{child}</span>
+                        </div>
+                      ))
+                    : null}
+                </Fragment>
+              );
+            })}
           </div>
           <div className="sk-menus-add">
             <SkButton
@@ -3585,9 +3656,17 @@ export function MenusPage() {
             </SkButton>
           </div>
         </SkCard>
+        <div className="sk-menus-swap" aria-hidden>
+          <svg viewBox="64 64 896 896" fill="currentColor">
+            <path d={MENU_SWAP_PATH} />
+          </svg>
+        </div>
         <SkCard className="sk-menus-main">
           <div className="sk-toolbar">
-            <div className="sk-title">自定义菜单</div>
+            <div className="sk-title">
+              自定义菜单
+              <HelpTip text="自定义菜单说明" />
+            </div>
             <div className="sk-toolbar-actions">
               <SkButton
                 disabled={customTop.length === 0 && customLeft.length === 0}
@@ -3597,6 +3676,9 @@ export function MenusPage() {
                   show("已恢复默认菜单");
                 }}
               >
+                <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d={MENU_RELOAD_PATH} />
+                </svg>
                 恢复默认
               </SkButton>
               <SkButton
@@ -3605,9 +3687,17 @@ export function MenusPage() {
                   setCustomLeft([]);
                 }}
               >
+                <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d={MENU_CLEAR_PATH} />
+                </svg>
                 重置
               </SkButton>
-              <SkButton onClick={() => show("草稿保存成功")}>保存草稿</SkButton>
+              <SkButton onClick={() => show("草稿保存成功")}>
+                <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d={MENU_CONTAINER_PATH} />
+                </svg>
+                保存草稿
+              </SkButton>
               <SkButton
                 variant="primary"
                 onClick={() => {
@@ -3618,13 +3708,19 @@ export function MenusPage() {
                   show("发布成功");
                 }}
               >
+                <svg className="sk-btn-icon" viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d={MENU_SAVE_PATH} />
+                </svg>
                 发布
               </SkButton>
             </div>
           </div>
           <div className="sk-menu-editor">
-            <div className="sk-menu-editor-row">
-              <div className="sk-menu-editor-label">顶部菜单</div>
+            <div className="sk-menu-editor-labels">
+              <div className="sk-menu-editor-label is-top">顶部菜单</div>
+              <div className="sk-menu-editor-label is-left">左侧菜单</div>
+            </div>
+            <div className="sk-menu-editor-zones">
               <div
                 className={`sk-menu-drop sk-menu-drop-top${
                   dragOver === "top" ? " is-over" : ""
@@ -3650,12 +3746,11 @@ export function MenusPage() {
                     </span>
                   ))
                 ) : (
-                  <span>暂无数据，请从左侧默认菜单拖拽，搭建你的自定义菜单</span>
+                  <span className="sk-menu-empty-tip">
+                    暂无数据，请从左侧默认菜单拖拽，搭建你的自定义菜单
+                  </span>
                 )}
               </div>
-            </div>
-            <div className="sk-menu-editor-row">
-              <div className="sk-menu-editor-label">左侧菜单</div>
               <div
                 className={`sk-menu-drop sk-menu-drop-left${
                   dragOver === "left" ? " is-over" : ""
