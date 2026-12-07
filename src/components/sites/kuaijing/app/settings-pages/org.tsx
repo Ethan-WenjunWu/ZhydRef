@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { ACCOUNT } from "../data";
-import { SpriteIcon } from "../icons";
+import { CaretRightIcon, SpriteIcon } from "../icons";
 import {
   SkActionLink,
   SkButton,
@@ -30,10 +30,10 @@ import {
   CheckCell,
   Field,
   HelpTip,
-  MODULES,
   MoreMenu,
   PickerModal,
 } from "./common";
+import { PERMISSION_LEAVES, PERMISSION_TREE, type PermissionNode } from "./permissions";
 
 /* 05 成员/部门 ------------------------------------------------------------ */
 
@@ -2847,6 +2847,69 @@ const EDIT_FRAME_PATH =
 const DELETE_ICON_PATH =
   "M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z";
 
+function PermissionBranch({
+  node,
+  depth,
+  expanded,
+  checked,
+  onToggleExpand,
+  onToggleCheck,
+}: {
+  node: PermissionNode;
+  depth: number;
+  expanded: Set<string>;
+  checked: Set<string>;
+  onToggleExpand: (key: string) => void;
+  onToggleCheck: (node: PermissionNode, next: boolean) => void;
+}) {
+  const checkedCount = node.leaves.reduce(
+    (count, key) => (checked.has(key) ? count + 1 : count),
+    0,
+  );
+  const allChecked = node.leaves.length > 0 && checkedCount === node.leaves.length;
+  const partiallyChecked = checkedCount > 0 && !allChecked;
+  const open = expanded.has(node.key);
+  const rowDepth = Math.min(depth, 2);
+
+  return (
+    <>
+      <div className={`sk-perm-row sk-perm-depth-${rowDepth}`} style={{ paddingLeft: depth * 24 }}>
+        {node.children.length ? (
+          <button
+            type="button"
+            className={`sk-perm-switcher${open ? " is-open" : ""}`}
+            aria-label={open ? "收起" : "展开"}
+            onClick={() => onToggleExpand(node.key)}
+          >
+            <CaretRightIcon />
+          </button>
+        ) : (
+          <span className="sk-perm-switcher is-empty" />
+        )}
+        <CheckCell
+          checked={allChecked}
+          indeterminate={partiallyChecked}
+          onChange={() => onToggleCheck(node, !allChecked)}
+        />
+        <span className="sk-perm-title">{node.title}</span>
+      </div>
+      {open
+        ? node.children.map((child) => (
+            <PermissionBranch
+              key={child.key}
+              node={child}
+              depth={depth + 1}
+              expanded={expanded}
+              checked={checked}
+              onToggleExpand={onToggleExpand}
+              onToggleCheck={onToggleCheck}
+            />
+          ))
+        : null}
+    </>
+  );
+}
+
 export function RolesPage() {
   const [roles, setRoles] = useState<Role[]>(INITIAL_ROLES);
   const [selectedRoleId, setSelectedRoleId] = useState(1);
@@ -2860,7 +2923,8 @@ export function RolesPage() {
   const [roleDesc, setRoleDesc] = useState("");
   const [roleDefault, setRoleDefault] = useState(false);
   const [readonly, setReadonly] = useState(false);
-  const [permissions, setPermissions] = useState<string[]>([]);
+  const [permChecked, setPermChecked] = useState<Set<string>>(new Set());
+  const [permExpanded, setPermExpanded] = useState<Set<string>>(new Set());
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerSelected, setPickerSelected] = useState<string[]>([]);
   const [transferOpen, setTransferOpen] = useState(false);
@@ -2935,7 +2999,8 @@ export function RolesPage() {
     setRoleDesc("");
     setRoleDefault(false);
     setReadonly(false);
-    setPermissions([]);
+    setPermChecked(new Set());
+    setPermExpanded(new Set());
     show("新增成功");
   };
 
@@ -2945,7 +3010,8 @@ export function RolesPage() {
     setRoleDesc("");
     setRoleDefault(false);
     setReadonly(false);
-    setPermissions([]);
+    setPermChecked(new Set());
+    setPermExpanded(new Set());
     setDrawerOpen(true);
   };
 
@@ -2955,8 +3021,37 @@ export function RolesPage() {
     setRoleDesc("");
     setRoleDefault(false);
     setReadonly(true);
-    setPermissions([]);
+    setPermChecked(new Set());
+    setPermExpanded(new Set());
     setDrawerOpen(true);
+  };
+
+  const togglePermExpand = (key: string) => {
+    setPermExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const togglePermCheck = (node: PermissionNode, next: boolean) => {
+    setPermChecked((current) => {
+      const updated = new Set(current);
+      node.leaves.forEach((key) => {
+        if (next) updated.add(key);
+        else updated.delete(key);
+      });
+      return updated;
+    });
+  };
+
+  const allPermissionsChecked =
+    PERMISSION_LEAVES.length > 0 &&
+    PERMISSION_LEAVES.every((key) => permChecked.has(key));
+
+  const toggleAllPermissions = (next: boolean) => {
+    setPermChecked(next ? new Set(PERMISSION_LEAVES) : new Set());
   };
 
   const removeMember = (memberId: number) => {
@@ -3271,6 +3366,7 @@ export function RolesPage() {
         open={drawerOpen}
         title={editingRoleId !== null ? "编辑角色" : "添加角色"}
         width={1000}
+        className="sk-role-drawer"
         onClose={() => setDrawerOpen(false)}
         footer={
           <>
@@ -3281,50 +3377,59 @@ export function RolesPage() {
           </>
         }
       >
-        <div className="sk-drawer-form">
-          <div className="sk-form-grid">
-            <Field label="角色名称" required>
-              <SkInput placeholder="请输入角色名称" value={roleName} onChange={setRoleName} />
-            </Field>
-            <Field label="角色描述">
-              <SkInput placeholder="请输入角色描述" value={roleDesc} onChange={setRoleDesc} />
-            </Field>
+        <div className="sk-role-form">
+          <div className="sk-role-field">
+            <label className="sk-role-label">
+              <span className="sk-role-required">*</span>角色名称
+            </label>
+            <SkInput placeholder="请输入角色名称" value={roleName} onChange={setRoleName} />
           </div>
-          <Field label="默认角色">
+          <div className="sk-role-field">
+            <label className="sk-role-label">角色描述</label>
+            <SkInput placeholder="请输入角色描述" value={roleDesc} onChange={setRoleDesc} />
+          </div>
+          <div className="sk-role-field">
+            <label className="sk-role-label">
+              默认角色
+              <HelpTip text="默认角色说明" />
+            </label>
             <SkSwitch checked={roleDefault} onChange={setRoleDefault} />
-          </Field>
-          <Field label="角色权限">
-            <div className="sk-role-perm-title">
-              <SkCheckbox
-                label="只读"
-                checked={readonly}
-                onChange={setReadonly}
-              />
-              <SkCheckbox
-                label="全选"
-                checked={permissions.length === MODULES.length}
-                onChange={(checked) =>
-                  setPermissions(checked ? [...MODULES] : [])
-                }
-              />
-            </div>
-            <div className="sk-role-perm-grid">
-              {MODULES.map((module) => (
+          </div>
+          <div className="sk-role-perm">
+            <div className="sk-role-perm-head">
+              <span className="sk-role-label">
+                角色权限
+                <HelpTip text="角色权限说明" />
+              </span>
+              <div className="sk-role-perm-options">
                 <SkCheckbox
-                  key={module}
-                  label={module}
-                  checked={permissions.includes(module)}
-                  onChange={(checked) =>
-                    setPermissions((current) =>
-                      checked
-                        ? [...current, module]
-                        : current.filter((item) => item !== module),
-                    )
-                  }
+                  label="只读"
+                  checked={readonly}
+                  onChange={setReadonly}
+                  className="sk-role-readonly"
+                />
+                <HelpTip text="只读权限说明" />
+                <SkCheckbox
+                  label="全选"
+                  checked={allPermissionsChecked}
+                  onChange={toggleAllPermissions}
+                />
+              </div>
+            </div>
+            <div className="sk-perm-tree">
+              {PERMISSION_TREE.map((node) => (
+                <PermissionBranch
+                  key={node.key}
+                  node={node}
+                  depth={0}
+                  expanded={permExpanded}
+                  checked={permChecked}
+                  onToggleExpand={togglePermExpand}
+                  onToggleCheck={togglePermCheck}
                 />
               ))}
             </div>
-          </Field>
+          </div>
         </div>
       </SkDrawer>
 

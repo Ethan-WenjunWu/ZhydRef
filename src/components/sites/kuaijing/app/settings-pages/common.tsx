@@ -7,7 +7,6 @@ import { DownIcon } from "../icons";
 import {
   SkButton,
   SkCheckbox,
-  SkInput,
   SkModal,
   SkSelect,
   SkUpload,
@@ -230,18 +229,22 @@ export function CheckCell({
   checked,
   onChange,
   disabled = false,
+  indeterminate = false,
 }: {
   checked: boolean;
   onChange: () => void;
   disabled?: boolean;
+  indeterminate?: boolean;
 }) {
   return (
     <button
       type="button"
       role="checkbox"
-      aria-checked={checked}
+      aria-checked={indeterminate ? "mixed" : checked}
       disabled={disabled}
-      className={`sk-checkbox-box${checked ? " is-checked" : ""}`}
+      className={`sk-checkbox-box${checked ? " is-checked" : ""}${
+        indeterminate ? " is-indeterminate" : ""
+      }`}
       onClick={onChange}
     />
   );
@@ -383,7 +386,6 @@ export function PickerModal({
   onClose,
   onOk,
   okText = "确 定",
-  showDeptPicker = true,
 }: {
   open: boolean;
   title: string;
@@ -397,12 +399,11 @@ export function PickerModal({
   showDeptPicker?: boolean;
 }) {
   const [keyword, setKeyword] = useState("");
-  const available = people.filter(
-    (person) => !exclude.includes(person.name) && person.name.includes(keyword),
-  );
-  const groups = Array.from(new Set(available.map((person) => person.dept)));
+  const visible = people.filter((person) => person.name.includes(keyword));
+  const selectable = visible.filter((person) => !exclude.includes(person.name));
   const allSelected =
-    available.length > 0 && available.every((person) => selected.includes(person.name));
+    selectable.length > 0 &&
+    selectable.every((person) => selected.includes(person.name));
 
   const toggle = (name: string) => {
     onChange(
@@ -416,7 +417,8 @@ export function PickerModal({
     <SkModal
       open={open}
       title={title}
-      width={640}
+      width={800}
+      className="sk-role-picker-modal"
       onClose={onClose}
       footer={
         <>
@@ -427,98 +429,109 @@ export function PickerModal({
         </>
       }
     >
-      <div className="sk-member-picker">
-        {showDeptPicker ? (
-          <div className="sk-member-picker-tree">
-            <div className="sk-picker-dept">成员</div>
-            <div className="sk-tree-row is-selected">
-              <span className="sk-tree-caret">⌄</span>
-              <span>全部</span>
+      <div className="sk-rp-card">
+        <div className="sk-rp-left">
+          <div className="sk-rp-tools">
+            <div className="sk-rp-type">
+              <span>成员</span>
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z" />
+              </svg>
             </div>
-            <div className="sk-tree-row">
-              <span className="sk-tree-caret">⌄</span>
-              <span>后勤部</span>
-            </div>
-            <div className="sk-tree-row is-leaf">
-              <span className="sk-tree-person">♙</span>
-              <span>维修组</span>
-            </div>
-            <div className="sk-tree-row is-leaf">
-              <span className="sk-tree-person">♙</span>
-              <span>保洁组</span>
-            </div>
-            <div className="sk-tree-row is-leaf">
-              <span className="sk-tree-person">♙</span>
-              <span>安保组</span>
+            <div className="sk-rp-search">
+              <input
+                placeholder="请输入姓名"
+                value={keyword}
+                onChange={(event) => setKeyword(event.target.value)}
+              />
+              <button type="button" className="sk-rp-search-btn" aria-label="search">
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479.7 712 412c0-165.4-134.6-300-300-300S112 246.6 112 412s134.6 300 300 300c67.7 0 130.7-21.8 182.8-62.1l259.7 259.7a35.14 35.14 0 0049.5 0zM412 652c-132.5 0-240-107.5-240-240s107.5-240 240-240 240 107.5 240 240-107.5 240-240 240z" />
+                </svg>
+              </button>
             </div>
           </div>
-        ) : null}
-        <div className="sk-member-picker-list">
-          <div className="sk-picker-toolbar">
-            <SkInput
-              placeholder="请输入姓名"
-              value={keyword}
-              onChange={setKeyword}
-              className="sk-picker-search"
-            />
-            <SkCheckbox
-              label="全选"
-              checked={allSelected}
-              onChange={(checked) => {
-                if (checked) {
-                  onChange(
-                    Array.from(
-                      new Set([...selected, ...available.map((person) => person.name)]),
-                    ),
-                  );
-                } else {
-                  onChange(
-                    selected.filter(
-                      (name) => !available.some((person) => person.name === name),
-                    ),
-                  );
-                }
-              }}
-            />
+          <div className="sk-rp-crumb">
+            全部
+            <span className="sk-rp-crumb-sep">/</span>
           </div>
-          {groups.length ? (
-            groups.map((group) => (
-              <div key={group}>
-                <div className="sk-picker-dept">{group}</div>
-                {available
-                  .filter((person) => person.dept === group)
-                  .map((person) => (
-                    <label key={person.name} className="sk-picker-row">
-                      <span>
-                        {person.name}
-                        <span className="sk-toolbar-muted"> {person.phone}</span>
-                      </span>
-                      <SkCheckbox
-                        checked={selected.includes(person.name)}
-                        onChange={() => toggle(person.name)}
-                      />
-                    </label>
-                  ))}
-              </div>
-            ))
-          ) : (
-            <div className="sk-empty-inline">暂无成员</div>
-          )}
-          <div className="sk-picker-selected">
-            已选择：
+          <SkCheckbox
+            label="全选"
+            className="sk-rp-all"
+            checked={allSelected}
+            onChange={(checked) => {
+              if (checked) {
+                onChange(
+                  Array.from(
+                    new Set([...selected, ...selectable.map((person) => person.name)]),
+                  ),
+                );
+              } else {
+                onChange(
+                  selected.filter(
+                    (name) => !selectable.some((person) => person.name === name),
+                  ),
+                );
+              }
+            }}
+          />
+          <div className="sk-rp-dept-row">
+            <span className="sk-rp-avatar is-dept">
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M640.6 429.8h257.1c7.9 0 14.3-6.4 14.3-14.3V158.3c0-7.9-6.4-14.3-14.3-14.3H640.6c-7.9 0-14.3 6.4-14.3 14.3v92.9H490.6c-3.9 0-7.1 3.2-7.1 7.1v221.5h-85.7v-96.5c0-7.9-6.4-14.3-14.3-14.3H126.3c-7.9 0-14.3 6.4-14.3 14.3v257.2c0 7.9 6.4 14.3 14.3 14.3h257.1c7.9 0 14.3-6.4 14.3-14.3V544h85.7v221.5c0 3.9 3.2 7.1 7.1 7.1h135.7v92.9c0 7.9 6.4 14.3 14.3 14.3h257.1c7.9 0 14.3-6.4 14.3-14.3v-257c0-7.9-6.4-14.3-14.3-14.3h-257c-7.9 0-14.3 6.4-14.3 14.3v100h-78.6v-393h78.6v100c0 7.9 6.4 14.3 14.3 14.3zm53.5-217.9h150V362h-150V211.9zM329.9 587h-150V437h150v150zm364.2 75.1h150v150.1h-150V662.1z" />
+              </svg>
+            </span>
+            <span className="sk-rp-name">后勤部</span>
+            <button type="button" className="sk-rp-dept-btn" aria-label="department">
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d="M908 640H804V488c0-4.4-3.6-8-8-8H548v-96h108c8.8 0 16-7.2 16-16V80c0-8.8-7.2-16-16-16H368c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h108v96H228c-4.4 0-8 3.6-8 8v152H116c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h288c8.8 0 16-7.2 16-16V656c0-8.8-7.2-16-16-16H292v-88h440v88H620c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h288c8.8 0 16-7.2 16-16V656c0-8.8-7.2-16-16-16zm-564 76v168H176V716h168zm84-408V140h168v168H428zm420 576H680V716h168v168z" />
+              </svg>
+            </button>
+          </div>
+          {visible.map((person) => {
+            const disabled = exclude.includes(person.name);
+            return (
+              <label key={person.name} className="sk-rp-row">
+                <SkCheckbox
+                  checked={!disabled && selected.includes(person.name)}
+                  disabled={disabled}
+                  onChange={() => toggle(person.name)}
+                />
+                <span className="sk-rp-avatar">{person.name.slice(0, 1)}</span>
+                <span className="sk-rp-name">{person.name}</span>
+              </label>
+            );
+          })}
+        </div>
+        <div className="sk-rp-right">
+          <div className="sk-rp-right-head">
+            <span>已选择：</span>
             {selected.length ? (
-              selected.map((name) => (
-                <span key={name} className="sk-picker-tag">
-                  {name}
-                  <button type="button" onClick={() => toggle(name)}>
-                    ×
-                  </button>
-                </span>
-              ))
-            ) : (
-              <span className="sk-toolbar-muted">未选择</span>
-            )}
+              <button
+                type="button"
+                className="sk-rp-clear"
+                onClick={() => onChange([])}
+              >
+                清空
+              </button>
+            ) : null}
           </div>
+          {selected.map((name) => (
+            <div key={name} className="sk-rp-row is-selected">
+              <span className="sk-rp-avatar">{name.slice(0, 1)}</span>
+              <span className="sk-rp-name">{name}</span>
+              <button
+                type="button"
+                className="sk-rp-remove"
+                aria-label="remove"
+                onClick={() => toggle(name)}
+              >
+                <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                  <path d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z" />
+                </svg>
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </SkModal>
