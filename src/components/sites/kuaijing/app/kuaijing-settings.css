@@ -1558,10 +1558,362 @@
   height: 30px;
 }
 
+/* Contact auth add modal ------------------------------------------------- */
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-header {
+  box-sizing: border-box;
+  height: 47px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-title {
+  font-weight: 500;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-close {
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-body {
+  padding: 16px;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-auth-add-modal .sk-modal-footer .sk-btn {
+  min-width: 56px;
+}
+
+.kuaijing-app .sk-auth-add-content {
+  display: flex;
+  align-items: center;
+  height: 320px;
+}
+
+.kuaijing-app .sk-auth-select-box {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  width: 332px;
+  height: 320px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+}
+
+.kuaijing-app .sk-auth-select-box.is-left {
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kuaijing-app .sk-auth-select-box.is-left.has-value {
+  align-items: flex-start;
+  justify-content: flex-start;
+  cursor: default;
+}
+
+.kuaijing-app .sk-auth-select-box.is-right {
+  align-items: center;
+  justify-content: center;
+}
+
+.kuaijing-app .sk-auth-select-box.is-right .sk-select {
+  width: 100%;
+}
+
+.kuaijing-app .sk-auth-add-desc {
+  flex: none;
+  margin: 0 10px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-auth-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-auth-plus {
+  width: 40px;
+  height: 40px;
+  margin-top: 11px;
+}
+
+.kuaijing-app .sk-auth-user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.kuaijing-app .sk-auth-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 2px 4px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  line-height: 22px;
+  border: 1px solid #c6c6c6;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-auth-tag-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #2681f3;
+}
+
+.kuaijing-app .sk-auth-tag-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  color: rgba(242, 82, 82, 0.55);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.kuaijing-app .sk-auth-tag-del svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kuaijing-app .sk-auth-edit-btn {
+  gap: 8px;
+  height: 28px;
+  padding: 0 3px;
+  color: #2681f3;
+  border-color: #2681f3;
+}
+
+.kuaijing-app .sk-auth-edit-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Contact auth page ------------------------------------------------------ */
+
+.kuaijing-app .sk-auth-page {
+  height: 100%;
+}
+
+.kuaijing-app .sk-auth-main {
+  height: 100%;
+  padding: 0 20px;
+  overflow: auto;
+  background: #fff;
+}
+
+.kuaijing-app .sk-auth-title {
+  height: 60px;
+  padding: 14px 0;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 31.43px;
+}
+
+.kuaijing-app .sk-auth-alert {
+  align-items: center;
+  margin: 16px 0 0;
+}
+
+.kuaijing-app .sk-auth-alert-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-auth-alert .sk-alert-close {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.kuaijing-app .sk-auth-alert .sk-alert-close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.kuaijing-app .sk-auth-section {
+  margin: 0;
+}
+
+.kuaijing-app .sk-auth-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 8px;
+}
+
+.kuaijing-app .sk-auth-section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 40px;
+  padding-left: 10px;
+  color: rgba(0, 0, 0, 0.8);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-auth-section-title::before {
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 4px;
+  height: 16px;
+  content: "";
+  background: #2681f3;
+  transform: translateY(-50%);
+}
+
+.kuaijing-app .sk-auth-section-title .sk-help-tip {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.kuaijing-app .sk-auth-section-title .sk-help-tip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kuaijing-app .sk-auth-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kuaijing-app .sk-auth-section-actions .sk-btn {
+  gap: 8px;
+  height: 32px;
+  min-width: 74px;
+  padding: 4px 11px;
+}
+
+.kuaijing-app .sk-auth-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.kuaijing-app .sk-auth-table th,
+.kuaijing-app .sk-auth-table td {
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kuaijing-app .sk-auth-table th {
+  height: 39px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.kuaijing-app .sk-auth-table td {
+  height: 49px;
+  padding: 8px;
+  font-size: 12px;
+  line-height: 18.858px;
+}
+
+.kuaijing-app .sk-auth-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kuaijing-app .sk-auth-row-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 25px;
+  padding: 2px 6px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 12px;
+  line-height: 19px;
+  border: 1px solid #c6c6c6;
+  border-radius: 2px;
+}
+
+.kuaijing-app .sk-auth-row-tag svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: #2681f3;
+}
+
+.kuaijing-app .sk-auth-row-actions .sk-action-link {
+  margin-right: 5px;
+  padding-right: 11px;
+  font-size: 14px;
+}
+
+.kuaijing-app .sk-auth-table .sk-empty-cell {
+  height: 167px;
+  padding: 0 !important;
+}
+
+.kuaijing-app .sk-auth-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 167px;
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kuaijing-app .sk-auth-empty-image {
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+.kuaijing-app .sk-auth-empty-image svg {
+  width: 64px;
+  height: 41px;
+}
+
+.kuaijing-app .sk-auth-empty p {
+  margin: 0;
+}
+
 /* Contact auth ---------------------------------------------------------- */
 
 .kuaijing-app .sk-auth-section {
-  margin-top: 18px;
+  margin: 0;
 }
 
 .kuaijing-app .sk-section-head {

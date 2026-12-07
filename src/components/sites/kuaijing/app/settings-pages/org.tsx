@@ -3867,11 +3867,18 @@ export function MenusPage() {
 
 const AUTH_SECTIONS = ["隐藏的部门/成员", "限制查看外部门", "限制查看所有人"];
 
+const AUTH_EMPTY_SVG =
+  '<svg class="ant-empty-img-simple" width="64" height="41" viewBox="0 0 64 41"><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><ellipse class="ant-empty-img-simple-ellipse" fill="#F5F5F5" cx="32" cy="33" rx="32" ry="7"></ellipse><g class="ant-empty-img-simple-g" fill-rule="nonzero" stroke="#D9D9D9"><path d="M55 12.76L44.854 1.258C44.367.474 43.656 0 42.907 0H21.093c-.749 0-1.46.474-1.947 1.257L9 12.761V22h46v-9.24z"></path><path d="M41.613 15.931c0-1.605.994-2.93 2.227-2.931H55v18.137C55 33.26 53.68 35 52.05 35h-40.1C10.32 35 9 33.259 9 31.137V13h11.16c1.233 0 2.227 1.323 2.227 2.928v.022c0 1.605 1.005 2.901 2.237 2.901h14.752c1.232 0 2.237-1.308 2.237-2.913v-.007z" fill="#FAFAFA" class="ant-empty-img-simple-path"></path></g></g></svg>';
+
 type AuthRow = {
   id: number;
-  target: string;
-  info: string;
-  forbidden: boolean;
+  targets: string[];
+  policy: string;
+};
+
+const AUTH_POLICY_LABELS: Record<string, string> = {
+  "禁止全企业人员查看": "禁止全企业成员查看",
+  "仅允许指定部门/成员查看": "仅允许指定部门/成员查看",
 };
 
 const EMPTY_AUTH: Record<string, AuthRow[]> = {
@@ -3883,95 +3890,166 @@ const EMPTY_AUTH: Record<string, AuthRow[]> = {
 export function ContactAuthPage() {
   const [rows, setRows] = useState<Record<string, AuthRow[]>>(EMPTY_AUTH);
   const [section, setSection] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
-  const [info, setInfo] = useState("的通讯录信息");
-  const [forbidden, setForbidden] = useState(false);
-  const [authKeyword, setAuthKeyword] = useState("");
+  const [policy, setPolicy] = useState("禁止全企业人员查看");
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [alertVisible, setAlertVisible] = useState(true);
   const [removeTarget, setRemoveTarget] = useState<{ section: string; id: number } | null>(null);
   const { show, node } = useSkMessage();
 
-  const targetOptions = [
-    ACCOUNT.company,
-    "后勤部",
-    ...DEPT_GROUPS,
-    ...ALL_USERS.map((user) => user.name),
-  ].filter((target) => !authKeyword || target.includes(authKeyword));
+  const togglePicked = (name: string) => {
+    setPicked((current) =>
+      current.includes(name)
+        ? current.filter((item) => item !== name)
+        : [...current, name],
+    );
+  };
+
+  const openAddRow = (title: string) => {
+    setEditingId(null);
+    setSection(title);
+    setPicked([]);
+    setPolicy("禁止全企业人员查看");
+  };
+
+  const openEditRow = (title: string, row: AuthRow) => {
+    setEditingId(row.id);
+    setSection(title);
+    setPicked(row.targets);
+    setPolicy(row.policy);
+  };
 
   return (
-    <div className="sk-page">
-      <SkCard className="sk-fill">
-        <div className="sk-page-title">通讯录查看权限</div>
+    <div className="sk-page sk-auth-page">
+      <div className="sk-auth-main">
+        <div className="sk-auth-title">通讯录查看权限</div>
         {alertVisible ? (
-          <div className="sk-info-alert">
-            <span>
-              1.当成员同时处于多个权限模块中，其权限优先级（权重）规则如下：限制查看所有人 &gt; 隐藏部门/成员权限 &gt; 限制查看外部门权限。
-              <br />
-              2.当成员归属于某一部门，且成员与所在部门均单独设置了权限时，其权限优先级（权重）规则如下：成员&gt;部门。
-            </span>
+          <div className="sk-info-alert sk-auth-alert">
+            <div className="sk-auth-alert-text">
+              <div>
+                1.当成员同时处于多个权限模块中，其权限优先级（权重）规则如下：限制查看所有人 &gt; 隐藏部门/成员权限 &gt; 限制查看外部门权限。
+              </div>
+              <div>
+                2.当成员归属于某一部门，且成员与所在部门均单独设置了权限时，其权限优先级（权重）规则如下：成员&gt;部门。
+              </div>
+            </div>
             <button
               type="button"
               className="sk-alert-close"
               aria-label="close"
               onClick={() => setAlertVisible(false)}
             >
-              ×
+              <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                <path d={MENU_CLOSE_PATH} />
+              </svg>
             </button>
           </div>
         ) : null}
         {AUTH_SECTIONS.map((title) => (
           <div key={title} className="sk-auth-section">
-            <div className="sk-section-head">
-              <div className="sk-section-title">
-                <span className="sk-section-bar" />
-                {title} <span className="sk-help-icon">ⓘ</span>
+            <div className="sk-auth-section-head">
+              <div className="sk-auth-section-title">
+                {title}
+                <HelpTip text={`${title}说明`} />
               </div>
-              <div className="sk-toolbar-actions">
-                <SkButton onClick={() => show("刷新成功")}>↻ 刷新</SkButton>
+              <div className="sk-auth-section-actions">
+                <SkButton onClick={() => show("刷新成功")}>
+                  <svg
+                    className="sk-btn-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d={MENU_RELOAD_PATH} />
+                  </svg>
+                  刷新
+                </SkButton>
                 <SkButton
                   variant="outline"
-                  onClick={() => {
-                    setSection(title);
-                    setPicked([]);
-                    setInfo("的通讯录信息");
-                    setForbidden(false);
-                    setAuthKeyword("");
-                  }}
+                  onClick={() => openAddRow(title)}
                 >
-                  <span className="sk-plus">+</span>新增
+                  <svg
+                    className="sk-btn-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                    <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+                  </svg>
+                  新增
                 </SkButton>
               </div>
             </div>
             <SkTable
+              className="sk-auth-table"
               columns={[
-                { key: "target", title: "部门/成员", width: "45%" },
-                { key: "info", title: "通讯录信息", width: "45%" },
-                { key: "op", title: "操作" },
+                { key: "target", title: "部门/成员", width: "60%" },
+                { key: "info", title: "通讯录信息", width: "30%" },
+                { key: "op", title: "操作", width: "10%" },
               ]}
               rows={(rows[title] ?? []).map((row) => [
-                row.target,
-                `${row.info}${row.forbidden ? "（禁止全企业人员查看）" : ""}`,
-                <SkActionLink
-                  key="op"
-                  danger
-                  onClick={() => setRemoveTarget({ section: title, id: row.id })}
-                >
-                  删除
-                </SkActionLink>,
+                <div key="targets" className="sk-auth-source-list">
+                  {row.targets.map((target) => (
+                    <span key={target} className="sk-auth-row-tag">
+                      <svg
+                        viewBox="64 64 896 896"
+                        fill="currentColor"
+                        aria-hidden
+                      >
+                        <path d={USER_ICON_PATH} />
+                      </svg>
+                      {target}
+                    </span>
+                  ))}
+                </div>,
+                AUTH_POLICY_LABELS[row.policy] ?? row.policy,
+                <span key="op" className="sk-auth-row-actions">
+                  <SkActionLink onClick={() => openEditRow(title, row)}>
+                    编辑
+                  </SkActionLink>
+                  <SkActionLink
+                    danger
+                    onClick={() => setRemoveTarget({ section: title, id: row.id })}
+                  >
+                    删除
+                  </SkActionLink>
+                </span>,
               ])}
+              emptyContent={
+                <div className="sk-auth-empty">
+                  <div
+                    className="sk-auth-empty-image"
+                    dangerouslySetInnerHTML={{ __html: AUTH_EMPTY_SVG }}
+                  />
+                  <p>暂无数据</p>
+                </div>
+              }
             />
           </div>
         ))}
-      </SkCard>
+      </div>
 
       <SkModal
         open={section !== null}
-        title={`添加${section ?? ""}`}
-        width={560}
-        onClose={() => setSection(null)}
+        title={`${editingId !== null ? "编辑" : "添加"}${section ?? ""}`}
+        width={800}
+        className="sk-auth-add-modal"
+        onClose={() => {
+          setSection(null);
+          setEditingId(null);
+        }}
         footer={
           <>
-            <SkButton onClick={() => setSection(null)}>取 消</SkButton>
+            <SkButton
+              onClick={() => {
+                setSection(null);
+                setEditingId(null);
+              }}
+            >
+              取 消
+            </SkButton>
             <SkButton
               variant="primary"
               onClick={() => {
@@ -3981,18 +4059,21 @@ export function ContactAuthPage() {
                 }
                 setRows((current) => ({
                   ...current,
-                  [section]: [
-                    ...(current[section] ?? []),
-                    ...picked.map((target, index) => ({
-                      id: Date.now() + index,
-                      target,
-                      info,
-                      forbidden,
-                    })),
-                  ],
+                  [section]:
+                    editingId !== null
+                      ? (current[section] ?? []).map((row) =>
+                          row.id === editingId
+                            ? { ...row, targets: picked, policy }
+                            : row,
+                        )
+                      : [
+                          ...(current[section] ?? []),
+                          { id: Date.now(), targets: picked, policy },
+                        ],
                 }));
                 setSection(null);
-                show("添加成功");
+                setEditingId(null);
+                show(editingId !== null ? "保存成功" : "添加成功");
               }}
             >
               确 定
@@ -4000,47 +4081,93 @@ export function ContactAuthPage() {
           </>
         }
       >
-        <div className="sk-modal-form">
-          <Field label="添加成员、部门" required>
-            <div className="sk-auth-picker">
-              <SkInput
-                placeholder="搜索"
-                value={authKeyword}
-                onChange={setAuthKeyword}
-                className="sk-auth-search"
-              />
-              <div className="sk-auth-options">
-                {targetOptions.map((target) => (
-                  <SkCheckbox
-                    key={target}
-                    label={target}
-                    checked={picked.includes(target)}
-                    onChange={(checked) =>
-                      setPicked((current) =>
-                        checked
-                          ? [...current, target]
-                          : current.filter((item) => item !== target),
-                      )
-                    }
-                  />
+        <div className="sk-auth-add-content">
+          <div
+            className={`sk-auth-select-box is-left${picked.length ? " has-value" : ""}`}
+            onClick={() => {
+              if (!picked.length) setPickerOpen(true);
+            }}
+          >
+            {picked.length ? (
+              <div className="sk-auth-user-list">
+                {picked.map((name) => (
+                  <span key={name} className="sk-auth-tag">
+                    <svg
+                      className="sk-auth-tag-icon"
+                      viewBox="64 64 896 896"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path d={USER_ICON_PATH} />
+                    </svg>
+                    {name}
+                    <button
+                      type="button"
+                      className="sk-auth-tag-del"
+                      aria-label="remove"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        togglePicked(name);
+                      }}
+                    >
+                      <svg viewBox="64 64 896 896" fill="currentColor" aria-hidden>
+                        <path d={MENU_CLOSE_PATH} />
+                      </svg>
+                    </button>
+                  </span>
                 ))}
+                <SkButton
+                  variant="outline"
+                  className="sk-auth-edit-btn"
+                  onClick={() => setPickerOpen(true)}
+                >
+                  <svg
+                    className="sk-auth-edit-icon"
+                    viewBox="64 64 896 896"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                    <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+                  </svg>
+                  编辑
+                </SkButton>
               </div>
-            </div>
-          </Field>
-          <Field label="通讯录信息">
+            ) : (
+              <div className="sk-auth-empty-box">
+                <svg
+                  className="sk-auth-plus"
+                  viewBox="64 64 896 896"
+                  fill="currentColor"
+                  aria-hidden
+                >
+                  <path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z" />
+                  <path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z" />
+                </svg>
+                <span>添加成员、部门</span>
+              </div>
+            )}
+          </div>
+          <div className="sk-auth-add-desc">的通讯录信息</div>
+          <div className="sk-auth-select-box is-right">
             <SkSelect
-              value={info}
-              options={["的通讯录信息", "的手机号码", "的邮箱地址"]}
-              onChange={setInfo}
+              value={policy}
+              options={["禁止全企业人员查看", "仅允许指定部门/成员查看"]}
+              onChange={setPolicy}
             />
-          </Field>
-          <SkCheckbox
-            label="禁止全企业人员查看"
-            checked={forbidden}
-            onChange={setForbidden}
-          />
+          </div>
         </div>
       </SkModal>
+
+      <PickerModal
+        open={pickerOpen}
+        title="请选择部门或成员"
+        exclude={[]}
+        selected={picked}
+        onChange={setPicked}
+        onClose={() => setPickerOpen(false)}
+        onOk={() => setPickerOpen(false)}
+      />
 
       <SkConfirm
         open={removeTarget !== null}
