@@ -422,3 +422,99 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 ---
 
 **下一步克隆哪些菜单的页面？** 可以指定一级菜单（如「智慧物联」「用户端操作手册」），也可以指定某个二级分组或具体页面。告诉我目标后，我会用 `/clone-website` 的工作流抓取对应页面并开始克隆。
+
+
+
+
+# 03
+
+你说得对——我上一条只展开了两级，漏掉了三级及更深的菜单。刚才我用递归方式重新抓取了完整侧边栏，`物业管理 > 水电抄表 > 智能表` 下确实还有两项：
+
+## 物业管理 > 水电抄表 > 智能表
+- 智能表 — `/v3/fa4ddhc8kgthy6gg.html`（本身也是页面）
+  - 时波水电表 — `/v3/wgcx0gg1fgsu4ggg.html`
+  - DL/T645-07电表 — `/v3/an5r4gcibexnc20g.html`
+
+同时把其他漏掉的三级/四级菜单也补齐如下：
+
+## 资产管理 > 资产合同 > 租售合同（分组本身无页面）
+- 新建合同 — `/v3/bnfmz3wwaw3iewvy.html`
+- 合同结转 — `/v3/uum7e7kcd44eb2vz.html`
+- 合同退租 — `/v3/hxe6vsc0mhb32u4g.html`
+- 合同续租 — `/v3/mi5y05y3m3gi1y3b.html`
+- 合同作废 — `/v3/zg9pu3wdk5eds3tb.html`
+- 合同复制 — `/v3/unoz3cvpl23rwuhh.html`
+- 合同变更 — `/v3/wkse2pgakfykhfiq.html`
+
+## 租赁管理 > 房屋租赁 > 租赁合同
+- 租赁合同 — `/v3/lz6leq9f3x56g6ic.html`（本身也是页面）
+  - 新建合同 — `/v3/hzygln6ns4dprpug.html`
+  - 合同作废 — `/v3/llhb88duvtbqzuye.html`
+  - 合同续租 — `/v3/ss1697ylvfog40v2.html`
+  - 合同复制 — `/v3/bh0nnfut8rhs3not.html`
+  - 合同变更 — `/v3/accxfoep423kgw4d.html`
+  - 合同退租 — `/v3/gpdr015gega0wi4v.html`
+  - 合同结转 — `/v3/hotib59swm35xyhl.html`
+
+## 租赁管理 > 合同设置 > 电子合同配置 > E签宝配置
+- E签宝配置 — `/v3/crbavwagkz1m5p5t.html`
+  - 授权其他企业使用电子签章 — `/v3/obr4l0cxni0o4wqf.html`
+
+## 业务财务 > 发票管理 > 电子发票
+- 电子发票 — `/v3/lh5vghyyil5c2cxc.html`
+  - 税票通申请流程 — `/v3/hgcgbxepf02vwg2z.html`
+
+## 运营管理 > 公寓运营 > 公寓房态
+- 公寓房态 — `/v3/xaaordt743xenz5s.html`
+  - 公寓退宿（企业合同）— `/v3/vwzdxdeamsgdkyzo.html`
+  - 换房（合同变更）— `/v3/yg1t88qsh98cin3p.html`
+  - 退租（合同退租）— `/v3/rrgzu0yz8sf83p84.html`
+
+## 物业管理 > 物料管理 > 物料盘点
+- 盘点计划 — `/v3/tp2vnxossvcmw5su.html`
+- 盘点任务 — `/v3/bz26dphz3m2i8mgi.html`
+
+## 会员管理 > 项目管理 > 项目列表
+- 项目列表 — `/v3/xpvv3032vppht42m.html`
+  - 项目列表 — `/v3/ol3t6lqtgtkg334s.html`
+  - 拍照积分 — `/v3/nbxax62bfgp6ngbw.html`
+  - 店铺管理 — `/v3/qz4qu9mhxldctg0g.html`
+  - 会员权益 — `/v3/aoamzy93l94xifyo.html`
+  - 公共wifi — `/v3/ehwtm020lbbk90gc.html`
+
+## 会员管理 > 商家中心 > 团购管理
+- 团购优惠组合 — `/v3/ipq5cqey01bv7bhp.html`
+
+## 智慧物联 > 智慧停车场 > 智能硬件配置
+- Z相机-500W — `/v3/ybk605ty7gfnl6ug.html`
+
+## 智慧物联 > 智能门锁 > 硬件对接
+- 通通锁/科技侠 — `/v3/zz2d7o3q1u89fun9.html`
+- 领虎 — `/v3/vsqkx3gace1ba3yg.html`
+- 万维特 — `/v3/cu69lgzanav90gvi.html`
+
+## 智慧物联 > 智能水电表 > 智能表
+- 智能表 — `/v3/gsyenu6093f9fqqk.html`
+  - 时波水电表 — `/v3/gpvzzkx5bbrfnvo2.html`
+  - 国网376.1主站通信协议 — `/v3/prgrmn97g8tme63t.html`
+  - DL/T645-07电表 — `/v3/gebs7aii6elr463o.html`
+  - 超仪水电表 — `/v3/vzhv85a915zvu51w.html`
+
+## 系统设置 > 企业设置 > 支付配置
+- 通联聚合支付申请 — `/v3/ouudzck8r2bspmxi.html`
+- 支付宝支付申请 — `/v3/egpqknb2g8hk4abf.html`
+- 支付宝APP支付申请 — `/v3/svgynm8e8uk8ao5n.html`
+- 微信支付申请 — `/v3/qri4g0gy000ig8uu.html`
+- 公司代付 — `/v3/trv6udbi308lr01u.html`
+- 银行转账支付 — `/v3/ng161x5nzxyqqwuu.html`
+
+## 系统设置 > 三方集成 > 企业微信
+- 企业微信配置 — `/v3/gv3fwbvgnwbfxa1z.html`
+
+现在菜单树已完整（最深 4 级）。下一步要克隆哪一块？如果按你刚才关注的路径，可以直接从 `物业管理 > 水电抄表 > 智能表`（含时波水电表、DL/T645-07电表两个子页）开始。
+
+
+
+
+## 04
+
