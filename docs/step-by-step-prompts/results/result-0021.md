@@ -1,0 +1,424 @@
+# clone pj help doc to local
+
+## 01
+
+浏览器已打开并加载完成：
+
+**快速使用流程图 | 入门 | 快鲸资产管理系统帮助文档**
+https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
+
+页面显示的是后台基本使用流程图，左侧导航包含：入门、数据中心、资产管理、资源管理、招商管理、客商管理、租赁管理、成本管理、业务财务、运营管理、物业管理、会员管理、行政办公、智慧物联、系统设置、用户端操作手册。
+
+请告诉我下一步任务。
+
+
+
+## 02
+
+左侧菜单结构已完整抓取（基址 `https://help.kuaijingai.com`，下列均为 `/v3/...` 路径）。共 16 个一级菜单，按侧边栏层级列出：
+
+## 入门
+- 系统初始化事项清单 — `/v3/bypgus0vs1er6koc.html`
+- 快速使用流程图 — `/v3/dusw5ael899g3ik2.html`
+- 楼宇各角色登录端口 — `/v3/lgyhrnvgdmmd2r3g.html`
+- **基本操作**
+  - 注册/登录账号 — `/v3/kle1unrzqgb5qbzk.html`
+  - 成员/部门 — `/v3/uxgly8m65agzem6c.html`
+  - 个人信息修改 — `/v3/lg3f5zwt0sdrg4sc.html`
+- 升级日志 — `/v3/ndgiezckpbyhsges.html`
+- 联系我们 — `/v3/hgfyklmgiz672xem.html`
+
+## 数据中心
+- 工作台 — `/v3/hwn31e4zplh09lfz.html`
+- 数据看板 — `/v3/pirvis7c7r6t80rg.html`
+- **剖面图**
+  - 资管房态图 — `/v3/tb3nvnb6im4b9ux2.html`
+  - 物管房态图 — `/v3/oc4d7o12axcwhy5r.html`
+  - 公寓房态图 — `/v3/zuprrgdxwww80q6u.html`
+  - 车位房态图 — `/v3/sdcb52o6b0xq08y7.html`
+- **报表统计**
+  - 财务报表 — `/v3/elmkemici6xhhgkk.html`
+  - 收入报表 — `/v3/ly4f21xtgw8hll92.html`
+  - 退房报表 — `/v3/eqp30gdgnc8rm8dw.html`
+- **数据可视化**
+  - 2D鸟瞰图 — `/v3/clnuz8o2dcyo4522.html`
+
+## 资产管理
+- **不动产**
+  - 资产台账 — `/v3/diuvgrkwv9hig7vo.html`
+  - 资产入库 — `/v3/xzi5so85p9gzdbli.html`
+  - 资产处置 — `/v3/lmywgnyhya3x6gvb.html`
+  - 资产变更 — `/v3/gphf6rnamqzkxv9v.html`
+  - 产权登记 — `/v3/ib3730xs4oyzbwkz.html`
+  - 资产可视化 — `/v3/qc6yh5biywqkxfev.html`
+- **无形资产**
+  - 软件著作 — `/v3/llnymngqxpl4n2wu.html`
+  - 资质证书 — `/v3/qvwpqysvu5h8bmu8.html`
+  - 专利技术 — `/v3/gpa5aaduzazqtwwk.html`
+  - 文明创造 — `/v3/ob79gwv8ysbl0m11.html`
+- 股权资产 — `/v3/ysh2s8iequh19bnm.html`
+- **公共设施**
+  - 学校 — `/v3/kg9fsuyt0dmfr1rz.html`
+  - 医院 — `/v3/zugqc1xmwch8xdnd.html`
+  - 公园 — `/v3/vm820pfgogcg2n3g.html`
+  - 体育 — `/v3/gw7clivmmdqhdlke.html`
+- **固定资产**
+  - 资产概览 — `/v3/ov3fn1bnwop3pq8s.html`
+  - 资产清单 — `/v3/hxk3gquvpiwgqfgm.html`
+  - 派发/退库 — `/v3/qv2ss9tcwti68qv2.html`
+  - 资产入库 — `/v3/reh8cuce58zrzm4y.html`
+  - 借出/归还 — `/v3/dy8stftdnipvpluw.html`
+  - 变更领用人 — `/v3/glp7hbffnbxvh55v.html`
+  - 资产调拨 — `/v3/nx8rctn1dubweeoy.html`
+  - 资产维修 — `/v3/eodg7di0ea9kt2pe.html`
+  - 资产处置 — `/v3/szku83thrnl5qlmx.html`
+  - 资产保养 — `/v3/lh0b90g8tv9q64n0.html`
+  - 资产设置 — `/v3/qr9f1kf1gl35r3i8.html`
+  - 我的资产 — `/v3/situavlf60gmaqry.html`
+- **资产全景**
+  - 资产地图 — `/v3/tnwz70s328t0inof.html`
+  - 资产报表 — `/v3/ahqtseepb9lh6as8.html`
+- 资产集合 — `/v3/hkdoxg3kt65vtdnt.html`
+- 资产巡检 — `/v3/kl4ahqwoggr362cc.html`
+- **资产盘点**
+  - 盘点计划 — `/v3/ogpbfqmbpapi00cl.html`
+  - 盘点任务 — `/v3/tz39xo3rgxlkw2m0.html`
+- 资产归档 — `/v3/izclficbo948muwn.html`
+- **资产合同**
+  - 采购合同 — `/v3/wp3y50ms81g3cgd7.html`
+  - 租售合同（无独立页面）
+  - 资产合同终止 — `/v3/msk5hhsqlafzl3wk.html`
+  - 资产账单 — `/v3/zep2rf7fx4up6twq.html`
+- **资产评估**
+  - 评估登记 — `/v3/futxycp9803ilnob.html`
+  - 评估归档 — `/v3/ukvvpxltwollm9lo.html`
+  - 评估机构 — `/v3/xno3257ic9trb2gl.html`
+- **合同设置**
+  - 合同打印模板/合同退租协议 — `/v3/ziigf7gop1ex0m21.html`
+  - 合同到期提醒 — `/v3/fyq8ed2gfugaad66.html`
+  - 合同条款类型 — `/v3/kterde0a7gguqhz3.html`
+  - 合同创建模板 — `/v3/febu30pw7ogu6k90.html`
+- **采购管理**
+  - 采购申请单 — `/v3/gaceki5koaz7sxqb.html`
+  - 采购订单 — `/v3/kkva11ps3ybeytf0.html`
+  - 供应商管理 — `/v3/vyfybptf9xndlt0u.html`
+  - 招标管理 — `/v3/nn6319h7p4bykggp.html`
+
+## 资源管理
+- 租控管理 — `/v3/xztug4v04umlk10z.html`
+- 房产项目 — `/v3/ac7vnhp0vzcmiaxc.html`
+- 物管项目 — `/v3/lgwrqqn2pvkfwwsd.html`
+- 产权房屋 — `/v3/katv0fnnrhpgyi5p.html`
+- 房产资料（商业）— `/v3/shp18ynlfvut5oyo.html`
+- 房产资料（住宅）— `/v3/tfdl9l7v7feioagh.html`
+- 房产资料（公寓）— `/v3/vrxuebmbrg0a6irb.html`
+- 房产资料（菜场）— `/v3/tq06usoei9nq63e5.html`
+- 房产资料（工位）— `/v3/cgw693r8ui62tpy7.html`
+- 房产资料（床位）— `/v3/qa8p8v9w7z92kr2o.html`
+- 场地资料 — `/v3/uenshegdmxh9kc4s.html`
+- 广告位资料 — `/v3/yupapfb924fgo7z3.html`
+- 车位资料 — `/v3/vi6v1ntv96urnz9r.html`
+- 车辆资料 — `/v3/ie8r50p753tpxc49.html`
+- 仓库资料 — `/v3/qeg0sn60xqoziv8u.html`
+
+## 招商管理
+- 招商项目 — `/v3/wy5ft6srvit9cxqk.html`
+- 招商公寓 — `/v3/kcggqq6k7wgi2xg0.html`
+- 招商房源 — `/v3/luawm7ufhcuqlypg.html`
+- 招商合同 — `/v3/eo4larfy7eq79wdm.html`
+- 线索管理 — `/v3/ehxkfkrpkrgc5i6k.html`
+- 意向客户 — `/v3/xp703cmgvc7pzom6.html`
+- 销售计划 — `/v3/xri7law1zhgbmcow.html`
+- 渠道管理 — `/v3/qcmx7zs1zrbc1p1r.html`
+- 品牌库 — `/v3/qigtw0sprtqawdx3.html`
+- 佣金管理 — `/v3/ha6bb90ct2rl5tr3.html`
+- 在线预订 — `/v3/pt4ayt084vhyg7n4.html`
+- **招商配置**
+  - 招商人员 — `/v3/edvnqcawgzprxe9z.html`
+  - 标签管理 — `/v3/iwqfhgg09o4q84wf.html`
+  - 页面配置 — `/v3/eyp9rx548ucvu5hb.html`
+
+## 客商管理
+- 业户列表 — `/v3/xtcnl7rngtadggg9.html`
+- 业户人员管理 — `/v3/aiwzpirk8mwcvtfe.html`
+- 业户人员分析 — `/v3/geyg1hodqyzpun7s.html`
+- 供应商列表 — `/v3/qgycv5imh103gw8k.html`
+
+## 租赁管理
+- 合同流转图 — `/v3/tbxldhnqnllzh47g.html`
+- **房屋租赁**
+  - 租赁合同 — `/v3/lz6leq9f3x56g6ic.html`
+  - 意向合同 — `/v3/qz9p06zkw71ecbtg.html`
+  - 优惠合同 — `/v3/fouws97tz9f25z6l.html`
+- 租入合同 — `/v3/wbxogy595qlvq19t.html`
+- **合同设置**
+  - 电子合同配置 — `/v3/szecf463cygp1qi3.html`
+  - 合同条款类型 — `/v3/vqlblw155w7wcbxo.html`
+  - 合同到期提醒 — `/v3/hdgugc62p38y1d6i.html`
+  - 分成合同提醒 — `/v3/xyo1oeyo1gkqx58n.html`
+  - 合同打印模板 — `/v3/retuhdp1054sk6kg.html`
+  - 合同退租协议 — `/v3/en9k0g99zz7ge2lk.html`
+  - 合同创建模板 — `/v3/zq2ubsdqo9tibioa.html`
+
+## 成本管理
+- **服务合同**
+  - 合同管理 — `/v3/chn6woxhhkr62g7y.html`
+  - 变更管理 — `/v3/coygrge8g1sfilk6.html`
+  - 续签管理 — `/v3/adgtovwgzwsesgdo.html`
+  - 合同解除 — `/v3/tbegk71gbrcab7w9.html`
+- **账单管理**
+  - 应付账单 — `/v3/qbv2ggpago77zgpd.html`
+  - 付款流水 — `/v3/bkmgd25rhgdrghw1.html`
+  - 逾期账单 — `/v3/spnn8hx2w9wxdfzo.html`
+  - 费用类型 — `/v3/dds24a7l0dbkdat0.html`
+- **预算管理**
+  - 预算科目 — `/v3/zby2fqs3p0fhwt41.html`
+  - 预算方案 — `/v3/nl92uwdrt6ffo3ss.html`
+  - 预算报表 — `/v3/wxvnafdfximapi2g.html`
+- **合同设置**
+  - 合同条款类型 — `/v3/ygfwul6nq27cfe9h.html`
+  - 合同解除模板 — `/v3/hmvy8dpgzyo76vbh.html`
+  - 合同创建模版 — `/v3/zvoklf6ung0tkxyv.html`
+- **采购管理**
+  - 采购申请 — `/v3/cb12o4hvqgq1atwq.html`
+  - 采购合同 — `/v3/zzghg4nrm79q2a64.html`
+
+## 业务财务
+- 账单流转图 — `/v3/fsob7em7qanxua98.html`
+- **收入管理**
+  - 应收账单 — `/v3/sv5zydugbdfkbm35.html`
+  - 账单优惠 — `/v3/pml0hsdrsx482mx1.html`
+  - 坏账管理 — `/v3/ar2dg11oooccvsgf.html`
+  - 收款流水 — `/v3/ly7s9p9z9k9lrc85.html`
+  - 逾期账单 — `/v3/gggaopy7w5ycgiuv.html`
+  - 收费状态表 — `/v3/yr5l0h4r0gxhf2sg.html`
+- **权责管理**
+  - 权责应收 — `/v3/dyeeg03go7mv6l8p.html`
+  - 收入确认 — `/v3/ak7o3fu4gi3t969d.html`
+- **支出管理**
+  - 应付账单 — `/v3/axw00qks6ps05h4h.html`
+  - 付款流水 — `/v3/vdm7edbplrefit4t.html`
+  - 逾期账单 — `/v3/gak6tk2dmvndisn5.html`
+- 发票管理 — `/v3/nii6kbq6gr3qrb94.html`
+  - 电子发票 — `/v3/lh5vghyyil5c2cxc.html`
+- 缴费通知单 — `/v3/spowcmgwugrnu5mh.html`
+- 收据记录 — `/v3/xl6pvgwfrzxr096m.html`
+- **财务设置**
+  - 通知单设置 — `/v3/kq2601wht4uxs4vf.html`
+  - 发票设置 — `/v3/mfeagwtkyr41sn5x.html`
+  - 收据设置 — `/v3/ohqk5ftxr3abnyp5.html`
+  - 费用类型 — `/v3/urvxpwuda28qbtql.html`
+  - 简易收款 — `/v3/lg9geivhd3zclxmf.html`
+  - 优惠券管理 — `/v3/wfyqzepwugrplac3.html`
+  - 收费标准 — `/v3/mowpf1x0lebreyoi.html`
+
+## 运营管理
+- 收银台 — `/v3/yot5si80x60q3ior.html`
+- **进退场管理**
+  - 进场管理 — `/v3/qkhv76o30co7trz4.html`
+  - 装修管理 — `/v3/pivrqdxx6nh3og2h.html`
+  - 退场管理 — `/v3/bo3sdffx8f6uvw8o.html`
+- **收费管理**
+  - 商户应收 — `/v3/ny92zt6057h9ez6y.html`
+  - 运营费用 — `/v3/ggv1w1pkwn1v8s8d.html`
+  - 押金管理 — `/v3/omxpm1s92ugndsgu.html`
+  - 商户账单 — `/v3/uvlkhwfxcpwdp6p0.html`
+  - 账单管理 — `/v3/bg90ql2tiecq1mts.html`
+  - 优惠管理 — `/v3/ggrm428kgxs00lzp.html`
+  - 收银台 — `/v3/pg51y2081cp95pic.html`
+- **营业额管理**
+  - 营业额日报 — `/v3/gv2cpo9epu3dy1np.html`
+  - 营业额录入 — `/v3/ey92607d3hn8yfn1.html`
+  - 联销结算 — `/v3/mrgn4k5avwcgrx75.html`
+- **巡场管理**
+  - 商铺巡检 — `/v3/lhxnyw412zoqvy9f.html`
+  - 空铺巡检 — `/v3/gud64hf2nqomkxi6.html`
+- **租户管理**
+  - 商户信息 — `/v3/tqa203424g7fv1pu.html`
+  - 商户奖励 — `/v3/kguub2wbassrmyrg.html`
+  - 商户违规 — `/v3/wfhvmfx8wo8nzakv.html`
+- **公寓运营**
+  - 公寓房态 — `/v3/xaaordt743xenz5s.html`
+  - 公寓入住 — `/v3/qak4all8k5mou3yc.html`
+  - 公寓退租 — `/v3/zrd6v43d4fy2lp2q.html`
+  - 公寓智能硬件 — `/v3/avhl86m597gnb9bo.html`
+- 会议室 — `/v3/fxb436lqyb1mfzia.html`
+  - 智能硬件-魔点慧办公 — `/v3/nd9z7gq6tb98ta93.html`
+- 场地预约 — `/v3/lha9xocn7t5ef1uu.html`
+- 投票问卷 — `/v3/kyho3scmmsuih1yu.html`
+- 商城管理 — `/v3/tnbgn93o2o2m2lrg.html`
+  - 店铺管理 — `/v3/wx9wr9m4zyddwiny.html`
+  - 商品管理 — `/v3/quxel0gor5gvb4zm.html`
+  - 订单/配送 — `/v3/xbogumnkqal880gh.html`
+  - 售后管理 — `/v3/ub3566kquawhdrc9.html`
+  - 营销中心 — `/v3/nr91krew4p9azaxd.html`
+  - 推广中心 — `/v3/in0tewztr9kkpzo9.html`
+- **资格管理**
+  - 轮候管理 — `/v3/lhwvcvgmfb6xwrmq.html`
+  - 个人资格审批 — `/v3/wxcgltwyqgqvtgae.html`
+  - 单位资格审批 — `/v3/lti66ocfineagbqt.html`
+  - 看房管理 — `/v3/trokmzzzvbsvxkg7.html`
+- **C端运营**
+  - 页面装修 — `/v3/cs91rhch3qxehr0b.html`
+  - 资讯列表 — `/v3/qr2lnodxbfmhs1zg.html`
+  - 活动报名 — `/v3/wigs240ayk20be1q.html`
+  - 邻里论坛 — `/v3/ybrbh63m1wkvsg62.html`
+- **溯源管理**
+  - 商品信息 — `/v3/kho8c6otzmkq0gly.html`
+  - 货主信息 — `/v3/kpmazg26u795kng2.html`
+  - 经营户信息 — `/v3/lid09gare6gpc6xg.html`
+  - IC卡管理 — `/v3/qicq3yig94wrg5gi.html`
+
+## 物业管理
+- 在线报修 — `/v3/gul7tfucks5uigb6.html`
+  - 收费工单流程 — `/v3/lh8ik639e8rytbz6.html`
+- 投诉建议 — `/v3/qo8p46gh3b171xka.html`
+- **水电抄表**
+  - 表管理 — `/v3/llm7e4fgxggvzmr7.html`
+  - 智能表 — `/v3/fa4ddhc8kgthy6gg.html`
+  - 系统设置 — `/v3/kv02no7grp3l71zs.html`
+  - 水电费预存 — `/v3/de12hyn6gkbvobz8.html`
+- 设备巡检 — `/v3/ebd6mv10alog3xaw.html`
+- 出入证管理 — `/v3/treug0nzu9r1yg9d.html`
+- 访客预约 — `/v3/yt2zpztlu4xd9u6f.html`
+  - 访客通行配置设备应用 — `/v3/hhube2d6z2d8ww9n.html`
+- 物品放行 — `/v3/mx1cgoq6rgdemlgw.html`
+- **物料管理**
+  - 物料管理 — `/v3/qrl3e93a39glv8ce.html`
+  - 物料盘点（无独立页面）
+  - 物料设置 — `/v3/wacimio7q9n5vvvc.html`
+  - 我的物料 — `/v3/wadzf4z60ggnxkn3.html`
+- 空调申请 — `/v3/yng7d6nmxgytiabv.html`
+- 快递代收 — `/v3/zapg5hl9tehhtrxq.html`
+
+## 会员管理 — `/v3/gtxy22hwm12e6u9u.html`
+- 项目管理 — `/v3/qunyrkypmc9eb0on.html`
+  - 项目列表 — `/v3/xpvv3032vppht42m.html`
+  - 权益管理 — `/v3/qu7tq43vdhoil25k.html`
+- 商家管理 — `/v3/ubweiwhhocc9v5w9.html`
+  - 商家公告 — `/v3/dm25i0w47gtx99y4.html`
+  - 商家列表 — `/v3/nbi3msuqccng6pav.html`
+  - 店铺列表 — `/v3/fzilg4m1e72eilfw.html`
+  - 商家积分 — `/v3/mxz9gzifeisnl3sp.html`
+  - 无标题文档 — `/v3/rfvpygor35qhm8s7.html`
+- 会员管理 — `/v3/wguez3gxg7w8et1u.html`
+- 会员营销 — `/v3/hweexg2g86madn4o.html`
+  - 分享抽奖 — `/v3/szzpc53o2nb7vupd.html`
+  - 营销任务 — `/v3/fy4z68an7vh1sx57.html`
+  - 活动报名 — `/v3/yw1nax5wlbp1mvyo.html`
+  - 商场优惠券 — `/v3/crgfd251g1eih5sa.html`
+  - 积分策略 — `/v3/ticyc27gclnf5mml.html`
+  - 推广海报&推广列表 — `/v3/egxkqfvf479rph2x.html`
+  - 大转盘 — `/v3/pgat9lqha9g8oh9r.html`
+  - 瓜分券 — `/v3/zgd9qgca3w7c5gd8.html`
+  - 营销发券 — `/v3/nzvg8h6rkbp9tr7f.html`
+- 应用中心 — `/v3/rwbokwgunisg8wrd.html`
+  - 商城管理 — `/v3/yixy6tqqwum2m7uc.html`
+  - 团购管理 — `/v3/euh40r0el1gvom1a.html`
+  - 平台客服 — `/v3/ce5m08ra1sp4of60.html`
+  - 外卖管理 — `/v3/zab9l03tvd46m3k0.html`
+  - 停车管理 — `/v3/uxg0z97qinq9an64.html`
+- 微信设置 — `/v3/fpyze386aqhe68ck.html`
+  - 服务号配置 — `/v3/hg5ib8x5taxbnaot.html`
+  - 小程序发货 — `/v3/cyuwa2v466r4x1wi.html`
+- 商家中心 — `/v3/hgw3qc4zf6kea84e.html`
+  - 店铺管理 — `/v3/yv5i67l1qc8ztbfq.html`
+  - 团购管理 — `/v3/kyo8h6hbv9aqsy3m.html`
+  - 预约管理 — `/v3/raozhkuo1ka34tf3.html`
+  - 餐饮管理 — `/v3/be5kgo3xceztppc9.html`
+  - 商城管理 — `/v3/gpi6gkg24tqgtrkt.html`
+  - 外卖管理 — `/v3/ed7hfyo5birsuwus.html`
+  - 商家客服 — `/v3/xg1ax0myl2xx742e.html`
+
+## 行政办公
+- 通用审批 — `/v3/frvhqlirnzcen19z.html`
+- 汇报管理 — `/v3/zy861ng6inhzowvt.html`
+- 企业公告 — `/v3/znx8rntd25k8c04b.html`
+- 考勤管理 — `/v3/zg6s5u0bh18kenoi.html`
+- 知识库 — `/v3/fcmlarwmhluarkls.html`
+- 公文管理 — `/v3/ckp8fmovqyl1m05v.html`
+- 人才招聘 — `/v3/cea2ist5v321d8vb.html`
+- 邮箱管理 — `/v3/dbk46snm008sa3rw.html`
+
+## 智慧物联
+- 统一设备管理 — `/v3/ad0rg11brc88gd0u.html`
+- **智慧停车场**
+  - 智能硬件配置（无独立页面）
+  - 车场管理 — `/v3/fzyy81nfbtbvqzh4.html`
+  - 车辆管理 — `/v3/sx3it5ueeg0yb0r1.html`
+  - 停车+订单管理 — `/v3/fnxrt4mkfg0d7tif.html`
+  - 优惠券管理 — `/v3/vk8etdgcauw4g78e.html`
+  - 系统设置 — `/v3/mh65x9hbp9203r4u.html`
+  - 统计分析 — `/v3/kpykt0mtlfhc7ddx.html`
+  - 云端岗亭 — `/v3/iau7wp74y6b3uz01.html`
+- 人脸识别门禁 — `/v3/gyb53m4k3orprgdb.html`
+  - 海康云眸 — `/v3/nu24gluz2c7yylos.html`
+  - A7操作说明 — `/v3/uyt22lmnokw4qcs0.html`
+  - 海康综合安防平台 — `/v3/dz5hoxgmt2d97az8.html`
+- 视频监控 — `/v3/fo3b9100c5eby8mw.html`
+- 智能门锁 — `/v3/gdli1hza0xzyxiyv.html`
+  - 指纹开锁 — `/v3/wgrkzwsf6f9na2sl.html`
+  - IC卡开锁 — `/v3/pq7864uqi3gaddwl.html`
+  - 密码开锁 — `/v3/fkw3iks8ath0u1yg.html`
+  - 设备记录/报警 — `/v3/hbxgawmbwdyhbkmv.html`
+  - 硬件对接（无独立页面）
+- 智能消防 — `/v3/oeayhoibgtimd6sk.html`
+- 智能充电桩 — `/v3/efi9ca2l2w6tkva1.html`
+- **智能水电表**
+  - 表管理 — `/v3/lwgr74e53m1atr2i.html`
+  - 智能表 — `/v3/gsyenu6093f9fqqk.html`
+  - 系统设置 — `/v3/vldx3vr679r8r83r.html`
+  - 水电费预存 — `/v3/sk9u7grnsyb6t1rk.html`
+- 空气质量传感器 — `/v3/pl39yoap8gubb6nr.html`
+- 信息发布 — `/v3/amictdgt326ngohm.html`
+- 智能机器人 — `/v3/hewyi88rp07wcpiq.html`
+
+## 系统设置
+- 邀请同事加入 — `/v3/cgiy7wagnoch8220.html`
+- **企业设置**
+  - 企业信息 — `/v3/usrbezmsqwqxnh48.html`
+  - 公司列表 — `/v3/yolrwts9ogypfeqr.html`
+  - 收支账户 — `/v3/do0h760ncyi1aqg6.html`
+  - 自定义标签 — `/v3/xxr06rvgdrcbxago.html`
+  - 支付配置 — `/v3/sdg0qutv7mh4f2eq.html`（含通联/支付宝/微信/代付/银行转账等申请页）
+- **组织架构**
+  - 成员/部门 — `/v3/vw3co1cgpfy17cpc.html`
+  - 角色管理 — `/v3/utuf64nkhx6lrwdg.html`
+  - 菜单管理 — `/v3/tw5dqvda230udrnn.html`
+  - 通讯录管理 — `/v3/vzsah2x2noo20tt3.html`
+- **AI助手**
+  - 模型参数 — `/v3/kdcxso8735b3g0h0.html`
+- 门户管理 — `/v3/kq6fw95kg9gtyr88.html`
+- 应用管理 — `/v3/dtz9srogvviga48c.html`
+- **三方集成**
+  - 飞书配置 — `/v3/oe7nxru1ad40be6u.html`
+  - 钉钉 — `/v3/heoiuau1nsx31a7e.html`
+  - 微信公众号 — `/v3/iwix0i4u9wq76c65.html`
+  - 微信小程序 — `/v3/nsl20ol37pyrghqo.html`
+  - 企业微信 — `/v3/iphc3hiuxuf8y18y.html`
+  - APP — `/v3/qq0y5580buvqc5fp.html`
+
+## 用户端操作手册
+- 系统概述 — `/v3/cer9fqnkcocdevgf.html`
+- 账号管理 — `/v3/ow0iyqvrvpe4c8q8.html`
+- 租赁信息查询 — `/v3/ei4wsf83byrv7uf0.html`
+- 费用管理 — `/v3/zz8xy4mxxrgcqpmm.html`
+- 营业额日报 — `/v3/hx2vak07h8g3f7st.html`
+- 在线报修 — `/v3/pqyf0qnebl9z4m27.html`
+- 投诉建议 — `/v3/ll6ehn7n75sy3tog.html`
+- 水电在线充值 — `/v3/hhb69gsqcwauyikg.html`
+- 访客预约 — `/v3/tcz6vvo99vqb4w75.html`
+- 物品放行 — `/v3/acg1agt63i51la5s.html`
+- 会议室预约 — `/v3/stox60og4nlmtoha.html`
+- 场地预约 — `/v3/sg26xap6vlh5o63t.html`
+- 活动报名 — `/v3/za9vc7y45sdy6h3q.html`
+- 空调申请 — `/v3/vd5019p71455xn48.html`
+- 招商渠道 — `/v3/xue7qz1h0sl72vd1.html`
+- 智慧停车场 — `/v3/lthg2c804qqt2q7r.html`
+- 智能充电桩 — `/v3/iefse4ewcmgivqmy.html`
+
+补充：`系统设置 > 企业设置 > 支付配置` 下还有 6 个第三方申请子页面（通联聚合支付申请 `/v3/ouudzck8r2bspmxi.html`、支付宝支付申请 `/v3/egpqknb2g8hk4abf.html`、支付宝APP支付申请 `/v3/svgynm8e8uk8ao5n.html`、微信支付申请 `/v3/qri4g0gy000ig8uu.html`、公司代付 `/v3/trv6udbi308lr01u.html`、银行转账支付 `/v3/ng161x5nzxyqqwuu.html`），上图未展开。
+
+---
+
+**下一步克隆哪些菜单的页面？** 可以指定一级菜单（如「智慧物联」「用户端操作手册」），也可以指定某个二级分组或具体页面。告诉我目标后，我会用 `/clone-website` 的工作流抓取对应页面并开始克隆。
