@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页），共 127 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页），共 143 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -86,11 +86,17 @@
 
 合同流转图 `tbxldhnqnllzh47g`；房屋租赁 → 租赁合同 `lz6leq9f3x56g6ic`（新建合同 `hzygln6ns4dprpug`、合同作废 `llhb88duvtbqzuye`、合同续租 `ss1697ylvfog40v2`、合同复制 `bh0nnfut8rhs3not`、合同变更 `accxfoep423kgw4d`、合同退租 `gpdr015gega0wi4v`、合同结转 `hotib59swm35xyhl`）、意向合同 `qz9p06zkw71ecbtg`、优惠合同 `fouws97tz9f25z6l`；租入合同 `wbxogy595qlvq19t`；合同设置 → 电子合同配置 `szecf463cygp1qi3`（E签宝配置 `crbavwagkz1m5p5t` → 授权其他企业使用电子签章 `obr4l0cxni0o4wqf`）、合同条款类型 `vqlblw155w7wcbxo`、合同到期提醒 `hdgugc62p38y1d6i`、分成合同提醒 `xyo1oeyo1gkqx58n`、合同打印模板 `retuhdp1054sk6kg`、合同退租协议 `en9k0g99zz7ge2lk`、合同创建模板 `zq2ubsdqo9tibioa`
 
+## 成本管理菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+服务合同 → 合同管理 `chn6woxhhkr62g7y`、变更管理 `coygrge8g1sfilk6`、续签管理 `adgtovwgzwsesgdo`、合同解除 `tbegk71gbrcab7w9`；账单管理 → 应付账单 `qbv2ggpago77zgpd`、付款流水 `bkmgd25rhgdrghw1`、逾期账单 `spnn8hx2w9wxdfzo`、费用类型 `dds24a7l0dbkdat0`；预算管理 → 预算科目 `zby2fqs3p0fhwt41`、预算方案 `nl92uwdrt6ffo3ss`、预算报表 `wxvnafdfximapi2g`；合同设置 → 合同条款类型 `ygfwul6nq27cfe9h`、合同解除模板 `hmvy8dpgzyo76vbh`、合同创建模版 `zvoklf6ung0tkxyv`；采购管理 → 采购申请 `cb12o4hvqgq1atwq`、采购合同 `zzghg4nrm79q2a64`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（766 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（847 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
