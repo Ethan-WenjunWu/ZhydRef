@@ -1,0 +1,37 @@
+# 快鲸资产管理系统帮助文档 — 入门（静态克隆）
+
+- 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
+- 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
+- 入口：`src/doc/index.html`
+
+## 页面映射（入门菜单全部层级）
+
+| 侧边栏路径 | 源 URL | 本地文件 |
+| --- | --- | --- |
+| 入门 / 系统初始化事项清单 | `/v3/bypgus0vs1er6koc.html` | `bypgus0vs1er6koc.html` |
+| 入门 / 快速使用流程图 | `/v3/dusw5ael899g3ik2.html` | `dusw5ael899g3ik2.html` |
+| 入门 / 楼宇各角色登录端口 | `/v3/lgyhrnvgdmmd2r3g.html` | `lgyhrnvgdmmd2r3g.html` |
+| 入门 / 基本操作 / 注册/登录账号 | `/v3/kle1unrzqgb5qbzk.html` | `kle1unrzqgb5qbzk.html` |
+| 入门 / 基本操作 / 成员/部门 | `/v3/uxgly8m65agzem6c.html` | `uxgly8m65agzem6c.html` |
+| 入门 / 基本操作 / 个人信息修改 | `/v3/lg3f5zwt0sdrg4sc.html` | `lg3f5zwt0sdrg4sc.html` |
+| 入门 / 升级日志 | `/v3/ndgiezckpbyhsges.html` | `ndgiezckpbyhsges.html` |
+| 入门 / 联系我们 | `/v3/hgfyklmgiz672xem.html` | `hgfyklmgiz672xem.html` |
+
+## 资产
+
+- `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
+- `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（43 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
+
+## 实现说明
+
+- 页面 HTML 取自源站 SSR 输出，保留原 DOM、`data-v-*` 作用域属性与完整侧边栏结构。
+- `src/doc` 内已克隆页面的链接改为相对路径；未克隆的菜单项指向线上帮助文档。
+- 源站 SSR 会丢失标题中的原始 HTML（如 `<font>` 包裹的 FAQ 标题），构建时从 `aria-label` 还原，保证正文与右侧「本页目录」完整。
+- 静态补齐的交互：侧边栏展开/收起、当前页高亮、右侧目录滚动定位、移动端菜单、明暗主题切换（`vitepress-theme-appearance`）、页面内搜索（Cmd/Ctrl+K，仅检索已克隆页面）、返回顶部。
+
+## 未克隆 / 差异
+
+- 搜索为本地简易检索，不接入源站 DocSearch 索引。
+- 侧边栏中「入门」以外的菜单仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。

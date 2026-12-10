@@ -543,4 +543,48 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 
 ## 05
 
+已完成。`src/doc/` 下现在是一个可直接离线浏览的静态克隆，入口为 [src/doc/index.html](src/doc/index.html)。
+
+## 交付内容
+
+**入口页**
+- [src/doc/index.html](src/doc/index.html) — 「入门」目录页，卡片式列出全部已克隆页面；侧边栏「入门」分组默认展开。
+
+**入门菜单全部页面（8 个）**
+| 页面 | 本地文件 |
+| --- | --- |
+| 系统初始化事项清单 | [bypgus0vs1er6koc.html](src/doc/bypgus0vs1er6koc.html) |
+| 快速使用流程图 | [dusw5ael899g3ik2.html](src/doc/dusw5ael899g3ik2.html) |
+| 楼宇各角色登录端口 | [lgyhrnvgdmmd2r3g.html](src/doc/lgyhrnvgdmmd2r3g.html) |
+| 注册/登录账号 | [kle1unrzqgb5qbzk.html](src/doc/kle1unrzqgb5qbzk.html) |
+| 成员/部门 | [uxgly8m65agzem6c.html](src/doc/uxgly8m65agzem6c.html) |
+| 个人信息修改 | [lg3f5zwt0sdrg4sc.html](src/doc/lg3f5zwt0sdrg4sc.html) |
+| 升级日志 | [ndgiezckpbyhsges.html](src/doc/ndgiezckpbyhsges.html) |
+| 联系我们 | [hgfyklmgiz672xem.html](src/doc/hgfyklmgiz672xem.html) |
+
+**资源**
+- `src/doc/assets/style.css` — 原站 VitePress 样式，字体内联为 data URI（`file://` 下无 CORS 问题）
+- `src/doc/assets/images/` — logo + 全部 43 张正文截图
+- `src/doc/assets/app.js` / `app.css` — 补全的交互与样式
+- 研究记录：[docs/research/kuaijing-doc/overview.md](docs/research/kuaijing-doc/overview.md)
+
+## 还原的交互
+侧边栏展开/收起与当前页高亮、右侧「本页目录」及滚动定位、移动端菜单（含遮罩）、明暗主题切换（记忆偏好）、Cmd/Ctrl+K 本地搜索（仅检索已克隆页面）、返回顶部。未克隆菜单项保持跳转线上帮助文档。
+
+## 验证
+- 桌面 1440×900 与源站逐页对比：布局、字体、图片、表格、右侧目录一致；修复了源站 SSR 丢失的 `<font>` 标题文本（FAQ 等）
+- 移动端 375×812：导航、侧栏、内容均正常
+- `file://` 直接打开：0 控制台报错，图片/字体全部加载
+- `npm run lint`、`npm run typecheck`、`npm run build` 全部通过
+
+## 差异
+- 搜索是本地简易检索，非源站 DocSearch
+- 侧栏中「入门」以外的菜单仍指向线上站点，待后续步骤克隆
+
+
+
+
+
+# 06
+
 

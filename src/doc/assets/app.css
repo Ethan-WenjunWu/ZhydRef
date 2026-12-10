@@ -1,0 +1,143 @@
+/* Local additions for the static help-doc clone */
+
+.doc-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+
+.doc-index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.doc-index-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-alt);
+}
+
+.doc-index-card strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.doc-index-card span {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* Mobile sidebar backdrop */
+.vp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background-color: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s;
+}
+
+.vp-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+/* Search overlay */
+.doc-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14vh 16px 16px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.doc-search-overlay[hidden] {
+  display: none;
+}
+
+.doc-search-dialog {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg);
+  box-shadow: var(--vp-shadow-4, 0 12px 32px rgba(0, 0, 0, 0.22));
+  overflow: hidden;
+}
+
+.doc-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  outline: none;
+}
+
+.doc-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.doc-search-results li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+
+.doc-search-results li a:hover,
+.doc-search-results li a.active {
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.doc-search-results .doc-search-group {
+  padding: 8px 12px 4px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.doc-search-empty {
+  padding: 16px 20px 20px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .doc-index-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Anchor offset below the sticky nav */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  scroll-margin-top: 84px;
+}
