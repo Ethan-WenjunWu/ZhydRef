@@ -695,3 +695,45 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 
 
 # 09
+
+已完成「资源管理」菜单全部页面克隆，`src/doc` 现共 **88 个内容页 + 1 个入口页**。
+
+## 新增页面（15 个，均为一级菜单）
+
+| 页面 | 本地文件 |
+| --- | --- |
+| 租控管理 | [xztug4v04umlk10z.html](src/doc/xztug4v04umlk10z.html) |
+| 房产项目 | [ac7vnhp0vzcmiaxc.html](src/doc/ac7vnhp0vzcmiaxc.html) |
+| 物管项目 | [lgwrqqn2pvkfwwsd.html](src/doc/lgwrqqn2pvkfwwsd.html) |
+| 产权房屋 | [katv0fnnrhpgyi5p.html](src/doc/katv0fnnrhpgyi5p.html) |
+| 房产资料（商业） | [shp18ynlfvut5oyo.html](src/doc/shp18ynlfvut5oyo.html) |
+| 房产资料（住宅） | [tfdl9l7v7feioagh.html](src/doc/tfdl9l7v7feioagh.html) |
+| 房产资料（公寓） | [vrxuebmbrg0a6irb.html](src/doc/vrxuebmbrg0a6irb.html) |
+| 房产资料（菜场） | [tq06usoei9nq63e5.html](src/doc/tq06usoei9nq63e5.html) |
+| 房产资料（工位） | [cgw693r8ui62tpy7.html](src/doc/cgw693r8ui62tpy7.html) |
+| 房产资料（床位） | [qa8p8v9w7z92kr2o.html](src/doc/qa8p8v9w7z92kr2o.html) |
+| 场地资料 | [uenshegdmxh9kc4s.html](src/doc/uenshegdmxh9kc4s.html) |
+| 广告位资料 | [yupapfb924fgo7z3.html](src/doc/yupapfb924fgo7z3.html) |
+| 车位资料 | [vi6v1ntv96urnz9r.html](src/doc/vi6v1ntv96urnz9r.html) |
+| 车辆资料 | [ie8r50p753tpxc49.html](src/doc/ie8r50p753tpxc49.html) |
+| 仓库资料 | [qeg0sn60xqoziv8u.html](src/doc/qeg0sn60xqoziv8u.html) |
+
+## 同步更新
+
+- 入口页 [index.html](src/doc/index.html) 新增「资源管理」区块（15 张卡片，现共 88 张）
+- 全站侧边栏中这 15 个链接改为本地相对路径；未克隆菜单仍指向线上文档
+- 搜索索引扩展至 88 页
+- 新增 68 张正文图片（站点总计 499 张）
+
+## 验证
+
+- 15 个新页面与源站水合后正文**逐字一致**（文本长度全部相等）
+- 全部 89 个页面本地链接、图片有效；无 `/v3/` 绝对路径或 prefetch 残留
+- 桌面端对比（如 [租控管理](src/doc/xztug4v04umlk10z.html)）：侧栏 15 项、当前页高亮、目录、图片与源站一致
+- `file://` 打开正常、无控制台报错；`npm run lint`、`npm run typecheck` 通过
+- 映射记录已更新：[docs/research/kuaijing-doc/overview.md](docs/research/kuaijing-doc/overview.md)
+
+
+
+
+## 10

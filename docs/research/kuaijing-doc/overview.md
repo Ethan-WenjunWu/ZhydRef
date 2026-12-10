@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页），共 73 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页），共 88 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -62,11 +62,17 @@
 
 **采购管理**：采购申请单 `gaceki5koaz7sxqb`、采购订单 `kkva11ps3ybeytf0`、供应商管理 `vyfybptf9xndlt0u`、招标管理 `nn6319h7p4bykggp`
 
+## 资源管理菜单页面映射
+
+> 均为一级菜单页面，源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+租控管理 `xztug4v04umlk10z`、房产项目 `ac7vnhp0vzcmiaxc`、物管项目 `lgwrqqn2pvkfwwsd`、产权房屋 `katv0fnnrhpgyi5p`、房产资料（商业）`shp18ynlfvut5oyo`、房产资料（住宅）`tfdl9l7v7feioagh`、房产资料（公寓）`vrxuebmbrg0a6irb`、房产资料（菜场）`tq06usoei9nq63e5`、房产资料（工位）`cgw693r8ui62tpy7`、房产资料（床位）`qa8p8v9w7z92kr2o`、场地资料 `uenshegdmxh9kc4s`、广告位资料 `yupapfb924fgo7z3`、车位资料 `vi6v1ntv96urnz9r`、车辆资料 `ie8r50p753tpxc49`、仓库资料 `qeg0sn60xqoziv8u`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（431 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（499 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
