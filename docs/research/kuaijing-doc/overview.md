@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页），共 102 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页），共 106 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -74,11 +74,17 @@
 
 招商项目 `wy5ft6srvit9cxqk`、招商公寓 `kcggqq6k7wgi2xg0`、招商房源 `luawm7ufhcuqlypg`、招商合同 `eo4larfy7eq79wdm`、线索管理 `ehxkfkrpkrgc5i6k`、意向客户 `xp703cmgvc7pzom6`、销售计划 `xri7law1zhgbmcow`、渠道管理 `qcmx7zs1zrbc1p1r`、品牌库 `qigtw0sprtqawdx3`、佣金管理 `ha6bb90ct2rl5tr3`、在线预订 `pt4ayt084vhyg7n4`、招商配置 → 招商人员 `edvnqcawgzprxe9z`、标签管理 `iwqfhgg09o4q84wf`、页面配置 `eyp9rx548ucvu5hb`
 
+## 客商管理菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+业户列表 `xtcnl7rngtadggg9`、业户人员管理 `aiwzpirk8mwcvtfe`、业户人员分析 `geyg1hodqyzpun7s`、供应商列表 `qgycv5imh103gw8k`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（622 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（654 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
@@ -91,4 +97,5 @@
 ## 未克隆 / 差异
 
 - 搜索为本地简易检索，不接入源站 DocSearch 索引。
+- 业户列表页有一张图片在源站即已损坏（OSS 返回 400“Input image file may be corrupted”），源站显示为破图；本地按原样保留了空的占位文件。
 - 侧边栏中尚未克隆的菜单（资源管理、招商管理等）仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。

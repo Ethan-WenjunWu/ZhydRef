@@ -771,3 +771,38 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 
 
 ## 11
+
+已完成「客商管理」菜单全部页面克隆，`src/doc` 现共 **106 个内容页 + 1 个入口页**。
+
+## 新增页面（4 个，均为一级菜单）
+
+| 页面 | 本地文件 |
+| --- | --- |
+| 业户列表 | [xtcnl7rngtadggg9.html](src/doc/xtcnl7rngtadggg9.html) |
+| 业户人员管理 | [aiwzpirk8mwcvtfe.html](src/doc/aiwzpirk8mwcvtfe.html) |
+| 业户人员分析 | [geyg1hodqyzpun7s.html](src/doc/geyg1hodqyzpun7s.html) |
+| 供应商列表 | [qgycv5imh103gw8k.html](src/doc/qgycv5imh103gw8k.html) |
+
+## 同步更新
+
+- 入口页 [index.html](src/doc/index.html) 新增「客商管理」区块（现共 106 张卡片）
+- 全站侧边栏中这 4 个链接改为本地相对路径
+- 搜索索引扩展至 106 页
+- 新增 32 张正文图片（站点总计 654 张）
+
+## 说明：源站损坏图片
+
+「业户列表」中有一张图片在**源站本身已损坏**（OSS 返回 400“Input image file may be corrupted”，源站显示为破图）。本地按原样镜像：保留同名空占位文件，页面表现与源站一致，已在研究记录中注明。
+
+## 验证
+
+- 4 个新页面与源站水合后正文**逐字一致**
+- 全部 107 个页面本地链接与图片引用有效，无 `/v3/` 绝对路径或残留查询串
+- 桌面端对比（[业户列表](src/doc/xtcnl7rngtadggg9.html)）：侧栏 4 项展开、当前页高亮、目录、正文与源站一致
+- `file://` 打开正常；`npm run lint`、`npm run typecheck` 通过
+- 映射记录已更新：[docs/research/kuaijing-doc/overview.md](docs/research/kuaijing-doc/overview.md)
+
+
+
+
+## 12
