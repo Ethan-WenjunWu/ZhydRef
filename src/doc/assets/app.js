@@ -247,6 +247,31 @@
     if (event.key === 'Escape' && !overlay.hidden) closeSearch();
   });
 
+
+  /* ---------- Image zoom (medium-zoom equivalent) ---------- */
+  var zoomOverlay = document.createElement('div');
+  zoomOverlay.className = 'doc-zoom-overlay';
+  zoomOverlay.innerHTML = '<img alt="">';
+  document.body.appendChild(zoomOverlay);
+  var zoomImg = zoomOverlay.querySelector('img');
+
+  function closeZoom() {
+    zoomOverlay.classList.remove('show');
+    document.body.classList.remove('lock');
+  }
+
+  document.querySelectorAll('.vp-doc img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      zoomImg.src = img.currentSrc || img.src;
+      zoomOverlay.classList.add('show');
+      document.body.classList.add('lock');
+    });
+  });
+  zoomOverlay.addEventListener('click', closeZoom);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeZoom();
+  });
+
   /* ---------- Close mobile sidebar after navigation ---------- */
   if (sidebar) {
     sidebar.addEventListener('click', function (event) {

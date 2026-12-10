@@ -587,4 +587,37 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 
 # 06
 
+已修复。原因和结果如下：
+
+## 原因
+
+源站是 VitePress：`curl` 拿到的是 **SSR HTML**，而帮助文档里用原始 HTML（`<font>`）包起来的段落会被 SSR 丢弃，只在浏览器**水合（hydration）**后才补回（源站控制台也会报 “Hydration completed but contains mismatches”）。
+
+我第一版就是基于 SSR HTML 构建、并去掉了站点 JS，所以这些水合后才出现的段落整段丢失——[kle1unrzqgb5qbzk.html](src/doc/kle1unrzqgb5qbzk.html) 里的 FAQ 答案（A1–A4）正是这种情况。
+
+## 修复
+
+重新用 Chrome 抓取了全部 8 个页面的**水合后 DOM**，并据此重建：
+
+- 注册/登录账号：补回 A1、A2 等 FAQ 答案（+295 字符，已核对出现「A1：您可以通过总后台【用户管理】-【用户列表】…」）
+- 成员/部门：补回水合后才显示的内容（+324 字符）
+- 升级日志：补回部分条目（+163 字符）
+- 其余 5 页恢复了被 SSR 丢弃的零散内容（+19～27 字符）
+
+同时顺带补上了源站的**图片点击放大**（medium-zoom 效果）：正文图片可点击全屏查看，Esc/点击遮罩关闭。
+
+## 验证
+
+- `A1：`、`A2：因为系统不会给员工默认角色权限…` 已出现在本地页面；FAQ 区块与源站逐屏对比一致
+- `file://` 直接打开：0 控制台报错；所有本地链接/图片有效（无 `/v3/` 绝对路径、无残留 prefetch）
+- ESLint 通过；右侧目录、搜索、主题切换、图片缩放均正常
+
+研究记录已同步更新：[docs/research/kuaijing-doc/overview.md](docs/research/kuaijing-doc/overview.md)。
+
+
+
+
+
+# 07
+
 
