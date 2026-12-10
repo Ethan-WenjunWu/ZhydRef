@@ -620,4 +620,39 @@ https://help.kuaijingai.com/v3/dusw5ael899g3ik2.html
 
 # 07
 
+已完成「数据中心」菜单全部层级的页面克隆，`src/doc` 现在共 **18 个内容页 + 1 个入口页**。
+
+## 新增页面（10 个）
+
+| 菜单路径 | 本地文件 |
+| --- | --- |
+| 工作台 | [hwn31e4zplh09lfz.html](src/doc/hwn31e4zplh09lfz.html) |
+| 数据看板 | [pirvis7c7r6t80rg.html](src/doc/pirvis7c7r6t80rg.html) |
+| 剖面图 / 资管房态图 | [tb3nvnb6im4b9ux2.html](src/doc/tb3nvnb6im4b9ux2.html) |
+| 剖面图 / 物管房态图 | [oc4d7o12axcwhy5r.html](src/doc/oc4d7o12axcwhy5r.html) |
+| 剖面图 / 公寓房态图 | [zuprrgdxwww80q6u.html](src/doc/zuprrgdxwww80q6u.html) |
+| 剖面图 / 车位房态图 | [sdcb52o6b0xq08y7.html](src/doc/sdcb52o6b0xq08y7.html) |
+| 报表统计 / 财务报表 | [elmkemici6xhhgkk.html](src/doc/elmkemici6xhhgkk.html) |
+| 报表统计 / 收入报表 | [ly4f21xtgw8hll92.html](src/doc/ly4f21xtgw8hll92.html) |
+| 报表统计 / 退房报表 | [eqp30gdgnc8rm8dw.html](src/doc/eqp30gdgnc8rm8dw.html) |
+| 数据可视化 / 2D鸟瞰图 | [clnuz8o2dcyo4522.html](src/doc/clnuz8o2dcyo4522.html) |
+
+## 同步更新
+
+- 入口页 [index.html](src/doc/index.html) 新增「数据中心」区块，按 工作台/数据看板 → 剖面图 → 报表统计 → 数据可视化 分组展示
+- 全部页面的侧边栏中，「数据中心」10 个链接已改为本地相对路径；未克隆菜单仍指向线上帮助文档
+- 本地搜索数据扩展为 18 页（如搜「房态」可命中 4 个房态图页面）
+- 新增 61 张正文图片（总计 104 张），样式、目录、图片放大等交互保持一致
+
+## 验证
+
+- 10 个新页面与源站**水合后正文逐字一致**（文本长度完全相同，无 SSR 内容缺失）
+- 本地链接/图片全部有效，无残留 `/v3/` 绝对路径或 prefetch
+- `file://` 直接打开正常，控制台无报错；`npm run lint`、`npm run typecheck` 通过
+- 研究记录已更新：[docs/research/kuaijing-doc/overview.md](docs/research/kuaijing-doc/overview.md)
+
+
+
+
+# 08
 

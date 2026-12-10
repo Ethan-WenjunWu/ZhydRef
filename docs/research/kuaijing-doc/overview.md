@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页），共 18 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页），共 73 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -34,11 +34,39 @@
 | 数据中心 / 报表统计 / 退房报表 | `/v3/eqp30gdgnc8rm8dw.html` | `eqp30gdgnc8rm8dw.html` |
 | 数据中心 / 数据可视化 / 2D鸟瞰图 | `/v3/clnuz8o2dcyo4522.html` | `clnuz8o2dcyo4522.html` |
 
+## 资产管理菜单页面映射
+
+> 本组源 URL 均为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+**不动产**：资产台账 `diuvgrkwv9hig7vo`、资产入库 `xzi5so85p9gzdbli`、资产处置 `lmywgnyhya3x6gvb`、资产变更 `gphf6rnamqzkxv9v`、产权登记 `ib3730xs4oyzbwkz`、资产可视化 `qc6yh5biywqkxfev`
+
+**无形资产**：软件著作 `llnymngqxpl4n2wu`、资质证书 `qvwpqysvu5h8bmu8`、专利技术 `gpa5aaduzazqtwwk`、文明创造 `ob79gwv8ysbl0m11`
+
+**股权资产**：`ysh2s8iequh19bnm`
+
+**公共设施**：学校 `kg9fsuyt0dmfr1rz`、医院 `zugqc1xmwch8xdnd`、公园 `vm820pfgogcg2n3g`、体育 `gw7clivmmdqhdlke`
+
+**固定资产**：资产概览 `ov3fn1bnwop3pq8s`、资产清单 `hxk3gquvpiwgqfgm`、派发/退库 `qv2ss9tcwti68qv2`、资产入库 `reh8cuce58zrzm4y`、借出/归还 `dy8stftdnipvpluw`、变更领用人 `glp7hbffnbxvh55v`、资产调拨 `nx8rctn1dubweeoy`、资产维修 `eodg7di0ea9kt2pe`、资产处置 `szku83thrnl5qlmx`、资产保养 `lh0b90g8tv9q64n0`、资产设置 `qr9f1kf1gl35r3i8`、我的资产 `situavlf60gmaqry`
+
+**资产全景**：资产地图 `tnwz70s328t0inof`、资产报表 `ahqtseepb9lh6as8`
+
+**资产集合**：`hkdoxg3kt65vtdnt`　**资产巡检**：`kl4ahqwoggr362cc`　**资产归档**：`izclficbo948muwn`
+
+**资产盘点**：盘点计划 `ogpbfqmbpapi00cl`、盘点任务 `tz39xo3rgxlkw2m0`
+
+**资产合同**：采购合同 `wp3y50ms81g3cgd7`；租售合同 → 新建合同 `bnfmz3wwaw3iewvy`、合同结转 `uum7e7kcd44eb2vz`、合同退租 `hxe6vsc0mhb32u4g`、合同续租 `mi5y05y3m3gi1y3b`、合同作废 `zg9pu3wdk5eds3tb`、合同复制 `unoz3cvpl23rwuhh`、合同变更 `wkse2pgakfykhfiq`；资产合同终止 `msk5hhsqlafzl3wk`；资产账单 `zep2rf7fx4up6twq`
+
+**资产评估**：评估登记 `futxycp9803ilnob`、评估归档 `ukvvpxltwollm9lo`、评估机构 `xno3257ic9trb2gl`
+
+**合同设置**：合同打印模板/合同退租协议 `ziigf7gop1ex0m21`、合同到期提醒 `fyq8ed2gfugaad66`、合同条款类型 `kterde0a7gguqhz3`、合同创建模板 `febu30pw7ogu6k90`
+
+**采购管理**：采购申请单 `gaceki5koaz7sxqb`、采购订单 `kkva11ps3ybeytf0`、供应商管理 `vyfybptf9xndlt0u`、招标管理 `nn6319h7p4bykggp`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（43 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（431 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
@@ -51,4 +79,4 @@
 ## 未克隆 / 差异
 
 - 搜索为本地简易检索，不接入源站 DocSearch 索引。
-- 侧边栏中「入门」以外的菜单仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。
+- 侧边栏中尚未克隆的菜单（资源管理、招商管理等）仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。
