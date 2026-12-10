@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页），共 88 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页），共 102 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -68,11 +68,17 @@
 
 租控管理 `xztug4v04umlk10z`、房产项目 `ac7vnhp0vzcmiaxc`、物管项目 `lgwrqqn2pvkfwwsd`、产权房屋 `katv0fnnrhpgyi5p`、房产资料（商业）`shp18ynlfvut5oyo`、房产资料（住宅）`tfdl9l7v7feioagh`、房产资料（公寓）`vrxuebmbrg0a6irb`、房产资料（菜场）`tq06usoei9nq63e5`、房产资料（工位）`cgw693r8ui62tpy7`、房产资料（床位）`qa8p8v9w7z92kr2o`、场地资料 `uenshegdmxh9kc4s`、广告位资料 `yupapfb924fgo7z3`、车位资料 `vi6v1ntv96urnz9r`、车辆资料 `ie8r50p753tpxc49`、仓库资料 `qeg0sn60xqoziv8u`
 
+## 招商管理菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+招商项目 `wy5ft6srvit9cxqk`、招商公寓 `kcggqq6k7wgi2xg0`、招商房源 `luawm7ufhcuqlypg`、招商合同 `eo4larfy7eq79wdm`、线索管理 `ehxkfkrpkrgc5i6k`、意向客户 `xp703cmgvc7pzom6`、销售计划 `xri7law1zhgbmcow`、渠道管理 `qcmx7zs1zrbc1p1r`、品牌库 `qigtw0sprtqawdx3`、佣金管理 `ha6bb90ct2rl5tr3`、在线预订 `pt4ayt084vhyg7n4`、招商配置 → 招商人员 `edvnqcawgzprxe9z`、标签管理 `iwqfhgg09o4q84wf`、页面配置 `eyp9rx548ucvu5hb`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（499 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（622 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
