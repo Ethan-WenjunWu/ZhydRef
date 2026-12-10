@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页），共 167 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页）、**运营管理**（49 页），共 216 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -98,11 +98,17 @@
 
 账单流转图 `fsob7em7qanxua98`；收入管理 → 应收账单 `sv5zydugbdfkbm35`、账单优惠 `pml0hsdrsx482mx1`、坏账管理 `ar2dg11oooccvsgf`、收款流水 `ly7s9p9z9k9lrc85`、逾期账单 `gggaopy7w5ycgiuv`、收费状态表 `yr5l0h4r0gxhf2sg`；权责管理 → 权责应收 `dyeeg03go7mv6l8p`、收入确认 `ak7o3fu4gi3t969d`；支出管理 → 应付账单 `axw00qks6ps05h4h`、付款流水 `vdm7edbplrefit4t`、逾期账单 `gak6tk2dmvndisn5`；发票管理 `nii6kbq6gr3qrb94` → 电子发票 `lh5vghyyil5c2cxc` → 税票通申请流程 `hgcgbxepf02vwg2z`；缴费通知单 `spowcmgwugrnu5mh`；收据记录 `xl6pvgwfrzxr096m`；财务设置 → 通知单设置 `kq2601wht4uxs4vf`、发票设置 `mfeagwtkyr41sn5x`、收据设置 `ohqk5ftxr3abnyp5`、费用类型 `urvxpwuda28qbtql`、简易收款 `lg9geivhd3zclxmf`、优惠券管理 `wfyqzepwugrplac3`、收费标准 `mowpf1x0lebreyoi`
 
+## 运营管理菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+收银台 `yot5si80x60q3ior`；进退场管理 → 进场管理 `qkhv76o30co7trz4`、装修管理 `pivrqdxx6nh3og2h`、退场管理 `bo3sdffx8f6uvw8o`；收费管理 → 商户应收 `ny92zt6057h9ez6y`、运营费用 `ggv1w1pkwn1v8s8d`、押金管理 `omxpm1s92ugndsgu`、商户账单 `uvlkhwfxcpwdp6p0`、账单管理 `bg90ql2tiecq1mts`、优惠管理 `ggrm428kgxs00lzp`、收银台 `pg51y2081cp95pic`；营业额管理 → 营业额日报 `gv2cpo9epu3dy1np`、营业额录入 `ey92607d3hn8yfn1`、联销结算 `mrgn4k5avwcgrx75`；巡场管理 → 商铺巡检 `lhxnyw412zoqvy9f`、空铺巡检 `gud64hf2nqomkxi6`；租户管理 → 商户信息 `tqa203424g7fv1pu`、商户奖励 `kguub2wbassrmyrg`、商户违规 `wfhvmfx8wo8nzakv`；公寓运营 → 公寓房态 `xaaordt743xenz5s`（公寓退宿（企业合同）`vwzdxdeamsgdkyzo`、换房（合同变更）`yg1t88qsh98cin3p`、退租（合同退租）`rrgzu0yz8sf83p84`）、公寓入住 `qak4all8k5mou3yc`、公寓退租 `zrd6v43d4fy2lp2q`、公寓智能硬件 `avhl86m597gnb9bo`；会议室 `fxb436lqyb1mfzia` → 智能硬件-魔点慧办公 `nd9z7gq6tb98ta93`；场地预约 `lha9xocn7t5ef1uu`；投票问卷 `kyho3scmmsuih1yu`；商城管理 `tnbgn93o2o2m2lrg` → 店铺管理 `wx9wr9m4zyddwiny`、商品管理 `quxel0gor5gvb4zm`、订单/配送 `xbogumnkqal880gh`、售后管理 `ub3566kquawhdrc9`、营销中心 `nr91krew4p9azaxd`、推广中心 `in0tewztr9kkpzo9`；资格管理 → 轮候管理 `lhwvcvgmfb6xwrmq`、个人资格审批 `wxcgltwyqgqvtgae`、单位资格审批 `lti66ocfineagbqt`、看房管理 `trokmzzzvbsvxkg7`；C端运营 → 页面装修 `cs91rhch3qxehr0b`、资讯列表 `qr2lnodxbfmhs1zg`、活动报名 `wigs240ayk20be1q`、邻里论坛 `ybrbh63m1wkvsg62`；溯源管理 → 商品信息 `kho8c6otzmkq0gly`、货主信息 `kpmazg26u795kng2`、经营户信息 `lid09gare6gpc6xg`、IC卡管理 `qicq3yig94wrg5gi`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（1016 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（1354 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
@@ -115,5 +121,8 @@
 ## 未克隆 / 差异
 
 - 搜索为本地简易检索，不接入源站 DocSearch 索引。
-- 业户列表页有一张图片在源站即已损坏（OSS 返回 400“Input image file may be corrupted”），源站显示为破图；本地按原样保留了空的占位文件。
+- 以下图片在源站即已损坏（OSS 原图 0 字节，返回 400“Input image file may be corrupted”），源站显示为破图；本地按原样保留空占位文件：
+  - 业户列表 `ff2946562757ee00e86b8630847807ed`
+  - 公寓房态 `0676cb25b83e17859f0550d0426ad20d`
+  - 场地预约 `5a44221fae3a54bebcedd02d7c24edf9`
 - 侧边栏中尚未克隆的菜单（资源管理、招商管理等）仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。
