@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页），共 106 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页），共 127 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -80,11 +80,17 @@
 
 业户列表 `xtcnl7rngtadggg9`、业户人员管理 `aiwzpirk8mwcvtfe`、业户人员分析 `geyg1hodqyzpun7s`、供应商列表 `qgycv5imh103gw8k`
 
+## 租赁管理菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+合同流转图 `tbxldhnqnllzh47g`；房屋租赁 → 租赁合同 `lz6leq9f3x56g6ic`（新建合同 `hzygln6ns4dprpug`、合同作废 `llhb88duvtbqzuye`、合同续租 `ss1697ylvfog40v2`、合同复制 `bh0nnfut8rhs3not`、合同变更 `accxfoep423kgw4d`、合同退租 `gpdr015gega0wi4v`、合同结转 `hotib59swm35xyhl`）、意向合同 `qz9p06zkw71ecbtg`、优惠合同 `fouws97tz9f25z6l`；租入合同 `wbxogy595qlvq19t`；合同设置 → 电子合同配置 `szecf463cygp1qi3`（E签宝配置 `crbavwagkz1m5p5t` → 授权其他企业使用电子签章 `obr4l0cxni0o4wqf`）、合同条款类型 `vqlblw155w7wcbxo`、合同到期提醒 `hdgugc62p38y1d6i`、分成合同提醒 `xyo1oeyo1gkqx58n`、合同打印模板 `retuhdp1054sk6kg`、合同退租协议 `en9k0g99zz7ge2lk`、合同创建模板 `zq2ubsdqo9tibioa`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（654 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（766 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
