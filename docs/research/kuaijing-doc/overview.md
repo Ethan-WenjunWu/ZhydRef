@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页），共 143 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页），共 167 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -92,11 +92,17 @@
 
 服务合同 → 合同管理 `chn6woxhhkr62g7y`、变更管理 `coygrge8g1sfilk6`、续签管理 `adgtovwgzwsesgdo`、合同解除 `tbegk71gbrcab7w9`；账单管理 → 应付账单 `qbv2ggpago77zgpd`、付款流水 `bkmgd25rhgdrghw1`、逾期账单 `spnn8hx2w9wxdfzo`、费用类型 `dds24a7l0dbkdat0`；预算管理 → 预算科目 `zby2fqs3p0fhwt41`、预算方案 `nl92uwdrt6ffo3ss`、预算报表 `wxvnafdfximapi2g`；合同设置 → 合同条款类型 `ygfwul6nq27cfe9h`、合同解除模板 `hmvy8dpgzyo76vbh`、合同创建模版 `zvoklf6ung0tkxyv`；采购管理 → 采购申请 `cb12o4hvqgq1atwq`、采购合同 `zzghg4nrm79q2a64`
 
+## 业务财务菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+账单流转图 `fsob7em7qanxua98`；收入管理 → 应收账单 `sv5zydugbdfkbm35`、账单优惠 `pml0hsdrsx482mx1`、坏账管理 `ar2dg11oooccvsgf`、收款流水 `ly7s9p9z9k9lrc85`、逾期账单 `gggaopy7w5ycgiuv`、收费状态表 `yr5l0h4r0gxhf2sg`；权责管理 → 权责应收 `dyeeg03go7mv6l8p`、收入确认 `ak7o3fu4gi3t969d`；支出管理 → 应付账单 `axw00qks6ps05h4h`、付款流水 `vdm7edbplrefit4t`、逾期账单 `gak6tk2dmvndisn5`；发票管理 `nii6kbq6gr3qrb94` → 电子发票 `lh5vghyyil5c2cxc` → 税票通申请流程 `hgcgbxepf02vwg2z`；缴费通知单 `spowcmgwugrnu5mh`；收据记录 `xl6pvgwfrzxr096m`；财务设置 → 通知单设置 `kq2601wht4uxs4vf`、发票设置 `mfeagwtkyr41sn5x`、收据设置 `ohqk5ftxr3abnyp5`、费用类型 `urvxpwuda28qbtql`、简易收款 `lg9geivhd3zclxmf`、优惠券管理 `wfyqzepwugrplac3`、收费标准 `mowpf1x0lebreyoi`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（847 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（1016 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
