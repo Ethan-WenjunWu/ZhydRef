@@ -1,4 +1,6 @@
-# 快鲸资产管理系统帮助文档 — 入门（静态克隆）
+# 快鲸资产管理系统帮助文档（静态克隆）
+
+已完成菜单：**入门**（8 页）、**数据中心**（10 页），共 18 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -16,6 +18,21 @@
 | 入门 / 基本操作 / 个人信息修改 | `/v3/lg3f5zwt0sdrg4sc.html` | `lg3f5zwt0sdrg4sc.html` |
 | 入门 / 升级日志 | `/v3/ndgiezckpbyhsges.html` | `ndgiezckpbyhsges.html` |
 | 入门 / 联系我们 | `/v3/hgfyklmgiz672xem.html` | `hgfyklmgiz672xem.html` |
+
+## 数据中心菜单页面映射
+
+| 侧边栏路径 | 源 URL | 本地文件 |
+| --- | --- | --- |
+| 数据中心 / 工作台 | `/v3/hwn31e4zplh09lfz.html` | `hwn31e4zplh09lfz.html` |
+| 数据中心 / 数据看板 | `/v3/pirvis7c7r6t80rg.html` | `pirvis7c7r6t80rg.html` |
+| 数据中心 / 剖面图 / 资管房态图 | `/v3/tb3nvnb6im4b9ux2.html` | `tb3nvnb6im4b9ux2.html` |
+| 数据中心 / 剖面图 / 物管房态图 | `/v3/oc4d7o12axcwhy5r.html` | `oc4d7o12axcwhy5r.html` |
+| 数据中心 / 剖面图 / 公寓房态图 | `/v3/zuprrgdxwww80q6u.html` | `zuprrgdxwww80q6u.html` |
+| 数据中心 / 剖面图 / 车位房态图 | `/v3/sdcb52o6b0xq08y7.html` | `sdcb52o6b0xq08y7.html` |
+| 数据中心 / 报表统计 / 财务报表 | `/v3/elmkemici6xhhgkk.html` | `elmkemici6xhhgkk.html` |
+| 数据中心 / 报表统计 / 收入报表 | `/v3/ly4f21xtgw8hll92.html` | `ly4f21xtgw8hll92.html` |
+| 数据中心 / 报表统计 / 退房报表 | `/v3/eqp30gdgnc8rm8dw.html` | `eqp30gdgnc8rm8dw.html` |
+| 数据中心 / 数据可视化 / 2D鸟瞰图 | `/v3/clnuz8o2dcyo4522.html` | `clnuz8o2dcyo4522.html` |
 
 ## 资产
 

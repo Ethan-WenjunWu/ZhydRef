@@ -165,16 +165,7 @@
   }
 
   /* ---------- Simple client-side search over cloned pages ---------- */
-  var pages = [
-    { title: '系统初始化事项清单', group: '入门', href: './bypgus0vs1er6koc.html' },
-    { title: '快速使用流程图', group: '入门', href: './dusw5ael899g3ik2.html' },
-    { title: '楼宇各角色登录端口', group: '入门', href: './lgyhrnvgdmmd2r3g.html' },
-    { title: '注册/登录账号', group: '入门 · 基本操作', href: './kle1unrzqgb5qbzk.html' },
-    { title: '成员/部门', group: '入门 · 基本操作', href: './uxgly8m65agzem6c.html' },
-    { title: '个人信息修改', group: '入门 · 基本操作', href: './lg3f5zwt0sdrg4sc.html' },
-    { title: '升级日志', group: '入门', href: './ndgiezckpbyhsges.html' },
-    { title: '联系我们', group: '入门', href: './hgfyklmgiz672xem.html' }
-  ];
+  var pages = Array.isArray(window.DOC_PAGES) ? window.DOC_PAGES : [];
 
   var overlay = document.createElement('div');
   overlay.className = 'doc-search-overlay';
