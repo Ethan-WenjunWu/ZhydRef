@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页）、**运营管理**（49 页）、**物业管理**（21 页）、**会员管理**（44 页），共 281 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页）、**运营管理**（49 页）、**物业管理**（21 页）、**会员管理**（44 页）、**行政办公**（8 页），共 289 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -116,11 +116,17 @@
 
 会员管理 `gtxy22hwm12e6u9u`；项目管理 `qunyrkypmc9eb0on` → 项目列表 `xpvv3032vppht42m`（项目列表 `ol3t6lqtgtkg334s`、拍照积分 `nbxax62bfgp6ngbw`、店铺管理 `qz4qu9mhxldctg0g`、会员权益 `aoamzy93l94xifyo`、公共wifi `ehwtm020lbbk90gc`）、权益管理 `qu7tq43vdhoil25k`；商家管理 `ubweiwhhocc9v5w9` → 商家公告 `dm25i0w47gtx99y4`、商家列表 `nbi3msuqccng6pav`、店铺列表 `fzilg4m1e72eilfw`、商家积分 `mxz9gzifeisnl3sp`、无标题文档 `rfvpygor35qhm8s7`；会员管理 `wguez3gxg7w8et1u`；会员营销 `hweexg2g86madn4o` → 分享抽奖 `szzpc53o2nb7vupd`、营销任务 `fy4z68an7vh1sx57`、活动报名 `yw1nax5wlbp1mvyo`、商场优惠券 `crgfd251g1eih5sa`、积分策略 `ticyc27gclnf5mml`、推广海报&推广列表 `egxkqfvf479rph2x`、大转盘 `pgat9lqha9g8oh9r`、瓜分券 `zgd9qgca3w7c5gd8`、营销发券 `nzvg8h6rkbp9tr7f`；应用中心 `rwbokwgunisg8wrd` → 商城管理 `yixy6tqqwum2m7uc`、团购管理 `euh40r0el1gvom1a`、平台客服 `ce5m08ra1sp4of60`、外卖管理 `zab9l03tvd46m3k0`、停车管理 `uxg0z97qinq9an64`；微信设置 `fpyze386aqhe68ck` → 服务号配置 `hg5ib8x5taxbnaot`、小程序发货 `cyuwa2v466r4x1wi`；商家中心 `hgw3qc4zf6kea84e` → 店铺管理 `yv5i67l1qc8ztbfq`、团购管理 `kyo8h6hbv9aqsy3m`（团购优惠组合 `ipq5cqey01bv7bhp`）、预约管理 `raozhkuo1ka34tf3`、餐饮管理 `be5kgo3xceztppc9`、商城管理 `gpi6gkg24tqgtrkt`、外卖管理 `ed7hfyo5birsuwus`、商家客服 `xg1ax0myl2xx742e`
 
+## 行政办公菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+通用审批 `frvhqlirnzcen19z`、汇报管理 `zy861ng6inhzowvt`、企业公告 `znx8rntd25k8c04b`、考勤管理 `zg6s5u0bh18kenoi`、知识库 `fcmlarwmhluarkls`、公文管理 `ckp8fmovqyl1m05v`、人才招聘 `cea2ist5v321d8vb`、邮箱管理 `dbk46snm008sa3rw`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（1907 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（2084 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
@@ -134,7 +140,7 @@
 ## 未克隆 / 差异
 
 - 搜索为本地简易检索，不接入源站 DocSearch 索引。
-- 共 27 张图片在源站即已损坏（OSS 原图 0 字节，返回 400“Input image file may be corrupted”），源站显示为破图；本地按原样保留空占位文件：
-  - 业户列表（1 张）、公寓房态（1 张）、场地预约（1 张）
+- 共 28 张图片在源站即已损坏（OSS 原图 0 字节，返回 400“Input image file may be corrupted”），源站显示为破图；本地按原样保留空占位文件：
+  - 业户列表（1 张）、公寓房态（1 张）、场地预约（1 张）、公文管理（1 张）
   - 会员管理相关页面 24 张，主要涉及：项目列表、权益管理、商场优惠券、积分策略、团购优惠组合、餐饮管理、商家客服、预约管理、商城管理等
 - 侧边栏中尚未克隆的菜单（资源管理、招商管理等）仍指向 `https://help.kuaijingai.com/v3/...`，后续步骤克隆后再改为本地相对链接。
