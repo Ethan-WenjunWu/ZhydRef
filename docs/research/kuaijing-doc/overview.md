@@ -1,6 +1,6 @@
 # 快鲸资产管理系统帮助文档（静态克隆）
 
-已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页）、**运营管理**（49 页）、**物业管理**（21 页）、**会员管理**（44 页）、**行政办公**（8 页），共 289 个内容页 + 1 个入口页。
+已完成菜单：**入门**（8 页）、**数据中心**（10 页）、**资产管理**（55 页）、**资源管理**（15 页）、**招商管理**（14 页）、**客商管理**（4 页）、**租赁管理**（21 页）、**成本管理**（16 页）、**业务财务**（24 页）、**运营管理**（49 页）、**物业管理**（21 页）、**会员管理**（44 页）、**行政办公**（8 页）、**智慧物联**（35 页），共 324 个内容页 + 1 个入口页。
 
 - 源站：`https://help.kuaijingai.com/v3/`（VitePress v1.3.2）
 - 本地目录：`src/doc/`（静态 HTML，可 `file://` 直接打开，也可用任意静态服务器）
@@ -122,11 +122,17 @@
 
 通用审批 `frvhqlirnzcen19z`、汇报管理 `zy861ng6inhzowvt`、企业公告 `znx8rntd25k8c04b`、考勤管理 `zg6s5u0bh18kenoi`、知识库 `fcmlarwmhluarkls`、公文管理 `ckp8fmovqyl1m05v`、人才招聘 `cea2ist5v321d8vb`、邮箱管理 `dbk46snm008sa3rw`
 
+## 智慧物联菜单页面映射
+
+> 源 URL 为 `https://help.kuaijingai.com/v3/<本地文件名>`。
+
+统一设备管理 `ad0rg11brc88gd0u`；智慧停车场 → 智能硬件配置（Z相机-500W `ybk605ty7gfnl6ug`）、车场管理 `fzyy81nfbtbvqzh4`、车辆管理 `sx3it5ueeg0yb0r1`、停车+订单管理 `fnxrt4mkfg0d7tif`、优惠券管理 `vk8etdgcauw4g78e`、系统设置 `mh65x9hbp9203r4u`、统计分析 `kpykt0mtlfhc7ddx`、云端岗亭 `iau7wp74y6b3uz01`；人脸识别门禁 `gyb53m4k3orprgdb` → 海康云眸 `nu24gluz2c7yylos`、A7操作说明 `uyt22lmnokw4qcs0`、海康综合安防平台 `dz5hoxgmt2d97az8`；视频监控 `fo3b9100c5eby8mw`；智能门锁 `gdli1hza0xzyxiyv` → 指纹开锁 `wgrkzwsf6f9na2sl`、IC卡开锁 `pq7864uqi3gaddwl`、密码开锁 `fkw3iks8ath0u1yg`、设备记录/报警 `hbxgawmbwdyhbkmv`、硬件对接（通通锁/科技侠 `zz2d7o3q1u89fun9`、领虎 `vsqkx3gace1ba3yg`、万维特 `cu69lgzanav90gvi`）；智能消防 `oeayhoibgtimd6sk`；智能充电桩 `efi9ca2l2w6tkva1`；智能水电表 → 表管理 `lwgr74e53m1atr2i`、智能表 `gsyenu6093f9fqqk`（时波水电表 `gpvzzkx5bbrfnvo2`、国网376.1主站通信协议 `prgrmn97g8tme63t`、DL/T645-07电表 `gebs7aii6elr463o`、超仪水电表 `vzhv85a915zvu51w`）、系统设置 `vldx3vr679r8r83r`、水电费预存 `sk9u7grnsyb6t1rk`；空气质量传感器 `pl39yoap8gubb6nr`；信息发布 `amictdgt326ngohm`；智能机器人 `hewyi88rp07wcpiq`
+
 ## 资产
 
 - `src/doc/assets/style.css` — VitePress 原样式；字体已内联为 `data:font/woff2`，避免 `file://` 下的 CORS 限制。
 - `src/doc/assets/fonts/` — 原始 Inter woff2 文件（保留备查）。
-- `src/doc/assets/images/` — 站点 logo 与全部正文截图（2084 张，OSS 的 `w_1800` 压缩版本）。
+- `src/doc/assets/images/` — 站点 logo 与全部正文截图（2339 张，OSS 的 `w_1800` 压缩版本）。
 - `src/doc/assets/app.js` / `app.css` — 静态页补齐的交互与少量样式。
 
 ## 实现说明
